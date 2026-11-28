@@ -213,7 +213,6 @@ const TRIP = {
     { pays: "japon", icone: "💆", date: "2026-12-27", titre: "Head spa Riraspa", detail: "Réservé ou seulement prévu ?" },
     { pays: "thailande", icone: "🚐", date: "2027-01-03", titre: "Transfert aéroport → Villa De Pranakorn", detail: "Pas de réponse à la demande Booking. Email envoyé à info@villadepranakorn.com (arrivée à Don Mueang à 00:15, transfert + prix demandés) : en attente de réponse." },
     { pays: "thailande", icone: "🛥️", date: "2027-01-09", titre: "Retour de Koh Kood le 9", detail: "Le billet indique 14:00 pour la navette et pour le bateau : confirmer avec l'Ajinta l'heure de prise en charge, et vérifier que la traversée + le taxi laissent assez de marge pour le vol de 17:45." },
-    { pays: "thailande", icone: "✈️", date: "2027-01-04", titre: "Bagages Bangkok Airways (PG305 / PG308)", detail: "Vérifier la franchise en soute dans « Mes réservations » sur Gotogate : on arrive de Tokyo avec une valise de 30 kg et une de 10 kg." },
     { pays: "thailande", icone: "🌴", titre: "Activités en Thaïlande", detail: "Des envies à Bangkok le 3 janv. ou à Koh Kood (snorkeling, cascades, kayak…) ?" },
   ],
 
@@ -225,6 +224,7 @@ const TRIP = {
     { pays: "japon", icone: "🚲", date: "2026-12-31", titre: "Appli de vélos en libre-service", detail: "HELLO CYCLING ou une autre, pour le 31 déc. et le 1er janv." },
     { pays: "japon", icone: "🧳", date: "2027-01-02", titre: "Consigne à bagages à Tokyo", detail: "Selon le quartier de shopping et le trajet vers Narita." },
     { pays: "thailande", icone: "📱", date: "2027-01-03", titre: "Carte SIM / eSIM Thaïlande", detail: "Du 3 au 9 janv." },
+    { pays: "thailande", icone: "⚖️", date: "2027-01-04", titre: "Répartir les valises avant Bangkok Airways", detail: "20 kg max par valise en soute (PG305 / PG308). Si la valise de Marine dépasse 20 kg, faire passer le surplus dans celle de Vince (10 kg) : 2 × 20 kg, c'est bon." },
     { pays: "thailande", icone: "🛵", date: "2027-01-04", titre: "Scooter à Koh Kood", detail: "À réserver pour le séjour du 4 au 9 janv." },
     { pays: "thailande", icone: "🛂", date: "2027-01-09", titre: "Infos passeport sur ba.com", detail: "À renseigner dans « Gérer ma réservation » avant le vol retour." },
   ],
@@ -268,7 +268,9 @@ const TRIP = {
           { vol: "PG305", de: "Bangkok Suvarnabhumi BKK", depart: "2027-01-04 12:45", a: "Trat TDX", arrivee: "2027-01-04 13:45" },
           { vol: "PG308", de: "Trat TDX", depart: "2027-01-09 17:45", a: "Bangkok Suvarnabhumi BKK", arrivee: "2027-01-09 18:45" },
         ],
-        bagages: "À vérifier dans « Mes réservations » sur Gotogate",
+        bagages: "Par personne : 1 bagage en soute de 20 kg, 1 bagage cabine de 7 kg (50 × 36 × 23 cm)",
+        alerte: "20 kg max par valise en soute : si la valise de Marine dépasse 20 kg (on arrive de Tokyo avec 30 + 10 kg), répartir le surplus dans celle de Vince.",
+        note: "Références compagnie pour l'enregistrement : •••HGX (aller) et •••T2R (retour).",
       },
       {
         titre: "Bangkok → Genève",
