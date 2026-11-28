@@ -156,7 +156,7 @@ const TRIP = {
       activites: [
         { heure: "10:00", titre: "Check-out et taxi vers l'aéroport Suvarnabhumi", type: "hotel", note: "Compter 45 min à 1 h depuis la vieille ville" },
         { heure: "11:15", titre: "Arrivée à l'aéroport Suvarnabhumi (BKK)", type: "transport", note: "⚠️ Suvarnabhumi, pas Don Mueang où on a atterri le 3" },
-        { heure: "12:45", titre: "Vol Bangkok → Trat", type: "vol", note: "Bangkok Airways · environ 1 h de vol" },
+        { heure: "12:45", titre: "Vol PG305 Bangkok → Trat", type: "vol", note: "Bangkok Airways · environ 1 h de vol" },
         { heure: "13:45", titre: "Arrivée à Trat (TDX)", type: "vol" },
         { titre: "Taxi de l'aéroport de Trat à l'embarcadère de Laem Sok", type: "transport", note: "Être à l'embarcadère à 15:30 au plus tard", lieu: "Laem Sok Pier, Koh Kood Express, Trat" },
         { heure: "16:00", titre: "Catamaran Koh Kood Express : Laem Sok → Koh Kood", type: "bateau", note: "Arrivée à l'embarcadère d'Ao Salad · billets réservés" },
@@ -213,7 +213,7 @@ const TRIP = {
     { pays: "japon", icone: "💆", date: "2026-12-27", titre: "Head spa Riraspa", detail: "Réservé ou seulement prévu ?" },
     { pays: "thailande", icone: "🚐", date: "2027-01-03", titre: "Transfert aéroport → Villa De Pranakorn", detail: "Pas de réponse à la demande Booking. Email envoyé à info@villadepranakorn.com (arrivée à Don Mueang à 00:15, transfert + prix demandés) : en attente de réponse." },
     { pays: "thailande", icone: "🛥️", date: "2027-01-09", titre: "Retour de Koh Kood le 9", detail: "Le billet indique 14:00 pour la navette et pour le bateau : confirmer avec l'Ajinta l'heure de prise en charge, et vérifier que la traversée + le taxi laissent assez de marge pour le vol de 17:45." },
-    { pays: "thailande", icone: "✈️", date: "2027-01-04", titre: "Numéro du vol aller Bangkok → Trat", detail: "Bangkok Airways, le 4 janv. à 12:45 : il manque le numéro de vol (partie « Hinflug » sur Gotogate), et la franchise bagages." },
+    { pays: "thailande", icone: "✈️", date: "2027-01-04", titre: "Bagages Bangkok Airways (PG305 / PG308)", detail: "Vérifier la franchise en soute dans « Mes réservations » sur Gotogate : on arrive de Tokyo avec une valise de 30 kg et une de 10 kg." },
     { pays: "thailande", icone: "🌴", titre: "Activités en Thaïlande", detail: "Des envies à Bangkok le 3 janv. ou à Koh Kood (snorkeling, cascades, kayak…) ?" },
   ],
 
@@ -265,7 +265,7 @@ const TRIP = {
         agence: "Gotogate",
         ref: "•••136",
         segments: [
-          { vol: "Aller", de: "Bangkok Suvarnabhumi BKK", depart: "2027-01-04 12:45", a: "Trat TDX", arrivee: "2027-01-04 13:45" },
+          { vol: "PG305", de: "Bangkok Suvarnabhumi BKK", depart: "2027-01-04 12:45", a: "Trat TDX", arrivee: "2027-01-04 13:45" },
           { vol: "PG308", de: "Trat TDX", depart: "2027-01-09 17:45", a: "Bangkok Suvarnabhumi BKK", arrivee: "2027-01-09 18:45" },
         ],
         bagages: "À vérifier dans « Mes réservations » sur Gotogate",
