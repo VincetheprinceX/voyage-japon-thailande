@@ -187,6 +187,7 @@
           <div class="card">
             <div class="card-head"><b>${esc(next.resa.titre)}</b><span class="muted small">${esc(next.resa.compagnie || next.resa.agence || "")}</span></div>
             ${segHTML(next)}
+            <div class="tz-note">🕐 Heures locales de chaque aéroport</div>
           </div>
         </section>` : ""}
 
@@ -236,7 +237,8 @@
 
     const titre = jour?.titre || (e ? `Journée libre à ${e.ville.split(" · ").pop()}` : "Journée libre");
     const body = jour?.activites?.length
-      ? `<ol class="timeline">${jour.activites.map(activite).join("")}</ol>`
+      ? `<p class="tz-note">🕐 Toutes les heures sont en heure locale${jour.activites.some((a) => a.type === "vol") ? ", celle de l'aéroport concerné" : ""}</p>
+         <ol class="timeline">${jour.activites.map(activite).join("")}</ol>`
       : `<div class="empty-day">🌴<p>Rien de prévu pour l'instant.<br>Profitez !</p></div>`;
 
     return `
@@ -269,6 +271,7 @@
       <div class="card">
         <div class="card-head"><b>${esc(v.titre)}</b><span class="muted small">${esc([v.compagnie, v.agence].filter(Boolean).join(" · "))}</span></div>
         ${(v.segments || []).map(segHTML).join("")}
+        <div class="tz-note">🕐 Heures locales de chaque aéroport</div>
         ${v.bagages ? `<div class="info-line">🧳 ${esc(v.bagages)}</div>` : ""}
         ${extras(v)}
       </div>`;

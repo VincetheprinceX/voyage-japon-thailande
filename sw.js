@@ -4,7 +4,7 @@
   sinon on affiche la version en cache.
   Change VERSION quand tu veux forcer un nettoyage complet du cache.
 */
-const VERSION = "v10";
+const VERSION = "v11";
 const CACHE = `voyage-${VERSION}`;
 const SHELL = [
   "./",

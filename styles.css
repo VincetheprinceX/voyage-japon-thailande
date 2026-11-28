@@ -337,3 +337,6 @@ section > .section-head { margin-top: 0; }
   background: var(--accent); color: #fff; font-size: .65rem; line-height: 17px; text-align: center;
 }
 .tab-count[hidden] { display: none; }
+.tz-note { margin: 18px 0 0; font-size: .8rem; font-weight: 600; color: var(--muted); }
+.card .tz-note { margin-top: 10px; }
+.timeline { margin-top: 14px; }

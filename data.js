@@ -42,7 +42,7 @@ const TRIP = {
       titre: "Départ !",
       activites: [
         { heure: "08:05", titre: "Arrivée à l'aéroport CDG, terminal 1", type: "transport", note: "3 h avant le vol international" },
-        { heure: "11:05", titre: "Vol CZ348 Paris → Canton", type: "vol", note: "China Southern · sièges 58A / 58B · environ 12 h de vol" },
+        { heure: "11:05", titre: "Décollage du vol CZ348 Paris → Canton", type: "vol", note: "Départ 11:05 (heure de Paris) → arrivée à Canton le 27 à 06:05 (heure de Canton) · environ 12 h de vol · China Southern, sièges 58A / 58B" },
       ],
     },
     {
@@ -50,9 +50,9 @@ const TRIP = {
       ville: "Tokyo",
       titre: "Arrivée à Tokyo",
       activites: [
-        { heure: "06:05", titre: "Arrivée à Canton (CAN), terminal 2", type: "vol", note: "Correspondance de 2 h 45" },
-        { heure: "08:50", titre: "Vol CZ385 Canton → Tokyo Haneda", type: "vol" },
-        { heure: "13:35", titre: "Arrivée à Tokyo Haneda (HND), terminal 3", type: "vol" },
+        { heure: "06:05", titre: "Arrivée à Canton (CAN), terminal 2", type: "vol", note: "Heure de Canton (7 h de plus qu'à Paris) · correspondance de 2 h 45" },
+        { heure: "08:50", titre: "Décollage du vol CZ385 Canton → Tokyo Haneda", type: "vol", note: "Départ 08:50 (heure de Canton) → arrivée 13:35 (heure de Tokyo) · environ 3 h 45 de vol" },
+        { heure: "13:35", titre: "Arrivée à Tokyo Haneda (HND), terminal 3", type: "vol", note: "Heure de Tokyo (8 h de plus qu'à Paris)" },
         { heure: "15:00", titre: "Installation à l'Airbnb de Yanaka", type: "hotel", note: "Arrivée possible à partir de 15 h", lieu: "7-chōme-17-7 Yanaka, Taitō-ku, Tokyo" },
         { heure: "15:10", titre: "Balade dans les ruelles de Yanaka", type: "visite", note: "Jusqu'à 16:30, tant qu'il fait encore jour", lieu: "Yanaka, Taitō-ku, Tokyo" },
         { heure: "16:30", titre: "Retour à l'Airbnb, sieste et repos", type: "hotel", note: "Jusqu'à 17:45" },
@@ -136,7 +136,7 @@ const TRIP = {
         { titre: "Environ 1 h 30 de shopping : Uniqlo, Onitsuka Tiger, Loft", type: "shopping", note: "Loft : papeterie, cartes postales et souvenirs" },
         { titre: "Déjeuner", type: "repas" },
         { heure: "15:00", titre: "Récupérer les valises, puis train jusqu'à Narita", type: "train", note: "⚠️ Narita, pas Haneda : compter 1 h à 1 h 30 depuis le centre de Tokyo. En partant à 15 h, on arrive vers 16 h – 16 h 30, alors que l'enregistrement ferme en général 1 h avant le vol (16:20). Mieux vaut partir vers 13 h – 13 h 30" },
-        { heure: "17:20", titre: "Vol SL395 Tokyo Narita → Bangkok Don Mueang", type: "vol", note: "Thai Lion Air · ⚠️ 10 kg max en soute par personne" },
+        { heure: "17:20", titre: "Décollage du vol SL395 Tokyo Narita → Bangkok Don Mueang", type: "vol", note: "Départ 17:20 (heure de Tokyo) → arrivée le 3 janv. à 00:15 (heure de Bangkok) · environ 8 h 55 de vol avec une escale technique · Thai Lion Air · ⚠️ 10 kg max en soute par personne" },
       ],
     },
     {
@@ -144,7 +144,7 @@ const TRIP = {
       ville: "Bangkok",
       titre: "Arrivée à Bangkok",
       activites: [
-        { heure: "00:15", titre: "Arrivée à Bangkok Don Mueang (DMK)", type: "vol", note: "Arrivée en pleine nuit" },
+        { heure: "00:15", titre: "Arrivée à Bangkok Don Mueang (DMK)", type: "vol", note: "Heure de Bangkok (6 h de plus qu'à Paris, 2 h de moins qu'à Tokyo) · arrivée en pleine nuit" },
         { titre: "Taxi jusqu'à Villa De Pranakorn", type: "transport", note: "Chambre réservée dès le 2 janv. : elle est à nous en pleine nuit", lieu: "Villa De Pranakorn, 543 Maha Chai Road, Bangkok" },
       ],
     },
@@ -155,7 +155,7 @@ const TRIP = {
       activites: [
         { heure: "10:00", titre: "Check-out et taxi vers l'aéroport Suvarnabhumi", type: "hotel", note: "Compter 45 min à 1 h depuis la vieille ville" },
         { heure: "11:15", titre: "Arrivée à l'aéroport Suvarnabhumi (BKK)", type: "transport", note: "⚠️ Suvarnabhumi, pas Don Mueang où on a atterri le 3" },
-        { heure: "12:45", titre: "Vol Bangkok → Trat", type: "vol" },
+        { heure: "12:45", titre: "Décollage du vol Bangkok → Trat", type: "vol", note: "Départ 12:45 → arrivée 13:45 · 1 h de vol, même fuseau" },
         { heure: "13:45", titre: "Arrivée à Trat (TDX)", type: "vol" },
         { titre: "Transfert vers Koh Kood (taxi jusqu'à l'embarcadère, puis bateau)", type: "bateau", note: "⚠️ Vérifier l'heure du dernier bateau de l'après-midi" },
         { titre: "Installation à l'Ajinta Resort, villa avec piscine", type: "hotel", note: "Arrivée possible 15:00 – 22:00", lieu: "Ajinta Resort, Koh Kood" },
@@ -177,9 +177,9 @@ const TRIP = {
       activites: [
         { heure: "12:00", titre: "Check-out de l'Ajinta Resort", type: "hotel", note: "Au plus tard (départ tardif possible jusqu'à 18:00, avec un supplément de 50 %)" },
         { titre: "Bateau Koh Kood → Trat, puis taxi jusqu'à l'aéroport", type: "bateau", note: "Prendre un bateau qui laisse assez de marge avant le vol de 17:45" },
-        { heure: "17:45", titre: "Vol Trat → Bangkok Suvarnabhumi", type: "vol" },
+        { heure: "17:45", titre: "Décollage du vol Trat → Bangkok Suvarnabhumi", type: "vol", note: "Départ 17:45 → arrivée 18:45 · 1 h de vol, même fuseau" },
         { heure: "18:45", titre: "Arrivée à Bangkok Suvarnabhumi (BKK)", type: "vol", note: "Billets séparés : récupérer les bagages et les ré-enregistrer chez British Airways" },
-        { heure: "23:05", titre: "Vol BA2230 Bangkok → Londres Gatwick", type: "vol" },
+        { heure: "23:05", titre: "Décollage du vol BA2230 Bangkok → Londres Gatwick", type: "vol", note: "Départ 23:05 (heure de Bangkok) → arrivée à Londres le 10 à 05:25 (heure de Londres) · environ 13 h 20 de vol" },
       ],
     },
     {
@@ -187,9 +187,9 @@ const TRIP = {
       ville: "Genève",
       titre: "Retour à la maison",
       activites: [
-        { heure: "05:25", titre: "Arrivée à Londres Gatwick, terminal Sud", type: "vol", note: "Correspondance de 2 h 20, même terminal" },
-        { heure: "07:45", titre: "Vol BA2550 Londres Gatwick → Genève", type: "vol" },
-        { heure: "10:30", titre: "Arrivée à Genève, terminal 1", type: "vol" },
+        { heure: "05:25", titre: "Arrivée à Londres Gatwick, terminal Sud", type: "vol", note: "Heure de Londres (1 h de moins qu'à Paris) · correspondance de 2 h 20, même terminal" },
+        { heure: "07:45", titre: "Décollage du vol BA2550 Londres Gatwick → Genève", type: "vol", note: "Départ 07:45 (heure de Londres) → arrivée 10:30 (heure de Genève) · environ 1 h 45 de vol" },
+        { heure: "10:30", titre: "Arrivée à Genève, terminal 1", type: "vol", note: "Heure de Genève, comme Paris" },
       ],
     },
   ],
