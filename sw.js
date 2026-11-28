@@ -1,10 +1,11 @@
 /*
   Mode hors-ligne : chaque fichier ouvert est gardé en cache.
-  Avec du réseau, on prend la version la plus récente (si elle arrive en moins de 3 s),
+  Avec du réseau, on redemande toujours la dernière version au serveur
+  (sans passer par le cache du navigateur), si elle arrive en moins de 4 s ;
   sinon on affiche la version en cache.
-  Change VERSION quand tu veux forcer un nettoyage complet du cache.
+  Change VERSION à chaque mise à jour : les téléphones rechargent alors l'app tout seuls.
 */
-const VERSION = "v19";
+const VERSION = "v20";
 const CACHE = `voyage-${VERSION}`;
 const SHELL = [
   "./",
@@ -28,7 +29,12 @@ const SHELL = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // cache: "reload" = on ignore le cache du navigateur pour ne pas stocker une vieille copie
+  e.waitUntil(
+    caches.open(CACHE)
+      .then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" }))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener("activate", (e) => {
@@ -47,11 +53,12 @@ self.addEventListener("fetch", (e) => {
 
 async function networkFirst(req) {
   const cache = await caches.open(CACHE);
-  const network = fetch(req).then((res) => {
+  // "no-cache" : le navigateur revalide auprès du serveur au lieu de resservir sa copie
+  const network = fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then((res) => {
     if (res && res.ok) cache.put(req, res.clone());
     return res;
   });
-  const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 3000));
+  const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 4000));
   try {
     return await Promise.race([network, timeout]);
   } catch {
