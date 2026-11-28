@@ -224,7 +224,6 @@ const TRIP = {
     { pays: "japon", icone: "🚲", date: "2026-12-31", titre: "Appli de vélos en libre-service", detail: "HELLO CYCLING ou une autre, pour le 31 déc. et le 1er janv." },
     { pays: "japon", icone: "🧳", date: "2027-01-02", titre: "Consigne à bagages à Tokyo", detail: "Selon le quartier de shopping et le trajet vers Narita." },
     { pays: "thailande", icone: "📱", date: "2027-01-03", titre: "Carte SIM / eSIM Thaïlande", detail: "Du 3 au 9 janv." },
-    { pays: "thailande", icone: "⚖️", date: "2027-01-04", titre: "Répartir les valises avant Bangkok Airways", detail: "20 kg max par valise en soute (PG305 / PG308). Si la valise de Marine dépasse 20 kg, faire passer le surplus dans celle de Vince (10 kg) : 2 × 20 kg, c'est bon." },
     { pays: "thailande", icone: "🛵", date: "2027-01-04", titre: "Scooter à Koh Kood", detail: "À réserver pour le séjour du 4 au 9 janv." },
     { pays: "thailande", icone: "🛂", date: "2027-01-09", titre: "Infos passeport sur ba.com", detail: "À renseigner dans « Gérer ma réservation » avant le vol retour." },
   ],
@@ -269,7 +268,6 @@ const TRIP = {
           { vol: "PG308", de: "Trat TDX", depart: "2027-01-09 17:45", a: "Bangkok Suvarnabhumi BKK", arrivee: "2027-01-09 18:45" },
         ],
         bagages: "Par personne : 1 bagage en soute de 20 kg, 1 bagage cabine de 7 kg (50 × 36 × 23 cm)",
-        alerte: "20 kg max par valise en soute : si la valise de Marine dépasse 20 kg (on arrive de Tokyo avec 30 + 10 kg), répartir le surplus dans celle de Vince.",
         note: "Références compagnie pour l'enregistrement : •••HGX (aller) et •••T2R (retour).",
       },
       {
