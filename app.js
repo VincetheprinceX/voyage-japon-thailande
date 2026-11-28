@@ -82,6 +82,10 @@
     root.dataset.pays = p;
     document.querySelectorAll(".switch button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.pays === p)));
     document.querySelector('meta[name="theme-color"]').setAttribute("content", p === "japon" ? "#2a0f14" : "#062c33");
+    // Pastille de l'onglet "À faire" : points ouverts du pays affiché
+    const n = openCount(T.aVerifier) + openCount(T.aFaire);
+    const badge = document.getElementById("tab-count");
+    if (badge) { badge.textContent = n; badge.hidden = !n; }
   }
 
   // ---------- Morceaux réutilisables ----------
@@ -118,7 +122,11 @@
     ${x.note ? `<div class="info-line">ℹ️ ${esc(x.note)}</div>` : ""}
     ${x.ref ? `<div class="info-line">Réf. <code>${esc(x.ref)}</code></div>` : ""}`;
 
-  const openCount = (l) => (l || []).filter((t) => !t.fait).length;
+  // Points encore ouverts pour le pays affiché, dans l'ordre des dates (sans date à la fin)
+  const openList = (l) => (l || [])
+    .filter((t) => !t.fait && (t.pays || pays) === pays)
+    .sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
+  const openCount = (l) => openList(l).length;
 
   // ---------- Accueil ----------
   function pageAccueil() {
@@ -319,24 +327,44 @@
 
   // ---------- À faire ----------
   function pageAFaire() {
-    const checklist = (titre, items, mark) => {
-      const list = (items || []).slice().sort((a, b) => a.fait - b.fait);
-      return list.length ? `
-      <div class="section-head"><h2>${titre}</h2><span class="muted">${list.filter((t) => t.fait).length} / ${list.length} réglés</span></div>
-      <div class="progress"><span style="width:${Math.round((100 * list.filter((t) => t.fait).length) / list.length)}%"></span></div>
-      <ul class="todo">${list.map((t) => `
-        <li class="${t.fait ? "done" : ""}">
-          <span class="todo-mark" aria-hidden="true">${t.fait ? "✓" : mark}</span>
-          <span><span class="txt">${esc(t.texte)}</span>${t.reponse ? `<span class="answer">→ ${esc(t.reponse)}</span>` : ""}</span>
-        </li>`).join("")}
-      </ul>` : "";
-    };
-    return `<div class="page-pad top">
-      <h1 class="page-title">À faire</h1>
-      <p class="muted small">Pour tout le voyage, Japon et Thaïlande.</p>
-      ${checklist("❓ À vérifier", T.aVerifier, "?")}
-      ${checklist("☐ À faire", T.aFaire, "")}
-    </div>`;
+    const P = T.infos[pays];
+    const verif = openList(T.aVerifier), faire = openList(T.aFaire);
+    const task = (t, kind) => `
+      <li class="task ${kind}">
+        <span class="task-icon" aria-hidden="true">${esc(t.icone || (kind === "warn" ? "❓" : "📌"))}</span>
+        <div class="task-body">
+          <div class="task-top">
+            <b>${esc(t.titre || t.texte)}</b>
+            ${t.date ? `<span class="task-date">${fmtDate(t.date, { day: "numeric", month: "short" })}</span>` : ""}
+          </div>
+          ${t.detail ? `<p>${esc(t.detail)}</p>` : ""}
+        </div>
+      </li>`;
+    const group = (titre, sous, list, kind) => list.length ? `
+      <section>
+        <div class="section-head"><h2>${titre}</h2><span class="count-pill ${kind}">${list.length}</span></div>
+        <p class="muted small group-sub">${sous}</p>
+        <ul class="tasks">${list.map((t) => task(t, kind)).join("")}</ul>
+      </section>` : "";
+
+    return `
+      <section class="hero small todo-hero" style="--photo:url('${esc(P.photo)}')">
+        <div class="hero-content">
+          <div class="hero-kicker">À préparer ${PAYS[pays].flag}</div>
+          <h1>${esc(P.nom)}</h1>
+          <div class="todo-stats">
+            <div class="stat warn"><b>${verif.length}</b><span>à vérifier</span></div>
+            <div class="stat"><b>${faire.length}</b><span>à faire</span></div>
+          </div>
+        </div>
+      </section>
+      <div class="page-pad">
+        ${verif.length + faire.length ? `
+          ${group("À vérifier", "Questions à trancher et points à confirmer", verif, "warn")}
+          ${group("À faire", "À réserver, acheter ou préparer", faire, "do")}
+          <p class="credits">Chaque point disparaît de la liste une fois réglé.</p>`
+        : `<div class="all-done">🎉<h2>Tout est prêt pour ${pays === "japon" ? "le Japon" : "la Thaïlande"} !</h2><p class="muted">Plus rien à vérifier ni à faire.</p></div>`}
+      </div>`;
   }
 
   // ---------- Infos ----------
@@ -455,9 +483,6 @@
   setInterval(tick, 30000);
 
   // Pastille du nombre de points ouverts
-  const ouverts = openCount(T.aVerifier) + openCount(T.aFaire);
-  const badge = document.getElementById("tab-count");
-  if (badge && ouverts) { badge.textContent = ouverts; badge.hidden = false; }
 
   setPays(pays, { remember: false });
   window.addEventListener("hashchange", () => render());

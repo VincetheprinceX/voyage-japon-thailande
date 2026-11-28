@@ -194,37 +194,36 @@ const TRIP = {
     },
   ],
 
-  // Liste "À faire" (onglet Réservations). fait: true = coché
-  aFaire: [
-    { texte: "Acheter le pass Hakone / Kamakura et vérifier sa date d'activation", fait: false },
-    { texte: "Choisir une consigne à bagages pour le 2 janvier (selon le quartier de shopping et le trajet vers Narita)", fait: false },
-    { texte: "Régler les bagages du vol Thai Lion Air (10 kg en soute par personne)", fait: false },
-    { texte: "Renseigner les infos passeport sur ba.com (« Gérer ma réservation »)", fait: false },
-    { texte: "Enregistrement en ligne China Southern (à partir du 25 déc.)", fait: false },
-    { texte: "Installer HELLO CYCLING ou un autre service de vélos (31 déc. – 1er janv.)", fait: false },
-    { texte: "Réserver un scooter à Koh Kood (4 – 9 janv.)", fait: false },
-    { texte: "Carte SIM / eSIM pour le Japon (27 déc. – 2 janv.) et la Thaïlande (3 – 9 janv.)", fait: false },
-    { texte: "Romancecar du 28 décembre", fait: true },
-    { texte: "Onsen privé Hakone Yuryo", fait: true },
-    { texte: "Hébergement à Hakone (Kōgō Hakone-Yumoto 101)", fait: true },
-    { texte: "Hotel Metropolitan Kamakura", fait: true },
-    { texte: "Villa De Pranakorn (Bangkok)", fait: true },
-    { texte: "Ajinta Resort (Koh Kood), villa du 4 au 8 janv.", fait: true },
-    { texte: "Ajinta Resort, chambre jacuzzi du 8 au 9 janv.", fait: true },
+  // =====================================================================
+  // À FAIRE (onglet "À faire"), séparé par pays : seul le pays affiché est montré.
+  //   titre  : court, en gras          detail : précision (facultatif)
+  //   icone  : emoji                   date   : jour concerné ("AAAA-MM-JJ", facultatif)
+  //   pays   : "japon" ou "thailande"  fait   : true = réglé (n'est plus affiché)
+  // =====================================================================
+
+  // Points à vérifier / questions en suspens
+  aVerifier: [
+    { pays: "japon", icone: "⏰", date: "2027-01-02", titre: "Heure de départ pour Narita", detail: "15 h ou 13 h 30 ? À 15 h, on arrive vers 16 h – 16 h 30, alors que l'enregistrement ferme en général vers 16:20." },
+    { pays: "japon", icone: "🧳", date: "2026-12-29", titre: "Valises à Hakone le matin", detail: "Check-out à 10:00 au plus tard, avant Owakudani, Gora et le salon de thé : prévoir la consigne de la gare de Hakone-Yumoto." },
+    { pays: "japon", icone: "💆", date: "2026-12-27", titre: "Head spa Riraspa", detail: "Réservé ou seulement prévu ?" },
+    { pays: "japon", icone: "🏠", date: "2026-12-28", titre: "Départ de l'Airbnb Yanaka", detail: "À quelle heure faut-il libérer le logement ?" },
+    { pays: "thailande", icone: "🌙", date: "2027-01-03", titre: "Arrivée tardive à Bangkok", detail: "Arrivée vers 1 h du matin, alors que l'accueil est indiqué jusqu'à minuit : prévenir Villa De Pranakorn." },
+    { pays: "thailande", icone: "🛥️", date: "2027-01-04", titre: "Horaires des bateaux pour Koh Kood", detail: "Dernier bateau le 4 après l'atterrissage à Trat (13:45), et bateau assez tôt le 9 pour le vol de 17:45." },
+    { pays: "thailande", icone: "✈️", date: "2027-01-04", titre: "Compagnie du vol Bangkok ⇄ Trat", detail: "Pour savoir où s'enregistrer et quels bagages sont autorisés." },
+    { pays: "thailande", icone: "🌴", titre: "Activités en Thaïlande", detail: "Des envies à Bangkok le 3 janv. ou à Koh Kood (snorkeling, cascades, kayak…) ?" },
   ],
 
-  // Points à vérifier et questions en suspens (onglet Réservations + accueil).
-  // fait: true = réglé ; reponse : ce qui a été décidé
-  aVerifier: [
-    { texte: "Narita, le 2 janv. : partir de Tokyo à 15 h ou avancer à 13 h 30 ? À 15 h, on arrive vers 16 h – 16 h 30, alors que l'enregistrement ferme en général vers 16:20.", fait: false },
-    { texte: "Bangkok, le 3 janv. : arrivée à l'hôtel vers 1 h du matin, alors que l'accueil est indiqué jusqu'à minuit. Prévenir Villa De Pranakorn de l'arrivée tardive.", fait: false },
-    { texte: "Hakone, le 29 déc. : check-out à 10:00 au plus tard, avant Owakudani, Gora et le salon de thé. Prévoir la consigne de la gare de Hakone-Yumoto.", fait: false },
-    { texte: "Koh Kood : vérifier l'heure du dernier bateau le 4 janv. après l'atterrissage à Trat (13:45), et choisir un bateau assez tôt le 9 pour le vol de 17:45.", fait: false },
-    { texte: "Head spa Riraspa : réservé ou seulement prévu ?", fait: false },
-    { texte: "Airbnb Yanaka : à quelle heure faut-il partir le 28 déc. ?", fait: false },
-    { texte: "Thaïlande : activités prévues à Bangkok le 3 janv. ou à Koh Kood (snorkeling, cascades, kayak…) ?", fait: false },
-    { texte: "Vol Bangkok ⇄ Trat : quelle compagnie ? (pour l'enregistrement et les bagages autorisés)", fait: false },
-    { texte: "Nuit du 8 au 9 janv. : il manquait un hébergement.", fait: true, reponse: "Réglé : 2e chambre à l'Ajinta Resort (Grand Deluxe Jacuzzi vue mer)." },
+  // Choses à faire avant ou pendant le voyage
+  aFaire: [
+    { pays: "japon", icone: "✈️", date: "2026-12-25", titre: "Enregistrement en ligne China Southern", detail: "Possible à partir du 25 déc." },
+    { pays: "japon", icone: "📱", date: "2026-12-27", titre: "Carte SIM / eSIM Japon", detail: "Du 27 déc. au 2 janv." },
+    { pays: "japon", icone: "🎫", date: "2026-12-28", titre: "Pass Hakone / Kamakura", detail: "L'acheter et vérifier sa date d'activation." },
+    { pays: "japon", icone: "🚲", date: "2026-12-31", titre: "Appli de vélos en libre-service", detail: "HELLO CYCLING ou une autre, pour le 31 déc. et le 1er janv." },
+    { pays: "japon", icone: "🧳", date: "2027-01-02", titre: "Consigne à bagages à Tokyo", detail: "Selon le quartier de shopping et le trajet vers Narita." },
+    { pays: "japon", icone: "⚖️", date: "2027-01-02", titre: "Bagages du vol Thai Lion Air", detail: "Seulement 10 kg en soute par personne : acheter un supplément ou voyager léger." },
+    { pays: "thailande", icone: "📱", date: "2027-01-03", titre: "Carte SIM / eSIM Thaïlande", detail: "Du 3 au 9 janv." },
+    { pays: "thailande", icone: "🛵", date: "2027-01-04", titre: "Scooter à Koh Kood", detail: "À réserver pour le séjour du 4 au 9 janv." },
+    { pays: "thailande", icone: "🛂", date: "2027-01-09", titre: "Infos passeport sur ba.com", detail: "À renseigner dans « Gérer ma réservation » avant le vol retour." },
   ],
 
   // Réservations, affichées dans l'onglet "Réservations"

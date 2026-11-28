@@ -340,3 +340,41 @@ section > .section-head { margin-top: 0; }
 .tz-note { margin: 18px 0 0; font-size: .8rem; font-weight: 600; color: var(--muted); }
 .card .tz-note { margin-top: 10px; }
 .timeline { margin-top: 14px; }
+
+/* ===== À faire (refonte) ===== */
+:root { --warn-bg: #fff6dd; --warn-line: #f0c64a; --warn-ink: #8a5d00; }
+@media (prefers-color-scheme: dark) { :root { --warn-bg: #3a2f12; --warn-line: #b8901f; --warn-ink: #f3d27a; } }
+.todo-hero { min-height: 250px; }
+.todo-stats { display: flex; gap: 10px; margin-top: 14px; }
+.stat {
+  display: flex; align-items: baseline; gap: 8px; padding: 10px 16px; border-radius: 16px;
+  background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .28);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.stat b { font-size: 1.9rem; line-height: 1; }
+.stat span { font-weight: 600; opacity: .92; }
+.stat.warn b { color: #ffd65c; }
+.count-pill { min-width: 28px; text-align: center; font-weight: 800; font-size: .85rem; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.count-pill.warn { background: var(--warn-bg); color: var(--warn-ink); }
+.group-sub { margin: -6px 0 12px; }
+.tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.task {
+  display: grid; grid-template-columns: 48px 1fr; gap: 12px; align-items: start;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+  padding: 14px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+}
+.task::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--accent); }
+.task.warn { background: linear-gradient(135deg, var(--warn-bg), var(--surface) 70%); }
+.task.warn::before { background: var(--warn-line); }
+.task-icon {
+  width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 1.5rem;
+  background: var(--accent-soft);
+}
+.task.warn .task-icon { background: var(--warn-bg); border: 1px solid var(--warn-line); }
+.task-body { min-width: 0; }
+.task-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.task-top b { font-size: 1rem; line-height: 1.3; }
+.task-date { flex: none; font-size: .75rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+.task p { margin: 4px 0 0; font-size: .88rem; color: var(--muted); }
+.all-done { text-align: center; font-size: 3.5rem; padding: 40px 0; }
+.all-done h2 { font-size: 1.3rem; margin-top: 8px; }
