@@ -145,7 +145,7 @@ const TRIP = {
       titre: "Arrivée à Bangkok",
       activites: [
         { heure: "00:15", titre: "Arrivée à Bangkok Don Mueang (DMK)", type: "vol", note: "Arrivée en pleine nuit" },
-        { titre: "Taxi jusqu'à Villa De Pranakorn", type: "transport", note: "Chambre réservée dès le 2 janv. : elle est à nous en pleine nuit", lieu: "Villa De Pranakorn, 543 Maha Chai Road, Bangkok" },
+        { titre: "Transfert ou taxi jusqu'à Villa De Pranakorn", type: "transport", note: "Transfert demandé à l'hôtel (réponse en attente), sinon taxi. Chambre réservée dès le 2 janv. : elle est à nous en pleine nuit", lieu: "Villa De Pranakorn, 543 Maha Chai Road, Bangkok" },
       ],
     },
     {
@@ -211,7 +211,7 @@ const TRIP = {
     { pays: "japon", icone: "🧳", date: "2026-12-29", titre: "Valises à Hakone le matin", detail: "Check-out à 10:00 au plus tard, avant Owakudani, Gora et le salon de thé : prévoir la consigne de la gare de Hakone-Yumoto." },
     { pays: "japon", icone: "💆", date: "2026-12-27", titre: "Head spa Riraspa", detail: "Réservé ou seulement prévu ?" },
     { pays: "japon", icone: "🏠", date: "2026-12-28", titre: "Départ de l'Airbnb Yanaka", detail: "À quelle heure faut-il libérer le logement ?" },
-    { pays: "thailande", icone: "🌙", date: "2027-01-03", titre: "Arrivée tardive à Bangkok", detail: "Arrivée vers 1 h du matin, alors que l'accueil est indiqué jusqu'à minuit : prévenir Villa De Pranakorn." },
+    { pays: "thailande", icone: "🚐", date: "2027-01-03", titre: "Transfert aéroport → Villa De Pranakorn", detail: "L'hôtel est prévenu de l'arrivée vers 1 h du matin, et un transfert a été demandé via Booking (réponse et prix en attente). ⚠️ La demande parle de « BKK », mais le vol atterrit à Don Mueang (DMK) : le préciser à l'hôtel." },
     { pays: "thailande", icone: "🛥️", date: "2027-01-09", titre: "Retour de Koh Kood le 9", detail: "Le billet indique 14:00 pour la navette et pour le bateau : confirmer avec l'Ajinta l'heure de prise en charge, et vérifier que la traversée + le taxi laissent assez de marge pour le vol de 17:45." },
     { pays: "thailande", icone: "✈️", date: "2027-01-04", titre: "Compagnie du vol Bangkok ⇄ Trat", detail: "Pour savoir où s'enregistrer et quels bagages sont autorisés." },
     { pays: "thailande", icone: "🌴", titre: "Activités en Thaïlande", detail: "Des envies à Bangkok le 3 janv. ou à Koh Kood (snorkeling, cascades, kayak…) ?" },
@@ -323,8 +323,8 @@ const TRIP = {
         detail: "Arrivée 14:00 – minuit · départ jusqu'à 12:00",
         tel: "+6622211122",
         statut: "Confirmé",
-        alerte: "On arrive vers 1 h du matin le 3 janv. (atterrissage à 00:15 à Don Mueang), après la fin de l'accueil indiquée (minuit) : prévenir l'hôtel de l'arrivée tardive.",
-        note: "Réservée dès le 2 janv. pour que la chambre soit à nous en pleine nuit.",
+        alerte: "Atterrissage le 3 janv. à 00:15 à Don Mueang (DMK), pas à Suvarnabhumi (BKK). La demande de transfert envoyée via Booking dit « BKK » : le préciser à l'hôtel.",
+        note: "Arrivée tardive signalée à l'hôtel et transfert depuis l'aéroport demandé (réponse et prix en attente). Chambre réservée dès le 2 janv. pour qu'elle soit à nous en pleine nuit.",
       },
       {
         titre: "Ajinta Resort",
