@@ -1,5 +1,7 @@
 # Carnet de voyage Japon & Thaïlande
 
+**Lien à partager : https://vincetheprincex.github.io/voyage-japon-thailande/**
+
 Une app web pour téléphone (PWA). Il suffit d'un lien pour l'ouvrir, elle s'installe sur l'écran d'accueil et marche hors-ligne.
 
 ## Fichiers
