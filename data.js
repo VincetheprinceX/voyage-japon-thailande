@@ -23,12 +23,13 @@ const TRIP = {
 
   // Grandes étapes (une par hébergement). "au" = jour du départ.
   etapes: [
-    { pays: "japon", ville: "Tokyo · Yanaka", du: "2026-12-27", au: "2026-12-28" },
-    { pays: "japon", ville: "Hakone", du: "2026-12-28", au: "2026-12-29" },
-    { pays: "japon", ville: "Kamakura", du: "2026-12-29", au: "2026-12-31" },
-    { pays: "japon", ville: "Tokyo · Asakusa", du: "2026-12-31", au: "2027-01-02" },
-    { pays: "thailande", ville: "Bangkok", du: "2027-01-03", au: "2027-01-04" },
-    { pays: "thailande", ville: "Koh Kood", du: "2027-01-04", au: "2027-01-09" },
+    // photo : image dans le dossier img/ (photos Unsplash)
+    { pays: "japon", ville: "Tokyo · Yanaka", du: "2026-12-27", au: "2026-12-28", photo: "img/tokyo-yanaka.jpg" },
+    { pays: "japon", ville: "Hakone", du: "2026-12-28", au: "2026-12-29", photo: "img/hakone.jpg" },
+    { pays: "japon", ville: "Kamakura", du: "2026-12-29", au: "2026-12-31", photo: "img/kamakura.jpg" },
+    { pays: "japon", ville: "Tokyo · Asakusa", du: "2026-12-31", au: "2027-01-02", photo: "img/tokyo-asakusa.jpg" },
+    { pays: "thailande", ville: "Bangkok", du: "2027-01-03", au: "2027-01-04", photo: "img/bangkok.jpg" },
+    { pays: "thailande", ville: "Koh Kood", du: "2027-01-04", au: "2027-01-09", photo: "img/koh-kood.jpg" },
   ],
 
   // Programme jour par jour
@@ -232,6 +233,7 @@ const TRIP = {
     vols: [
       {
         titre: "Paris → Tokyo",
+        pays: ["japon"],
         compagnie: "China Southern Airlines",
         agence: "lastminute.com",
         ref: "•••053",
@@ -244,6 +246,7 @@ const TRIP = {
       },
       {
         titre: "Tokyo → Bangkok",
+        pays: ["japon", "thailande"],
         compagnie: "Thai Lion Air",
         agence: "Booking.com",
         ref: "•••MZMR",
@@ -256,6 +259,7 @@ const TRIP = {
       },
       {
         titre: "Bangkok ⇄ Trat",
+        pays: ["thailande"],
         agence: "Gotogate",
         ref: "•••136",
         segments: [
@@ -266,6 +270,7 @@ const TRIP = {
       },
       {
         titre: "Bangkok → Genève",
+        pays: ["thailande"],
         compagnie: "British Airways",
         agence: "ba.com",
         ref: "•••Z5D",
@@ -373,6 +378,8 @@ const TRIP = {
   infos: {
     japon: {
       nom: "Japon",
+      nomLocal: "日本",
+      photo: "img/japon.jpg",
       drapeau: "🇯🇵",
       fuseau: "Asia/Tokyo",
       monnaie: "Yen (JPY)",
@@ -394,6 +401,8 @@ const TRIP = {
     },
     thailande: {
       nom: "Thaïlande",
+      nomLocal: "ประเทศไทย",
+      photo: "img/thailande.jpg",
       drapeau: "🇹🇭",
       fuseau: "Asia/Bangkok",
       monnaie: "Baht (THB)",

@@ -11,6 +11,7 @@ Une app web pour téléphone (PWA). Il suffit d'un lien pour l'ouvrir, elle s'in
 | `data.js` | **Tout le contenu du voyage** : programme, réservations, infos pratiques. C'est le seul fichier à modifier au quotidien. |
 | `index.html`, `styles.css`, `app.js` | Structure, design et logique de l'app |
 | `sw.js` | Mode hors-ligne |
+| `img/` | Photos (Unsplash, licence libre), gardées en cache pour le mode hors-ligne |
 | `manifest.webmanifest`, `icons/` | Installation sur l'écran d'accueil |
 
 ## Mettre l'app en ligne (GitHub Pages, gratuit)

@@ -4,7 +4,7 @@
   sinon on affiche la version en cache.
   Change VERSION quand tu veux forcer un nettoyage complet du cache.
 */
-const VERSION = "v9";
+const VERSION = "v10";
 const CACHE = `voyage-${VERSION}`;
 const SHELL = [
   "./",
@@ -17,6 +17,14 @@ const SHELL = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png",
+  "./img/japon.jpg",
+  "./img/thailande.jpg",
+  "./img/tokyo-yanaka.jpg",
+  "./img/tokyo-asakusa.jpg",
+  "./img/hakone.jpg",
+  "./img/kamakura.jpg",
+  "./img/bangkok.jpg",
+  "./img/koh-kood.jpg",
 ];
 
 self.addEventListener("install", (e) => {

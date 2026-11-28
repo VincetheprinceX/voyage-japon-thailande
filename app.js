@@ -1,354 +1,463 @@
-/* App carnet de voyage: rendu des pages à partir de data.js */
+/* Carnet de voyage : rendu des pages à partir de data.js */
 (function () {
   "use strict";
 
   const app = document.getElementById("app");
   const T = window.TRIP || TRIP;
+  const root = document.documentElement;
 
   // ---------- Utilitaires ----------
   const esc = (s) =>
     String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
+  const pad = (n) => String(n).padStart(2, "0");
   const parseDate = (s) => {
     const [y, m, d] = String(s).slice(0, 10).split("-").map(Number);
     return new Date(y, m - 1, d);
   };
-  const todayISO = () => {
-    const n = new Date();
-    return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
-  };
+  const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const todayISO = () => iso(new Date());
+  const addDays = (s, n) => { const d = parseDate(s); d.setDate(d.getDate() + n); return iso(d); };
   const dayDiff = (a, b) => Math.round((parseDate(b) - parseDate(a)) / 86400000);
-
   const fmtDate = (s, opts = { weekday: "long", day: "numeric", month: "long" }) =>
     parseDate(s).toLocaleDateString("fr-FR", opts);
   const fmtShort = (s) => fmtDate(s, { day: "numeric", month: "short" });
-
+  const nuits = (n) => `${n} nuit${n > 1 ? "s" : ""}`;
   const mapsUrl = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+  const store = {
+    get: (k) => { try { return sessionStorage.getItem(k); } catch { return null; } },
+    set: (k, v) => { try { sessionStorage.setItem(k, v); } catch { /* navigation privée */ } },
+  };
 
   const PAYS = {
-    japon: { label: "Japon", flag: "🇯🇵", cls: "jp" },
-    thailande: { label: "Thaïlande", flag: "🇹🇭", cls: "th" },
+    japon: { label: "Japon", flag: "🇯🇵", tz: "Asia/Tokyo", devise: "JPY" },
+    thailande: { label: "Thaïlande", flag: "🇹🇭", tz: "Asia/Bangkok", devise: "THB" },
   };
   const TYPE_ICON = {
     transport: "🚕", train: "🚆", vol: "✈️", hotel: "🏨", visite: "📷", repas: "🍜",
     temple: "🛕", sanctuaire: "⛩️", onsen: "♨️", spa: "💆", bateau: "🛥️", the: "🍵",
-    velo: "🚲", bagages: "🧳", fete: "🎍",
-    shopping: "🛍️", nature: "🌿", plage: "🌊", soiree: "🌙", autre: "📍",
+    velo: "🚲", bagages: "🧳", fete: "🎍", shopping: "🛍️", nature: "🌿", plage: "🌊",
+    soiree: "🌙", autre: "📍",
   };
 
+  // ---------- Données dérivées ----------
   const jours = [...(T.jours || [])].sort((a, b) => a.date.localeCompare(b.date));
   const etapes = [...(T.etapes || [])].sort((a, b) => a.du.localeCompare(b.du));
-  const debut = T.debut || etapes[0]?.du || jours[0]?.date;
-  const fin = T.fin || etapes[etapes.length - 1]?.au || jours[jours.length - 1]?.date;
-  const paysDe = (date) => etapes.find((e) => date >= e.du && date < e.au)?.pays || null;
+  const debut = T.debut || etapes[0]?.du;
+  const fin = T.fin || etapes[etapes.length - 1]?.au;
+  const debutThai = etapes.find((e) => e.pays === "thailande")?.du || fin;
 
-  // Tous les segments de vol, triés, pour "Prochain vol"
+  // Pays d'une date : Japon jusqu'à la veille de la première étape thaïlandaise
+  const paysDe = (date) => (date < debutThai ? "japon" : "thailande");
+  const RANGE = {
+    japon: { du: debut, au: addDays(debutThai, -1) },
+    thailande: { du: debutThai, au: fin },
+  };
+  // Étape (ville) d'une date : celle qui couvre la date, sinon celle qu'on quitte ce jour-là
+  const etapeDe = (date) =>
+    etapes.find((e) => date >= e.du && date < e.au) ||
+    [...etapes].reverse().find((e) => e.au === date && e.pays === paysDe(date)) ||
+    null;
+  const photoDe = (date) => etapeDe(date)?.photo || T.infos?.[paysDe(date)]?.photo;
+  // Un séjour appartient au pays de sa dernière nuit (ex. hôtel de Bangkok réservé dès le 2 janv.)
+  const derniereNuit = (h) => addDays(h.au, -1);
+  const hebergementDe = (e) => (T.reservations?.hebergements || []).find((h) => h.du <= e.du && e.du < h.au);
+
   const segments = (T.reservations?.vols || [])
     .flatMap((v) => (v.segments || []).map((s) => ({ ...s, resa: v })))
     .sort((a, b) => a.depart.localeCompare(b.depart));
-  const nowLocal = () => {
-    const n = new Date();
-    return `${todayISO()} ${String(n.getHours()).padStart(2, "0")}:${String(n.getMinutes()).padStart(2, "0")}`;
+  const nowLocal = () => { const n = new Date(); return `${todayISO()} ${pad(n.getHours())}:${pad(n.getMinutes())}`; };
+
+  // ---------- Pays affiché ----------
+  // Pendant le voyage : le pays du jour. Avant : le Japon. Un choix manuel est gardé pour la session.
+  const paysParDefaut = () => {
+    const t = todayISO();
+    return t >= debut && t <= fin ? paysDe(t) : t > fin ? "thailande" : "japon";
   };
+  let pays = store.get("pays") || paysParDefaut();
+  if (!PAYS[pays]) pays = "japon";
+
+  function setPays(p, { remember = true } = {}) {
+    pays = p;
+    if (remember) store.set("pays", p);
+    root.dataset.pays = p;
+    document.querySelectorAll(".switch button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.pays === p)));
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", p === "japon" ? "#2a0f14" : "#062c33");
+  }
 
   // ---------- Morceaux réutilisables ----------
   const mapLink = (q, label = "Itinéraire") =>
     q ? `<a class="chip" href="${mapsUrl(q)}" target="_blank" rel="noopener">📍 ${esc(label)}</a>` : "";
+  const telLink = (t) => (t ? `<a class="chip" href="tel:${esc(t)}">📞 Appeler</a>` : "");
+  const notice = () => (T.bandeau ? `<div class="notice">${esc(T.bandeau)}</div>` : "");
 
   const activite = (a) => `
-    <li class="act">
-      <span class="act-time">${esc(a.heure || "")}</span>
-      <span class="act-dot" aria-hidden="true">${TYPE_ICON[a.type] || TYPE_ICON.autre}</span>
-      <div class="act-body">
-        <div class="act-title">${esc(a.titre)}</div>
-        ${a.note ? `<div class="act-note">${esc(a.note)}</div>` : ""}
-        ${a.lieu ? `<div class="act-links">${mapLink(a.lieu, a.lieu)}</div>` : ""}
+    <li class="tl-item">
+      <div class="tl-time">${esc(a.heure || "")}</div>
+      <div class="tl-dot" aria-hidden="true">${TYPE_ICON[a.type] || TYPE_ICON.autre}</div>
+      <div class="tl-body">
+        <div class="tl-title">${esc(a.titre)}</div>
+        ${a.note ? `<div class="tl-note">${esc(a.note)}</div>` : ""}
+        ${a.lieu ? `<div class="chips">${mapLink(a.lieu, "Carte")}</div>` : ""}
       </div>
     </li>`;
 
-  const badgePays = (p) => (PAYS[p] ? `<span class="badge ${PAYS[p].cls}">${PAYS[p].flag} ${PAYS[p].label}</span>` : "");
-
-  const banniereExemple = () => (T.bandeau ? `<div class="notice">${esc(T.bandeau)}</div>` : "");
-
-  // Un segment de vol : heure + aéroport au départ et à l'arrivée
   const segHTML = (s) => {
     const [dd, dh] = s.depart.split(" "), [ad, ah] = s.arrivee.split(" ");
     const plus = dayDiff(dd, ad);
     return `
       <div class="flight">
-        <div class="fl-row"><b class="fl-time">${esc(dh)}</b><span>${esc(s.de)}${s.deTerm ? ` · ${esc(s.deTerm)}` : ""}</span></div>
-        <div class="fl-mid"><span class="fl-no">${esc(s.vol || "")}</span><span class="muted small">${fmtShort(dd)}</span></div>
-        <div class="fl-row"><b class="fl-time">${esc(ah)}${plus > 0 ? `<sup>+${plus}</sup>` : ""}</b><span>${esc(s.a)}${s.aTerm ? ` · ${esc(s.aTerm)}` : ""}</span></div>
+        <div class="fl-end"><b>${esc(dh)}</b><span>${esc(s.de)}${s.deTerm ? ` · ${esc(s.deTerm)}` : ""}</span></div>
+        <div class="fl-mid"><span class="fl-line"></span><span class="fl-no">✈ ${esc(s.vol || "")} · ${fmtShort(dd)}</span><span class="fl-line"></span></div>
+        <div class="fl-end"><b>${esc(ah)}${plus > 0 ? `<sup>+${plus}</sup>` : ""}</b><span>${esc(s.a)}${s.aTerm ? ` · ${esc(s.aTerm)}` : ""}</span></div>
       </div>`;
   };
 
-  // ---------- Pages ----------
+  const statut = (s) => (s ? `<span class="badge ${/prévu|à /i.test(s) ? "todo" : "ok"}">${esc(s)}</span>` : "");
+  const extras = (x) => `
+    ${x.alerte ? `<div class="alert">⚠️ ${esc(x.alerte)}</div>` : ""}
+    ${x.note ? `<div class="info-line">ℹ️ ${esc(x.note)}</div>` : ""}
+    ${x.ref ? `<div class="info-line">Réf. <code>${esc(x.ref)}</code></div>` : ""}`;
+
+  const openCount = (l) => (l || []).filter((t) => !t.fait).length;
+
+  // ---------- Accueil ----------
   function pageAccueil() {
-    const t = todayISO();
-    let hero = "";
-    if (debut && t < debut) {
-      const n = dayDiff(t, debut);
-      hero = `<div class="countdown"><span class="big">J-${n}</span><span>avant le départ</span></div>`;
-    } else if (debut && fin && t <= fin) {
-      const n = dayDiff(debut, t) + 1, tot = dayDiff(debut, fin) + 1;
-      hero = `<div class="countdown"><span class="big">Jour ${n}</span><span>sur ${tot}</span></div>`;
-    } else if (fin) {
-      hero = `<div class="countdown"><span class="big">Arigatō !</span><span>Voyage terminé, place aux souvenirs</span></div>`;
+    const P = T.infos[pays], R = RANGE[pays], t = todayISO();
+    const nbJours = dayDiff(R.du, R.au) + 1;
+    const mesEtapes = etapes.filter((e) => e.pays === pays);
+
+    let countdown;
+    if (t < debut) {
+      const n = dayDiff(t, pays === "japon" ? debut : R.du);
+      countdown = `<b>J-${n}</b><span>${pays === "japon" ? "avant le départ" : "avant la Thaïlande"}</span>`;
+    } else if (t >= R.du && t <= R.au) {
+      countdown = `<b>Jour ${dayDiff(R.du, t) + 1}</b><span>sur ${nbJours} en ${P.nom}</span>`;
+    } else if (t < R.du) {
+      countdown = `<b>J-${dayDiff(t, R.du)}</b><span>avant la Thaïlande</span>`;
+    } else {
+      countdown = `<b>${pays === "japon" ? "Arigatō" : "Khop khun"}</b><span>c'était magnifique</span>`;
     }
 
-    const duree = debut && fin ? dayDiff(debut, fin) + 1 : 0;
-    const villes = new Set(etapes.map((e) => e.ville)).size;
-
-    // Jour mis en avant : aujourd'hui pendant le voyage, sinon le premier jour
-    const focus = jours.find((j) => j.date === t) || (t < debut ? jours[0] : null);
-    const focusLabel = focus && focus.date === t ? "Aujourd'hui" : "Premier jour";
+    // Journée mise en avant
+    const focusDate = t >= R.du && t <= R.au ? t : R.du;
+    const focus = jours.find((j) => j.date === focusDate);
+    const focusLabel = focusDate === t ? "Aujourd'hui" : pays === "japon" ? "Le grand départ" : "Arrivée en Thaïlande";
 
     const now = nowLocal();
-    const next = segments.find((s) => s.depart > now);
-    const nextCard = next ? `
-      <section>
-        <h2>Prochain vol · <span class="muted">${fmtDate(next.depart.slice(0, 10))}</span></h2>
-        <div class="card">
-          <div class="card-head"><b>${esc(next.resa.titre)}</b><span class="muted small">${esc(next.resa.compagnie || next.resa.agence || "")}</span></div>
-          ${segHTML(next)}
-          <a class="more" href="#/reservations">Toutes les réservations →</a>
-        </div>
-      </section>` : "";
+    const next = segments.find((s) => s.depart > now && (s.resa.pays || []).includes(pays));
+
+    const v = openCount(T.aVerifier), f = openCount(T.aFaire);
 
     return `
-      ${banniereExemple()}
-      <section class="hero">
-        <h1>${esc(T.titre)}</h1>
-        <p class="muted">${debut ? `Du ${fmtDate(debut, { day: "numeric", month: "long", ...(debut.slice(0, 4) !== fin.slice(0, 4) ? { year: "numeric" } : {}) })} au ${fmtDate(fin, { day: "numeric", month: "long", year: "numeric" })}` : esc(T.sousTitre)}</p>
-        ${hero}
-        ${T.voyageurs?.length ? `<p class="travellers">${T.voyageurs.map(esc).join(" & ")}</p>` : ""}
-        <div class="stats">
-          <div><b>${duree}</b><span>jours</span></div>
-          <div><b>${villes}</b><span>villes</span></div>
-          <div><b>${new Set(etapes.map((e) => e.pays)).size}</b><span>pays</span></div>
+      <section class="hero" style="--photo:url('${esc(P.photo)}')">
+        <div class="hero-content">
+          <div class="hero-kicker">${esc(P.nomLocal || "")}</div>
+          <h1>${esc(P.nom)}</h1>
+          <p class="hero-dates">${fmtDate(R.du, { day: "numeric", month: "long" })} → ${fmtDate(R.au, { day: "numeric", month: "long" })} · ${nbJours} jours</p>
+          <div class="hero-count">${countdown}</div>
+          ${T.voyageurs?.length ? `<p class="hero-who">${T.voyageurs.map(esc).join(" & ")}</p>` : ""}
         </div>
       </section>
 
-      ${(() => {
-        const open = (l) => (l || []).filter((t) => !t.fait).length;
-        const v = open(T.aVerifier), f = open(T.aFaire);
-        return v + f ? `
-      <a class="card pending" href="#/afaire">
-        ${v ? `<span><b>❓ ${v}</b> point${v > 1 ? "s" : ""} à vérifier</span>` : ""}
-        ${f ? `<span><b>⬜ ${f}</b> chose${f > 1 ? "s" : ""} à faire</span>` : ""}
-        <span class="more">Voir →</span>
-      </a>` : "";
-      })()}
+      <div class="page-pad">
+        ${v + f ? `
+        <a class="pending" href="#/afaire">
+          ${v ? `<span class="pill warn">❓ ${v} à vérifier</span>` : ""}
+          ${f ? `<span class="pill">⬜ ${f} à faire</span>` : ""}
+          <span class="pending-go">Voir →</span>
+        </a>` : ""}
 
-      ${nextCard}
+        ${focus ? `
+        <section>
+          <div class="section-head"><h2>${focusLabel}</h2><span class="muted">${fmtDate(focus.date, { weekday: "short", day: "numeric", month: "short" })}</span></div>
+          <a class="day-card" href="#/programme/${focus.date}">
+            <div class="day-card-photo" style="--photo:url('${esc(photoDe(focus.date))}')">
+              <span class="day-card-title">${esc(focus.titre)}</span>
+            </div>
+            <ul class="mini-list">
+              ${(focus.activites || []).slice(0, 4).map((a) => `<li><span>${TYPE_ICON[a.type] || "📍"}</span><span class="mini-time">${esc(a.heure || "")}</span><span class="mini-title">${esc(a.titre)}</span></li>`).join("")}
+            </ul>
+            <span class="more">Voir la journée →</span>
+          </a>
+        </section>` : ""}
 
-      ${focus ? `
-      <section>
-        <h2>${focusLabel} · <span class="muted">${fmtDate(focus.date)}</span></h2>
-        <div class="card">
-          <div class="card-head"><b>${esc(focus.titre)}</b>${badgePays(paysDe(focus.date))}</div>
-          <ul class="acts">${(focus.activites || []).map(activite).join("")}</ul>
-          <a class="more" href="#/itineraire">Tout le programme →</a>
+        ${next ? `
+        <section>
+          <div class="section-head"><h2>Prochain vol</h2><span class="muted">${fmtDate(next.depart.slice(0, 10), { weekday: "short", day: "numeric", month: "short" })}</span></div>
+          <div class="card">
+            <div class="card-head"><b>${esc(next.resa.titre)}</b><span class="muted small">${esc(next.resa.compagnie || next.resa.agence || "")}</span></div>
+            ${segHTML(next)}
+          </div>
+        </section>` : ""}
+
+        <section>
+          <div class="section-head"><h2>Les étapes</h2><span class="muted">${mesEtapes.length} étape${mesEtapes.length > 1 ? "s" : ""}</span></div>
+          <div class="stops">
+            ${mesEtapes.map((e) => {
+              const h = hebergementDe(e);
+              const now = t >= e.du && t < e.au;
+              return `
+              <a class="stop ${now ? "now" : ""}" href="#/programme/${e.du}" style="--photo:url('${esc(e.photo || P.photo)}')">
+                <span class="stop-nights">${nuits(dayDiff(e.du, e.au))}</span>
+                <span class="stop-info">
+                  <b>${esc(e.ville)}</b>
+                  <span>${fmtShort(e.du)} → ${fmtShort(e.au)}</span>
+                  ${h ? `<span class="stop-hotel">🏨 ${esc(h.titre)}</span>` : ""}
+                </span>
+              </a>`;
+            }).join("")}
+          </div>
+        </section>
+
+        ${notice()}
+      </div>`;
+  }
+
+  // ---------- Programme ----------
+  function pageProgramme(dateParam) {
+    const R = RANGE[pays], t = todayISO();
+    const dates = [];
+    for (let d = R.du; d <= R.au; d = addDays(d, 1)) dates.push(d);
+    let sel = dates.includes(dateParam) ? dateParam : dates.includes(t) ? t : dates[0];
+    const idx = dates.indexOf(sel);
+    const jour = jours.find((j) => j.date === sel);
+    const e = etapeDe(sel);
+    const n = dayDiff(debut, sel) + 1;
+
+    const strip = dates.map((d) => {
+      const has = jours.some((j) => j.date === d);
+      return `
+        <a class="strip-day ${d === sel ? "sel" : ""} ${d === t ? "today" : ""} ${has ? "" : "empty"}" href="#/programme/${d}" data-date="${d}">
+          <span class="sd-wd">${fmtDate(d, { weekday: "short" }).replace(".", "")}</span>
+          <span class="sd-num">${parseDate(d).getDate()}</span>
+          <span class="sd-city">${esc((etapeDe(d)?.ville || "").split(" · ").pop() || (d === debut ? "Départ" : "Vol"))}</span>
+        </a>`;
+    }).join("");
+
+    const titre = jour?.titre || (e ? `Journée libre à ${e.ville.split(" · ").pop()}` : "Journée libre");
+    const body = jour?.activites?.length
+      ? `<ol class="timeline">${jour.activites.map(activite).join("")}</ol>`
+      : `<div class="empty-day">🌴<p>Rien de prévu pour l'instant.<br>Profitez !</p></div>`;
+
+    return `
+      <div class="strip" id="strip">${strip}</div>
+      <section class="day-hero" style="--photo:url('${esc(photoDe(sel))}')">
+        <div class="day-hero-content">
+          <span class="day-hero-kicker">Jour ${n} · ${fmtDate(sel)}${sel === t ? " · aujourd'hui" : ""}</span>
+          <h1>${esc(titre)}</h1>
+          ${jour?.ville || e ? `<span class="day-hero-city">📍 ${esc(jour?.ville || e.ville)}</span>` : ""}
         </div>
-      </section>` : ""}
-
-      <section>
-        <h2>Le parcours</h2>
-        <ol class="route">
-          ${etapes.map((e) => `
-            <li class="${PAYS[e.pays]?.cls || ""} ${t >= e.du && t < e.au ? "now" : ""}">
-              <div class="route-city">${PAYS[e.pays]?.flag || ""} ${esc(e.ville)}</div>
-              <div class="muted small">${fmtShort(e.du)} → ${fmtShort(e.au)} · ${dayDiff(e.du, e.au)} nuit${dayDiff(e.du, e.au) > 1 ? "s" : ""}${e.note ? ` · ${esc(e.note)}` : ""}</div>
-            </li>`).join("")}
-        </ol>
-      </section>`;
+      </section>
+      <div class="page-pad" id="day-body">
+        ${body}
+        <nav class="day-nav">
+          ${idx > 0 ? `<a data-dir="prev" href="#/programme/${dates[idx - 1]}">← ${fmtDate(dates[idx - 1], { weekday: "short", day: "numeric" })}</a>` : "<span></span>"}
+          ${idx < dates.length - 1 ? `<a data-dir="next" href="#/programme/${dates[idx + 1]}">${fmtDate(dates[idx + 1], { weekday: "short", day: "numeric" })} →</a>`
+            : pays === "japon" ? `<button class="link" data-goto="thailande">Suite en Thaïlande 🇹🇭 →</button>` : "<span></span>"}
+        </nav>
+      </div>`;
   }
 
-  function pageItineraire() {
-    const t = todayISO();
-    if (!jours.length) return `<h1>Programme</h1><p class="muted">Le programme arrive bientôt.</p>`;
-    let html = `${banniereExemple()}<h1>Programme</h1>`;
-    let paysCourant = null;
-    jours.forEach((j) => {
-      const p = paysDe(j.date);
-      if (p && p !== paysCourant) {
-        paysCourant = p;
-        html += `<h2 class="sep ${PAYS[p].cls}">${PAYS[p].flag} ${PAYS[p].label}</h2>`;
-      }
-      const n = debut ? dayDiff(debut, j.date) + 1 : "";
-      const isToday = j.date === t;
-      html += `
-        <details class="day ${isToday ? "today" : ""}" ${isToday ? "open id=\"today\"" : ""}>
-          <summary>
-            <span class="day-num">J${n}</span>
-            <span class="day-main">
-              <span class="day-date">${fmtDate(j.date)}${isToday ? ` <span class="badge now">Aujourd'hui</span>` : ""}</span>
-              <span class="day-title">${esc(j.titre)}</span>
-              <span class="muted small">${esc(j.ville || "")}${j.activites?.length ? ` · ${j.activites.length} étape${j.activites.length > 1 ? "s" : ""}` : ""}</span>
-            </span>
-          </summary>
-          <ul class="acts">${(j.activites || []).map(activite).join("")}</ul>
-        </details>`;
-    });
-    return html;
-  }
-
+  // ---------- Réservations ----------
   function pageReservations() {
     const R = T.reservations || {};
-    const section = (titre, icon, items, render) =>
-      items?.length ? `<h2>${icon} ${titre}</h2>${items.map(render).join("")}` : "";
-
-    const refLine = (ref) => ref ? `<div class="ref">Réf. <code>${esc(ref)}</code>${ref.includes("•") ? "" : ` <button class="copy" data-copy="${esc(ref)}">Copier</button>`}</div>` : "";
+    const inPays = (d) => d && paysDe(d) === pays;
+    const section = (titre, items, render) =>
+      items?.length ? `<div class="section-head"><h2>${titre}</h2><span class="muted">${items.length}</span></div>${items.map(render).join("")}` : "";
 
     const vol = (v) => `
       <div class="card">
         <div class="card-head"><b>${esc(v.titre)}</b><span class="muted small">${esc([v.compagnie, v.agence].filter(Boolean).join(" · "))}</span></div>
         ${(v.segments || []).map(segHTML).join("")}
-        ${v.alerte ? `<div class="alert">⚠️ ${esc(v.alerte)}</div>` : ""}
         ${v.bagages ? `<div class="info-line">🧳 ${esc(v.bagages)}</div>` : ""}
-        ${v.note ? `<div class="info-line">ℹ️ ${esc(v.note)}</div>` : ""}
-        ${refLine(v.ref)}
+        ${extras(v)}
       </div>`;
 
-    const statut = (s) => (s ? `<span class="badge ${/prévu|à /i.test(s) ? "todo" : "ok"}">${esc(s)}</span>` : "");
-    const extras = (x) => `
-        ${x.alerte ? `<div class="alert">⚠️ ${esc(x.alerte)}</div>` : ""}
-        ${x.note ? `<div class="info-line">ℹ️ ${esc(x.note)}</div>` : ""}
-        ${refLine(x.ref)}`;
-
-    const heb = (h) => `
-      <div class="card">
-        <div class="card-head"><b>${esc(h.titre)}</b>${statut(h.statut) || badgePays(paysDe(h.du))}</div>
-        ${h.sousTitre ? `<div class="muted small">${esc(h.sousTitre)}</div>` : ""}
-        <div>${fmtShort(h.du)} → ${fmtShort(h.au)} · ${dayDiff(h.du, h.au)} nuit${dayDiff(h.du, h.au) > 1 ? "s" : ""}</div>
-        ${h.detail ? `<div class="muted small">${esc(h.detail)}</div>` : ""}
-        ${h.adresse ? `<div class="muted small">${esc(h.adresse)}</div>` : ""}
-        ${h.adresse || h.tel ? `<div class="act-links">${h.adresse ? mapLink(h.maps || h.adresse, "Voir sur la carte") : ""}${h.tel ? `<a class="chip" href="tel:${esc(h.tel)}">📞 Appeler</a>` : ""}</div>` : ""}
-        ${extras(h)}
+    const heb = (h) => {
+      const e = etapeDe(derniereNuit(h));
+      return `
+      <div class="card hotel">
+        <div class="hotel-photo" style="--photo:url('${esc(e?.photo || T.infos[pays].photo)}')">
+          <span class="hotel-nights">${nuits(dayDiff(h.du, h.au))}</span>
+          ${statut(h.statut)}
+        </div>
+        <div class="hotel-body">
+          <b class="hotel-name">${esc(h.titre)}</b>
+          ${h.sousTitre ? `<div class="muted small">${esc(h.sousTitre)}</div>` : ""}
+          <div class="hotel-dates">${fmtDate(h.du, { weekday: "short", day: "numeric", month: "short" })} → ${fmtDate(h.au, { weekday: "short", day: "numeric", month: "short" })}</div>
+          ${h.detail ? `<div class="muted small">${esc(h.detail)}</div>` : ""}
+          ${h.adresse ? `<div class="muted small">${esc(h.adresse)}</div>` : ""}
+          ${h.adresse || h.tel ? `<div class="chips">${h.adresse ? mapLink(h.maps || h.adresse, "Carte") : ""}${telLink(h.tel)}</div>` : ""}
+          ${extras(h)}
+        </div>
       </div>`;
+    };
 
     const generic = (x) => `
       <div class="card">
         <div class="card-head"><b>${esc(x.titre)}</b>${statut(x.statut)}</div>
-        ${x.date ? `<div>${fmtDate(x.date)}${x.heure ? ` · ${esc(x.heure)}` : ""}</div>` : ""}
+        ${x.date ? `<div>${fmtDate(x.date)}${x.heure ? ` · <b>${esc(x.heure)}</b>` : ""}</div>` : ""}
         ${x.detail ? `<div class="muted small">${esc(x.detail)}</div>` : ""}
-        ${x.lieu ? `<div class="act-links">${mapLink(x.lieu, "Voir sur la carte")}</div>` : ""}
+        ${x.lieu ? `<div class="chips">${mapLink(x.lieu, "Carte")}</div>` : ""}
         ${extras(x)}
       </div>`;
 
     const body =
-      section("Vols", "✈️", R.vols, vol) +
-      section("Hébergements", "🏨", R.hebergements, heb) +
-      section("Transports", "🚄", R.transports, generic) +
-      section("Activités", "🎟️", R.activites, generic);
+      section("🏨 Hébergements", (R.hebergements || []).filter((h) => inPays(derniereNuit(h))), heb) +
+      section("✈️ Vols", (R.vols || []).filter((v) => (v.pays || []).includes(pays)), vol) +
+      section("🚄 Transports", (R.transports || []).filter((x) => inPays(x.date)), generic) +
+      section("🎟️ Activités", (R.activites || []).filter((x) => inPays(x.date)), generic);
 
-    return `${banniereExemple()}<h1>Réservations</h1>${body || `<p class="muted">Aucune réservation pour l'instant.</p>`}`;
+    return `<div class="page-pad top">
+      <h1 class="page-title">Réservations <span>${PAYS[pays].flag}</span></h1>
+      ${body || `<p class="muted">Aucune réservation pour l'instant.</p>`}
+    </div>`;
   }
 
+  // ---------- À faire ----------
   function pageAFaire() {
     const checklist = (titre, items, mark) => {
       const list = (items || []).slice().sort((a, b) => a.fait - b.fait);
       return list.length ? `
-      <h2>${titre} <span class="muted small">${list.filter((t) => t.fait).length} / ${list.length} réglés</span></h2>
-      <div class="card">
-        <ul class="todo">${list.map((t) => `<li class="${t.fait ? "done" : ""}"><span aria-hidden="true">${t.fait ? "✅" : mark}</span><span><span class="txt">${esc(t.texte)}</span>${t.reponse ? `<span class="answer">→ ${esc(t.reponse)}</span>` : ""}</span></li>`).join("")}</ul>
-      </div>` : "";
+      <div class="section-head"><h2>${titre}</h2><span class="muted">${list.filter((t) => t.fait).length} / ${list.length} réglés</span></div>
+      <div class="progress"><span style="width:${Math.round((100 * list.filter((t) => t.fait).length) / list.length)}%"></span></div>
+      <ul class="todo">${list.map((t) => `
+        <li class="${t.fait ? "done" : ""}">
+          <span class="todo-mark" aria-hidden="true">${t.fait ? "✓" : mark}</span>
+          <span><span class="txt">${esc(t.texte)}</span>${t.reponse ? `<span class="answer">→ ${esc(t.reponse)}</span>` : ""}</span>
+        </li>`).join("")}
+      </ul>` : "";
     };
-    const body = checklist("❓ À vérifier", T.aVerifier, "❓") + checklist("⬜ À faire", T.aFaire, "⬜");
-    return `<h1>À faire</h1>${body || `<p class="muted">Rien à faire pour l'instant 🎉</p>`}`;
+    return `<div class="page-pad top">
+      <h1 class="page-title">À faire</h1>
+      <p class="muted small">Pour tout le voyage, Japon et Thaïlande.</p>
+      ${checklist("❓ À vérifier", T.aVerifier, "?")}
+      ${checklist("☐ À faire", T.aFaire, "")}
+    </div>`;
   }
 
-  let infosPays = null;
+  // ---------- Infos ----------
   function pageInfos() {
-    const I = T.infos || {};
-    const keys = Object.keys(I);
-    if (!infosPays) infosPays = paysDe(todayISO()) || keys[0];
-    const P = I[infosPays];
-    const code = infosPays === "japon" ? "JPY" : "THB";
+    const P = T.infos[pays];
+    const code = PAYS[pays].devise;
     const taux = T.taux?.[code];
-
     return `
-      <h1>Infos pratiques</h1>
-      <div class="seg" role="tablist">
-        ${keys.map((k) => `<button role="tab" data-pays="${k}" aria-selected="${k === infosPays}">${I[k].drapeau} ${esc(I[k].nom)}</button>`).join("")}
-      </div>
-
-      <div class="card time-card">
-        <div><span class="muted small">Heure locale</span><b data-tz="${esc(P.fuseau)}"></b></div>
-        <div><span class="muted small">En France</span><b data-tz="Europe/Paris"></b></div>
-      </div>
-
-      ${taux ? `
-      <div class="card">
-        <div class="card-head"><b>Convertisseur</b><span class="muted small">1 € ≈ ${taux} ${code}</span></div>
-        <div class="conv">
-          <label><span>${code}</span><input type="number" inputmode="decimal" id="conv-local" placeholder="0"></label>
-          <span aria-hidden="true">⇄</span>
-          <label><span>EUR</span><input type="number" inputmode="decimal" id="conv-eur" placeholder="0"></label>
+      <section class="hero small" style="--photo:url('${esc(P.photo)}')">
+        <div class="hero-content">
+          <div class="hero-kicker">${esc(P.nomLocal || "")}</div>
+          <h1>Infos ${esc(P.nom)}</h1>
         </div>
-      </div>` : ""}
+      </section>
+      <div class="page-pad">
+        <div class="card time-card">
+          <div><span class="muted small">Heure locale</span><b data-tz="${esc(P.fuseau)}"></b></div>
+          <div><span class="muted small">En France</span><b data-tz="Europe/Paris"></b></div>
+        </div>
 
-      ${(P.fiches || []).map((f) => `
+        ${taux ? `
         <div class="card">
-          <div class="card-head"><b>${esc(f.titre)}</b></div>
-          <ul class="plain">${f.lignes.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
-        </div>`).join("")}
+          <div class="card-head"><b>💱 Convertisseur</b><span class="muted small">1 € ≈ ${taux} ${code}</span></div>
+          <div class="conv">
+            <label><span>${code}</span><input type="number" inputmode="decimal" id="conv-local" placeholder="0"></label>
+            <span aria-hidden="true">⇄</span>
+            <label><span>EUR</span><input type="number" inputmode="decimal" id="conv-eur" placeholder="0"></label>
+          </div>
+        </div>` : ""}
 
-      ${P.phrases?.length ? `
-      <h2>Phrases utiles</h2>
-      <div class="card">
-        <dl class="phrases">${P.phrases.map((p) => `<dt>${esc(p.fr)}</dt><dd>${esc(p.local)}</dd>`).join("")}</dl>
-      </div>` : ""}`;
+        <div class="fiches">
+          ${(P.fiches || []).map((f) => `
+            <div class="card fiche">
+              <b>${esc(f.titre)}</b>
+              <ul class="plain">${f.lignes.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
+            </div>`).join("")}
+        </div>
+
+        ${P.phrases?.length ? `
+        <div class="section-head"><h2>💬 Phrases utiles</h2></div>
+        <div class="card">
+          <dl class="phrases">${P.phrases.map((p) => `<div><dt>${esc(p.fr)}</dt><dd>${esc(p.local)}</dd></div>`).join("")}</dl>
+        </div>` : ""}
+
+        <p class="credits">Photos : Unsplash</p>
+      </div>`;
   }
 
   // ---------- Routeur ----------
-  const ROUTES = { accueil: pageAccueil, itineraire: pageItineraire, reservations: pageReservations, afaire: pageAFaire, infos: pageInfos };
+  const ROUTES = { accueil: pageAccueil, programme: pageProgramme, reservations: pageReservations, afaire: pageAFaire, infos: pageInfos };
 
-  function render() {
-    const route = (location.hash.replace(/^#\/?/, "") || "accueil").split("/")[0];
-    const page = ROUTES[route] ? route : "accueil";
-    app.innerHTML = ROUTES[page]();
+  function render({ keepScroll = false } = {}) {
+    const [route, param] = location.hash.replace(/^#\/?/, "").split("/");
+    const page = ROUTES[route] ? route : route === "itineraire" ? "programme" : "accueil";
+
+    // Un jour d'un autre pays dans l'URL : on bascule sur ce pays
+    if (page === "programme" && param && /^\d{4}-\d{2}-\d{2}$/.test(param) && paysDe(param) !== pays) setPays(paysDe(param));
+
+    app.innerHTML = ROUTES[page](param);
+    app.dataset.page = page;
     document.querySelectorAll(".tabbar a").forEach((a) =>
       a.setAttribute("aria-current", a.dataset.tab === page ? "page" : "false"));
-    window.scrollTo(0, 0);
-    if (page === "itineraire") document.getElementById("today")?.scrollIntoView({ block: "start" });
+    if (!keepScroll) window.scrollTo(0, 0);
     if (page === "infos") bindInfos();
+    if (page === "programme") bindProgramme();
     tick();
   }
 
+  function bindProgramme() {
+    const strip = document.getElementById("strip");
+    strip?.querySelector(".sel")?.scrollIntoView({ inline: "center", block: "nearest" });
+    // Balayer à gauche / à droite pour changer de jour
+    const body = document.getElementById("day-body");
+    let x0 = null, y0 = null;
+    body?.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    body?.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      const target = body.querySelector(dx < 0 ? ".day-nav [data-dir='next']" : ".day-nav [data-dir='prev']");
+      if (target?.getAttribute("href")) location.hash = target.getAttribute("href");
+    });
+  }
+
   function bindInfos() {
-    app.querySelectorAll(".seg button").forEach((b) =>
-      b.addEventListener("click", () => { infosPays = b.dataset.pays; render(); }));
     const loc = document.getElementById("conv-local"), eur = document.getElementById("conv-eur");
     if (!loc) return;
-    const taux = T.taux[infosPays === "japon" ? "JPY" : "THB"];
+    const taux = T.taux[PAYS[pays].devise];
     loc.addEventListener("input", () => { eur.value = loc.value ? (loc.value / taux).toFixed(2) : ""; });
     eur.addEventListener("input", () => { loc.value = eur.value ? Math.round(eur.value * taux) : ""; });
   }
 
-  // Bouton "Copier" pour les références
+  // Sélecteur de pays (barre du haut + boutons dans les pages)
+  document.querySelectorAll(".switch button").forEach((b) =>
+    b.addEventListener("click", () => {
+      if (b.dataset.pays === pays) return;
+      setPays(b.dataset.pays);
+      const route = location.hash.replace(/^#\/?/, "").split("/")[0];
+      if (route === "programme" || route === "itineraire") location.hash = "#/programme";
+      else render();
+    }));
   app.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-copy]");
+    const b = e.target.closest("[data-goto]");
     if (!b) return;
-    navigator.clipboard?.writeText(b.dataset.copy).then(() => {
-      b.textContent = "Copié ✓";
-      setTimeout(() => (b.textContent = "Copier"), 1500);
-    });
+    setPays(b.dataset.goto);
+    location.hash = "#/programme";
   });
 
-  // Horloges (barre du haut + page infos)
+  // Horloge du pays affiché
   const timeIn = (tz) => new Date().toLocaleTimeString("fr-FR", { timeZone: tz, hour: "2-digit", minute: "2-digit" });
   function tick() {
-    document.getElementById("clocks").textContent = `🇯🇵 ${timeIn("Asia/Tokyo")}  🇹🇭 ${timeIn("Asia/Bangkok")}`;
+    document.getElementById("clock").textContent = `🕐 ${timeIn(PAYS[pays].tz)}`;
     document.querySelectorAll("[data-tz]").forEach((el) => (el.textContent = timeIn(el.dataset.tz)));
   }
   setInterval(tick, 30000);
 
-  document.getElementById("brand").textContent = T.titre;
-  const ouverts = [...(T.aVerifier || []), ...(T.aFaire || [])].filter((t) => !t.fait).length;
+  // Pastille du nombre de points ouverts
+  const ouverts = openCount(T.aVerifier) + openCount(T.aFaire);
   const badge = document.getElementById("tab-count");
   if (badge && ouverts) { badge.textContent = ouverts; badge.hidden = false; }
-  window.addEventListener("hashchange", render);
+
+  setPays(pays, { remember: false });
+  window.addEventListener("hashchange", () => render());
   render();
 
   // Mode hors-ligne

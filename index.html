@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-pays="japon">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,13 +13,18 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="img/japon.jpg" as="image">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <span class="brand" id="brand">Japon & Thaïlande</span>
-      <span class="clocks" id="clocks"></span>
+      <div class="switch" role="tablist" aria-label="Choisir le pays">
+        <button role="tab" data-pays="japon" aria-selected="true"><span class="flag">🇯🇵</span> Japon</button>
+        <button role="tab" data-pays="thailande" aria-selected="false"><span class="flag">🇹🇭</span> Thaïlande</button>
+        <span class="switch-thumb" aria-hidden="true"></span>
+      </div>
+      <span class="clock" id="clock" aria-label="Heure locale"></span>
     </div>
   </header>
 
@@ -30,7 +35,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>
       <span>Accueil</span>
     </a>
-    <a href="#/itineraire" data-tab="itineraire">
+    <a href="#/programme" data-tab="programme">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>
       <span>Programme</span>
     </a>
