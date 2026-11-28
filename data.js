@@ -224,7 +224,6 @@ const TRIP = {
     { pays: "japon", icone: "🎫", date: "2026-12-28", titre: "Pass Hakone / Kamakura", detail: "L'acheter et vérifier sa date d'activation." },
     { pays: "japon", icone: "🚲", date: "2026-12-31", titre: "Appli de vélos en libre-service", detail: "HELLO CYCLING ou une autre, pour le 31 déc. et le 1er janv." },
     { pays: "japon", icone: "🧳", date: "2027-01-02", titre: "Consigne à bagages à Tokyo", detail: "Selon le quartier de shopping et le trajet vers Narita." },
-    { pays: "japon", icone: "⚖️", date: "2027-01-02", titre: "Bagages du vol Thai Lion Air", detail: "Seulement 10 kg en soute par personne : acheter un supplément ou voyager léger." },
     { pays: "thailande", icone: "📱", date: "2027-01-03", titre: "Carte SIM / eSIM Thaïlande", detail: "Du 3 au 9 janv." },
     { pays: "thailande", icone: "🛵", date: "2027-01-04", titre: "Scooter à Koh Kood", detail: "À réserver pour le séjour du 4 au 9 janv." },
     { pays: "thailande", icone: "🛂", date: "2027-01-09", titre: "Infos passeport sur ba.com", detail: "À renseigner dans « Gérer ma réservation » avant le vol retour." },
@@ -256,8 +255,7 @@ const TRIP = {
         segments: [
           { vol: "SL395", de: "Tokyo Narita NRT", depart: "2027-01-02 17:20", a: "Bangkok Don Mueang DMK", arrivee: "2027-01-03 00:15" },
         ],
-        bagages: "Par personne : 1 bagage cabine (7 kg max, 56 × 36 × 23 cm), 1 bagage en soute (10 kg max). Pas de petit sac en plus",
-        alerte: "Seulement 10 kg en soute par personne, alors que le vol aller en autorise 2 × 23 kg. Prévoir d'acheter un supplément ou de voyager plus léger.",
+        bagages: "Par personne : 1 bagage cabine (7 kg max, 56 × 36 × 23 cm), 1 bagage en soute (10 kg). Supplément de 20 kg ajouté sur la valise en soute de Marine. Pas de petit sac en plus",
         note: "Siège attribué à l'enregistrement.",
       },
       {
