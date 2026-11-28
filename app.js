@@ -133,7 +133,7 @@
         const open = (l) => (l || []).filter((t) => !t.fait).length;
         const v = open(T.aVerifier), f = open(T.aFaire);
         return v + f ? `
-      <a class="card pending" href="#/reservations">
+      <a class="card pending" href="#/afaire">
         ${v ? `<span><b>❓ ${v}</b> point${v > 1 ? "s" : ""} à vérifier</span>` : ""}
         ${f ? `<span><b>⬜ ${f}</b> chose${f > 1 ? "s" : ""} à faire</span>` : ""}
         <span class="more">Voir →</span>
@@ -236,26 +236,26 @@
         ${extras(x)}
       </div>`;
 
-    const checklist = (id, titre, items, mark) => {
-      const list = (items || []).slice().sort((a, b) => a.fait - b.fait);
-      return list.length ? `
-      <h2 id="${id}">${titre} <span class="muted small">${list.filter((t) => t.fait).length} / ${list.length} réglés</span></h2>
-      <div class="card">
-        <ul class="todo">${list.map((t) => `<li class="${t.fait ? "done" : ""}"><span aria-hidden="true">${t.fait ? "✅" : mark}</span><span><span class="txt">${esc(t.texte)}</span>${t.reponse ? `<span class="answer">→ ${esc(t.reponse)}</span>` : ""}</span></li>`).join("")}</ul>
-      </div>` : "";
-    };
-    const todoHTML =
-      checklist("verifier", "❓ À vérifier", T.aVerifier, "❓") +
-      checklist("afaire", "✅ À faire", T.aFaire, "⬜");
-
     const body =
-      todoHTML +
       section("Vols", "✈️", R.vols, vol) +
       section("Hébergements", "🏨", R.hebergements, heb) +
       section("Transports", "🚄", R.transports, generic) +
       section("Activités", "🎟️", R.activites, generic);
 
     return `${banniereExemple()}<h1>Réservations</h1>${body || `<p class="muted">Aucune réservation pour l'instant.</p>`}`;
+  }
+
+  function pageAFaire() {
+    const checklist = (titre, items, mark) => {
+      const list = (items || []).slice().sort((a, b) => a.fait - b.fait);
+      return list.length ? `
+      <h2>${titre} <span class="muted small">${list.filter((t) => t.fait).length} / ${list.length} réglés</span></h2>
+      <div class="card">
+        <ul class="todo">${list.map((t) => `<li class="${t.fait ? "done" : ""}"><span aria-hidden="true">${t.fait ? "✅" : mark}</span><span><span class="txt">${esc(t.texte)}</span>${t.reponse ? `<span class="answer">→ ${esc(t.reponse)}</span>` : ""}</span></li>`).join("")}</ul>
+      </div>` : "";
+    };
+    const body = checklist("❓ À vérifier", T.aVerifier, "❓") + checklist("⬜ À faire", T.aFaire, "⬜");
+    return `<h1>À faire</h1>${body || `<p class="muted">Rien à faire pour l'instant 🎉</p>`}`;
   }
 
   let infosPays = null;
@@ -302,7 +302,7 @@
   }
 
   // ---------- Routeur ----------
-  const ROUTES = { accueil: pageAccueil, itineraire: pageItineraire, reservations: pageReservations, infos: pageInfos };
+  const ROUTES = { accueil: pageAccueil, itineraire: pageItineraire, reservations: pageReservations, afaire: pageAFaire, infos: pageInfos };
 
   function render() {
     const route = (location.hash.replace(/^#\/?/, "") || "accueil").split("/")[0];
@@ -345,6 +345,9 @@
   setInterval(tick, 30000);
 
   document.getElementById("brand").textContent = T.titre;
+  const ouverts = [...(T.aVerifier || []), ...(T.aFaire || [])].filter((t) => !t.fait).length;
+  const badge = document.getElementById("tab-count");
+  if (badge && ouverts) { badge.textContent = ouverts; badge.hidden = false; }
   window.addEventListener("hashchange", render);
   render();
 

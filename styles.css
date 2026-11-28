@@ -72,7 +72,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 /* ===== Barre d'onglets ===== */
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
-  display: grid; grid-template-columns: repeat(4, 1fr);
+  display: grid; grid-template-columns: repeat(5, 1fr);
   background: var(--surface);
   border-top: 1px solid var(--line);
   padding-bottom: env(safe-area-inset-bottom);
@@ -258,3 +258,12 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .todo li.done span + span > :not(.answer) { text-decoration: line-through; }
 a.card.pending { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 14px; text-decoration: none; }
 a.card.pending .more { margin: 0 0 0 auto; }
+
+/* ===== Onglet À faire ===== */
+.tabbar a { position: relative; font-size: .68rem; white-space: nowrap; }
+.tab-count {
+  position: absolute; top: 7px; left: calc(50% + 6px);
+  min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px;
+  background: var(--jp); color: #fff; font-size: .65rem; line-height: 17px; text-align: center;
+}
+.tab-count[hidden] { display: none; }
