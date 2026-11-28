@@ -201,6 +201,8 @@ const TRIP = {
     { texte: "Renseigner les infos passeport sur ba.com (« Gérer ma réservation »)", fait: false },
     { texte: "Enregistrement en ligne China Southern (à partir du 25 déc.)", fait: false },
     { texte: "Installer HELLO CYCLING ou un autre service de vélos (31 déc. – 1er janv.)", fait: false },
+    { texte: "Réserver un scooter à Koh Kood (4 – 9 janv.)", fait: false },
+    { texte: "Carte SIM / eSIM pour le Japon (27 déc. – 2 janv.) et la Thaïlande (3 – 9 janv.)", fait: false },
     { texte: "Romancecar du 28 décembre", fait: true },
     { texte: "Onsen privé Hakone Yuryo", fait: true },
     { texte: "Hébergement à Hakone (Kōgō Hakone-Yumoto 101)", fait: true },
