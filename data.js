@@ -1,0 +1,414 @@
+/*
+  ============================================================
+  DONNÉES DU VOYAGE: le seul fichier à modifier pour le contenu.
+  ============================================================
+  - Dates au format "AAAA-MM-JJ", heures au format "HH:MM".
+  - pays: "japon" ou "thailande".
+  - Ne mets PAS de numéros de passeport ni de données bancaires ici:
+    le site est public (voir README.md).
+*/
+
+const TRIP = {
+  titre: "Japon & Thaïlande",
+  sousTitre: "Notre carnet de voyage",
+  // Bandeau affiché en haut des pages tant que le programme n'est pas complet (mettre "" pour le retirer)
+  bandeau: "Programme en construction : il manque encore les activités en Thaïlande.",
+
+  voyageurs: ["Marine the Queen", "Vince the Prince"],
+  debut: "2026-12-26",
+  fin: "2027-01-10",
+
+  // Taux de change approximatifs pour le convertisseur (1 € = ...)
+  taux: { JPY: 160, THB: 38 },
+
+  // Grandes étapes (une par hébergement). "au" = jour du départ.
+  etapes: [
+    { pays: "japon", ville: "Tokyo · Yanaka", du: "2026-12-27", au: "2026-12-28" },
+    { pays: "japon", ville: "Hakone", du: "2026-12-28", au: "2026-12-29" },
+    { pays: "japon", ville: "Kamakura", du: "2026-12-29", au: "2026-12-31" },
+    { pays: "japon", ville: "Tokyo · Asakusa", du: "2026-12-31", au: "2027-01-02" },
+    { pays: "thailande", ville: "Bangkok", du: "2027-01-03", au: "2027-01-04" },
+    { pays: "thailande", ville: "Koh Kood", du: "2027-01-04", au: "2027-01-09" },
+  ],
+
+  // Programme jour par jour
+  // type (pour l'icône) : vol, train, transport, hotel, temple, sanctuaire, visite, nature, onsen, spa,
+  //                       bateau, plage, the, repas, shopping, velo, bagages, fete, autre
+  jours: [
+    {
+      date: "2026-12-26",
+      ville: "Paris",
+      titre: "Départ !",
+      activites: [
+        { heure: "08:05", titre: "Arrivée à l'aéroport CDG, terminal 1", type: "transport", note: "3 h avant le vol international" },
+        { heure: "11:05", titre: "Vol CZ348 Paris → Canton", type: "vol", note: "China Southern · sièges 58A / 58B · environ 12 h de vol" },
+      ],
+    },
+    {
+      date: "2026-12-27",
+      ville: "Tokyo",
+      titre: "Arrivée à Tokyo",
+      activites: [
+        { heure: "06:05", titre: "Arrivée à Canton (CAN), terminal 2", type: "vol", note: "Correspondance de 2 h 45" },
+        { heure: "08:50", titre: "Vol CZ385 Canton → Tokyo Haneda", type: "vol" },
+        { heure: "13:35", titre: "Arrivée à Tokyo Haneda (HND), terminal 3", type: "vol" },
+        { heure: "15:00", titre: "Installation à l'Airbnb de Yanaka", type: "hotel", note: "Arrivée possible à partir de 15 h", lieu: "7-chōme-17-7 Yanaka, Taitō-ku, Tokyo" },
+        { heure: "15:10", titre: "Balade dans les ruelles de Yanaka", type: "visite", note: "Jusqu'à 16:30, tant qu'il fait encore jour", lieu: "Yanaka, Taitō-ku, Tokyo" },
+        { heure: "16:30", titre: "Retour à l'Airbnb, sieste et repos", type: "hotel", note: "Jusqu'à 17:45" },
+        { heure: "18:00", titre: "Taxi vers Ueno", type: "transport" },
+        { heure: "18:30", titre: "Head spa chez Riraspa à Ueno Okachimachi", type: "spa", note: "Jusqu'à 19:50 (80 min) · Hayama Building, 3e étage · 2 min à pied de la gare d'Okachimachi, 4 min de la gare d'Ueno", lieu: "東京都台東区上野6-5-1 羽山ビル3F" },
+        { heure: "20:00", titre: "Retour en taxi à Yanaka", type: "transport", note: "Vers 20:00–20:30, puis soirée tranquille" },
+      ],
+    },
+    {
+      date: "2026-12-28",
+      ville: "Hakone",
+      titre: "Tokyo → Hakone",
+      activites: [
+        { titre: "Airbnb → Nippori, puis train jusqu'à Shinjuku", type: "train" },
+        { heure: "10:00", titre: "Romancecar Hakone 3 : Shinjuku → Hakone-Yumoto", type: "train", note: "Arrivée 11:27 · voiture 05, places 4A et 4B · il faut aussi un billet de base ou un pass" },
+        { titre: "Sanctuaire Hakone-jinja et son torii au bord du lac", type: "sanctuaire", lieu: "Hakone Shrine" },
+        { titre: "Promenade autour du lac Ashi", type: "nature", lieu: "Lake Ashi, Hakone" },
+        { titre: "Bateau pirate sur le lac", type: "bateau", note: "Si la météo le permet", lieu: "Hakone Sightseeing Cruise Motohakone-ko" },
+        { heure: "17:30", titre: "Onsen privé à Hakone Yuryo, bain Yamazakura", type: "onsen", note: "Jusqu'à 19:30 · 2 personnes · réservé, paiement sur place", lieu: "Hakone Yuryo" },
+        { titre: "Nuit au Kōgō Hakone-Yumoto 101", type: "hotel", note: "Arrivée possible 15:00 – 23:00", lieu: "神奈川県足柄下郡箱根町湯本386-38" },
+      ],
+    },
+    {
+      date: "2026-12-29",
+      ville: "Hakone → Kamakura",
+      titre: "Hakone puis Kamakura",
+      activites: [
+        { heure: "10:00", titre: "Check-out du Kōgō Hakone-Yumoto 101", type: "bagages", note: "Au plus tard (départ 8:00 – 10:00). Laisser les valises dans une consigne de la gare de Hakone-Yumoto pour la matinée" },
+        { titre: "Owakudani", type: "nature", lieu: "Owakudani, Hakone" },
+        { titre: "Gora Park", type: "nature", lieu: "Gora Park, Hakone" },
+        { titre: "Balade en forêt", type: "nature" },
+        { titre: "Pavillon de thé Hakuundo Chaen", type: "the", lieu: "Hakuundo Chaen, Gora, Hakone" },
+        { titre: "Départ pour Kamakura", type: "train", note: "En fin de matinée ou en début d'après-midi" },
+        { titre: "Installation à l'Hotel Metropolitan Kamakura", type: "hotel", lieu: "Hotel Metropolitan Kamakura, 1-8-1 Komachi, Kamakura" },
+        { titre: "Komachi-dori", type: "shopping", lieu: "Komachi-dori, Kamakura" },
+        { titre: "Sanctuaire Tsurugaoka Hachimangu", type: "sanctuaire", lieu: "Tsurugaoka Hachimangu, Kamakura" },
+      ],
+    },
+    {
+      date: "2026-12-30",
+      ville: "Kamakura",
+      titre: "Kamakura",
+      activites: [
+        { titre: "Temple Hase-dera", type: "temple", lieu: "Hasedera, Kamakura" },
+        { titre: "Sanctuaire Sasuke Inari", type: "sanctuaire", lieu: "Sasuke Inari Shrine, Kamakura" },
+        { titre: "Balade avec le train Enoden", type: "train" },
+        { titre: "Plage de Yuigahama", type: "plage", lieu: "Yuigahama Beach, Kamakura" },
+        { titre: "Temple Engaku-ji", type: "temple", lieu: "Engaku-ji, Kamakura" },
+        { titre: "Petites rues et shopping", type: "shopping" },
+      ],
+    },
+    {
+      date: "2026-12-31",
+      ville: "Tokyo",
+      titre: "Kamakura → Tokyo · Réveillon",
+      activites: [
+        { heure: "11:00", titre: "Check-out de l'Hotel Metropolitan Kamakura", type: "hotel", note: "Au plus tard" },
+        { titre: "Retour à Tokyo", type: "train" },
+        { heure: "15:00", titre: "Installation à l'Airbnb d'Asakusa", type: "hotel", note: "Arrivée possible à partir de 15 h", lieu: "6-chōme-31-4 Asakusa, Taitō-ku, Tokyo" },
+        { titre: "Réveillon du Nouvel An au temple Sensō-ji", type: "fete", note: "Profiter de l'ambiance sur place", lieu: "Senso-ji, Asakusa, Tokyo" },
+        { titre: "Vélo possible", type: "velo", note: "Selon la météo" },
+      ],
+    },
+    {
+      date: "2027-01-01",
+      ville: "Tokyo",
+      titre: "Nouvel An à Tokyo",
+      activites: [
+        { titre: "Temple Gotokuji, le temple des maneki-neko", type: "temple", lieu: "Gotokuji, Setagaya, Tokyo" },
+        { titre: "Autres visites de Tokyo", type: "visite", note: "Selon les envies et la météo" },
+        { titre: "Vélo possible", type: "velo", note: "Si le temps le permet" },
+      ],
+    },
+    {
+      date: "2027-01-02",
+      ville: "Tokyo",
+      titre: "Dernier jour à Tokyo · Tokyo → Bangkok",
+      activites: [
+        { heure: "10:00", titre: "Check-out de l'Airbnb d'Asakusa", type: "hotel" },
+        { titre: "Valises à la consigne", type: "bagages", note: "Près du quartier de shopping ou d'une gare pratique pour Narita. Garder seulement le nécessaire pour la journée" },
+        { titre: "Environ 1 h 30 de shopping : Uniqlo, Onitsuka Tiger, Loft", type: "shopping", note: "Loft : papeterie, cartes postales et souvenirs" },
+        { titre: "Déjeuner", type: "repas" },
+        { heure: "15:00", titre: "Récupérer les valises, puis train jusqu'à Narita", type: "train", note: "⚠️ Narita, pas Haneda : compter 1 h à 1 h 30 depuis le centre de Tokyo. En partant à 15 h, on arrive vers 16 h – 16 h 30, alors que l'enregistrement ferme en général 1 h avant le vol (16:20). Mieux vaut partir vers 13 h – 13 h 30" },
+        { heure: "17:20", titre: "Vol SL395 Tokyo Narita → Bangkok Don Mueang", type: "vol", note: "Thai Lion Air · ⚠️ 10 kg max en soute par personne" },
+      ],
+    },
+    {
+      date: "2027-01-03",
+      ville: "Bangkok",
+      titre: "Arrivée à Bangkok",
+      activites: [
+        { heure: "00:15", titre: "Arrivée à Bangkok Don Mueang (DMK)", type: "vol", note: "Arrivée en pleine nuit" },
+        { titre: "Taxi jusqu'à Villa De Pranakorn", type: "transport", note: "Chambre réservée dès le 2 janv. : elle est à nous en pleine nuit", lieu: "Villa De Pranakorn, 543 Maha Chai Road, Bangkok" },
+      ],
+    },
+    {
+      date: "2027-01-04",
+      ville: "Koh Kood",
+      titre: "Bangkok → Trat → Koh Kood",
+      activites: [
+        { heure: "10:00", titre: "Check-out et taxi vers l'aéroport Suvarnabhumi", type: "hotel", note: "Compter 45 min à 1 h depuis la vieille ville" },
+        { heure: "11:15", titre: "Arrivée à l'aéroport Suvarnabhumi (BKK)", type: "transport", note: "⚠️ Suvarnabhumi, pas Don Mueang où on a atterri le 3" },
+        { heure: "12:45", titre: "Vol Bangkok → Trat", type: "vol" },
+        { heure: "13:45", titre: "Arrivée à Trat (TDX)", type: "vol" },
+        { titre: "Transfert vers Koh Kood (taxi jusqu'à l'embarcadère, puis bateau)", type: "bateau", note: "⚠️ Vérifier l'heure du dernier bateau de l'après-midi" },
+        { titre: "Installation à l'Ajinta Resort, villa avec piscine", type: "hotel", note: "Arrivée possible 15:00 – 22:00", lieu: "Ajinta Resort, Koh Kood" },
+      ],
+    },
+    {
+      date: "2027-01-08",
+      ville: "Koh Kood",
+      titre: "Changement de chambre à l'Ajinta Resort",
+      activites: [
+        { heure: "12:00", titre: "Check-out de la villa avec piscine", type: "hotel", note: "Au plus tard. Demander à la réception de garder ou de déplacer les bagages" },
+        { heure: "15:00", titre: "Installation dans la chambre Grand Deluxe Jacuzzi vue mer", type: "hotel" },
+      ],
+    },
+    {
+      date: "2027-01-09",
+      ville: "Koh Kood → Bangkok",
+      titre: "Trat → Bangkok → retour",
+      activites: [
+        { heure: "12:00", titre: "Check-out de l'Ajinta Resort", type: "hotel", note: "Au plus tard (départ tardif possible jusqu'à 18:00, avec un supplément de 50 %)" },
+        { titre: "Bateau Koh Kood → Trat, puis taxi jusqu'à l'aéroport", type: "bateau", note: "Prendre un bateau qui laisse assez de marge avant le vol de 17:45" },
+        { heure: "17:45", titre: "Vol Trat → Bangkok Suvarnabhumi", type: "vol" },
+        { heure: "18:45", titre: "Arrivée à Bangkok Suvarnabhumi (BKK)", type: "vol", note: "Billets séparés : récupérer les bagages et les ré-enregistrer chez British Airways" },
+        { heure: "23:05", titre: "Vol BA2230 Bangkok → Londres Gatwick", type: "vol" },
+      ],
+    },
+    {
+      date: "2027-01-10",
+      ville: "Genève",
+      titre: "Retour à la maison",
+      activites: [
+        { heure: "05:25", titre: "Arrivée à Londres Gatwick, terminal Sud", type: "vol", note: "Correspondance de 2 h 20, même terminal" },
+        { heure: "07:45", titre: "Vol BA2550 Londres Gatwick → Genève", type: "vol" },
+        { heure: "10:30", titre: "Arrivée à Genève, terminal 1", type: "vol" },
+      ],
+    },
+  ],
+
+  // Liste "À faire" (onglet Réservations). fait: true = coché
+  aFaire: [
+    { texte: "Acheter le pass Hakone / Kamakura et vérifier sa date d'activation", fait: false },
+    { texte: "Choisir une consigne à bagages pour le 2 janvier (selon le quartier de shopping et le trajet vers Narita)", fait: false },
+    { texte: "Régler les bagages du vol Thai Lion Air (10 kg en soute par personne)", fait: false },
+    { texte: "Renseigner les infos passeport sur ba.com (« Gérer ma réservation »)", fait: false },
+    { texte: "Enregistrement en ligne China Southern (à partir du 25 déc.)", fait: false },
+    { texte: "Installer HELLO CYCLING ou un autre service de vélos (31 déc. – 1er janv.)", fait: false },
+    { texte: "Romancecar du 28 décembre", fait: true },
+    { texte: "Onsen privé Hakone Yuryo", fait: true },
+    { texte: "Hébergement à Hakone (Kōgō Hakone-Yumoto 101)", fait: true },
+    { texte: "Hotel Metropolitan Kamakura", fait: true },
+    { texte: "Villa De Pranakorn (Bangkok)", fait: true },
+    { texte: "Ajinta Resort (Koh Kood), villa du 4 au 8 janv.", fait: true },
+    { texte: "Ajinta Resort, chambre jacuzzi du 8 au 9 janv.", fait: true },
+  ],
+
+  // Points à vérifier et questions en suspens (onglet Réservations + accueil).
+  // fait: true = réglé ; reponse : ce qui a été décidé
+  aVerifier: [
+    { texte: "Narita, le 2 janv. : partir de Tokyo à 15 h ou avancer à 13 h 30 ? À 15 h, on arrive vers 16 h – 16 h 30, alors que l'enregistrement ferme en général vers 16:20.", fait: false },
+    { texte: "Bangkok, le 3 janv. : arrivée à l'hôtel vers 1 h du matin, alors que l'accueil est indiqué jusqu'à minuit. Prévenir Villa De Pranakorn de l'arrivée tardive.", fait: false },
+    { texte: "Hakone, le 29 déc. : check-out à 10:00 au plus tard, avant Owakudani, Gora et le salon de thé. Prévoir la consigne de la gare de Hakone-Yumoto.", fait: false },
+    { texte: "Koh Kood : vérifier l'heure du dernier bateau le 4 janv. après l'atterrissage à Trat (13:45), et choisir un bateau assez tôt le 9 pour le vol de 17:45.", fait: false },
+    { texte: "Head spa Riraspa : réservé ou seulement prévu ?", fait: false },
+    { texte: "Airbnb Yanaka : à quelle heure faut-il partir le 28 déc. ?", fait: false },
+    { texte: "Thaïlande : activités prévues à Bangkok le 3 janv. ou à Koh Kood (snorkeling, cascades, kayak…) ?", fait: false },
+    { texte: "Vol Bangkok ⇄ Trat : quelle compagnie ? (pour l'enregistrement et les bagages autorisés)", fait: false },
+    { texte: "Nuit du 8 au 9 janv. : il manquait un hébergement.", fait: true, reponse: "Réglé : 2e chambre à l'Ajinta Resort (Grand Deluxe Jacuzzi vue mer)." },
+  ],
+
+  // Réservations, affichées dans l'onglet "Réservations"
+  // ref : seule la fin est affichée (le site est public). Les références complètes sont dans les e-mails.
+  reservations: {
+    vols: [
+      {
+        titre: "Paris → Tokyo",
+        compagnie: "China Southern Airlines",
+        agence: "lastminute.com",
+        ref: "•••053",
+        segments: [
+          { vol: "CZ348", de: "Paris CDG", deTerm: "T1", depart: "2026-12-26 11:05", a: "Canton CAN", aTerm: "T2", arrivee: "2026-12-27 06:05" },
+          { vol: "CZ385", de: "Canton CAN", deTerm: "T2", depart: "2026-12-27 08:50", a: "Tokyo Haneda HND", aTerm: "T3", arrivee: "2026-12-27 13:35" },
+        ],
+        bagages: "Par personne : 2 bagages en soute, 1 bagage cabine, 1 petit sac (40 × 30 × 15 cm)",
+        note: "Sièges 58A / 58B. Enregistrement en ligne sur le site de China Southern à partir du 25 déc.",
+      },
+      {
+        titre: "Tokyo → Bangkok",
+        compagnie: "Thai Lion Air",
+        agence: "Booking.com",
+        ref: "•••MZMR",
+        segments: [
+          { vol: "SL395", de: "Tokyo Narita NRT", depart: "2027-01-02 17:20", a: "Bangkok Don Mueang DMK", arrivee: "2027-01-03 00:15" },
+        ],
+        bagages: "Par personne : 1 bagage cabine (7 kg max, 56 × 36 × 23 cm), 1 bagage en soute (10 kg max). Pas de petit sac en plus",
+        alerte: "Seulement 10 kg en soute par personne, alors que le vol aller en autorise 2 × 23 kg. Prévoir d'acheter un supplément ou de voyager plus léger.",
+        note: "Siège attribué à l'enregistrement.",
+      },
+      {
+        titre: "Bangkok ⇄ Trat",
+        agence: "Gotogate",
+        ref: "•••136",
+        segments: [
+          { vol: "Aller", de: "Bangkok Suvarnabhumi BKK", depart: "2027-01-04 12:45", a: "Trat TDX", arrivee: "2027-01-04 13:45" },
+          { vol: "Retour", de: "Trat TDX", depart: "2027-01-09 17:45", a: "Bangkok Suvarnabhumi BKK", arrivee: "2027-01-09 18:45" },
+        ],
+        bagages: "À vérifier dans « Mes réservations » sur Gotogate",
+      },
+      {
+        titre: "Bangkok → Genève",
+        compagnie: "British Airways",
+        agence: "ba.com",
+        ref: "•••Z5D",
+        segments: [
+          { vol: "BA2230", de: "Bangkok BKK", depart: "2027-01-09 23:05", a: "Londres Gatwick LGW", aTerm: "Sud", arrivee: "2027-01-10 05:25" },
+          { vol: "BA2550", de: "Londres Gatwick LGW", deTerm: "Sud", depart: "2027-01-10 07:45", a: "Genève GVA", aTerm: "T1", arrivee: "2027-01-10 10:30" },
+        ],
+        bagages: "Par personne : 1 bagage en soute de 23 kg, 1 bagage cabine et 1 sac à main / sacoche",
+        note: "Renseigner les infos passeport (API) dans « Gérer ma réservation » sur ba.com.",
+      },
+    ],
+    hebergements: [
+      {
+        titre: "Airbnb à Yanaka",
+        du: "2026-12-27", au: "2026-12-28",
+        adresse: "7-chōme-17-7 Yanaka, Taitō-ku, Tokyo",
+        detail: "Arrivée à partir de 15:00",
+      },
+      {
+        titre: "Kōgō Hakone-Yumoto 101",
+        sousTitre: "康郷 箱根湯本101",
+        du: "2026-12-28", au: "2026-12-29",
+        adresse: "神奈川県足柄下郡箱根町湯本386-38",
+        detail: "Arrivée 15:00 – 23:00 · départ 8:00 – 10:00",
+        statut: "Confirmé",
+        note: "À Hakone-Yumoto, comme l'onsen Hakone Yuryo.",
+      },
+      {
+        titre: "Hotel Metropolitan Kamakura",
+        du: "2026-12-29", au: "2026-12-31",
+        adresse: "1-8-1 Komachi, Kamakura, Kanagawa",
+        maps: "Hotel Metropolitan Kamakura",
+        detail: "Arrivée 15:00 – minuit · départ jusqu'à 11:00",
+        tel: "+81467601111",
+        statut: "Confirmé",
+      },
+      {
+        titre: "Airbnb à Asakusa",
+        du: "2026-12-31", au: "2027-01-02",
+        adresse: "6-chōme-31-4 Asakusa, Taitō-ku, Tokyo",
+        detail: "Arrivée après 15:00 · départ avant 10:00",
+      },
+      {
+        titre: "Villa De Pranakorn",
+        sousTitre: "Bangkok · chambre Deluxe",
+        du: "2027-01-02", au: "2027-01-04",
+        adresse: "543 Maha Chai Road, Bangkok 10200",
+        maps: "Villa De Pranakorn, Bangkok",
+        detail: "Arrivée 14:00 – minuit · départ jusqu'à 12:00",
+        tel: "+6622211122",
+        statut: "Confirmé",
+        alerte: "On arrive vers 1 h du matin le 3 janv. (atterrissage à 00:15 à Don Mueang), après la fin de l'accueil indiquée (minuit) : prévenir l'hôtel de l'arrivée tardive.",
+        note: "Réservée dès le 2 janv. pour que la chambre soit à nous en pleine nuit.",
+      },
+      {
+        titre: "Ajinta Resort",
+        sousTitre: "Koh Kood · villa avec piscine tropicale",
+        du: "2027-01-04", au: "2027-01-08",
+        adresse: "5 Moo 5, Klong Hin Beach, Koh Kood, Trat 23000",
+        maps: "Ajinta Resort, Koh Kood",
+        detail: "Petit-déjeuner compris · arrivée 15:00 – 22:00 · départ jusqu'à 12:00",
+        tel: "+66816514744",
+        statut: "Confirmé",
+      },
+      {
+        titre: "Ajinta Resort, 2e chambre",
+        sousTitre: "Koh Kood · Grand Deluxe Jacuzzi vue mer",
+        du: "2027-01-08", au: "2027-01-09",
+        adresse: "5 Moo 5, Klong Hin Beach, Koh Kood, Trat 23000",
+        maps: "Ajinta Resort, Koh Kood",
+        detail: "Arrivée 15:00 · départ 12:00 (départ tardif jusqu'à 18:00, avec un supplément de 50 %) · payé",
+        tel: "+66948291965",
+        statut: "Confirmé",
+        note: "Même hôtel, autre chambre : on change de chambre le 8.",
+      },
+    ],
+    transports: [
+      {
+        titre: "Romancecar Hakone 3",
+        statut: "Payé",
+        date: "2026-12-28", heure: "10:00",
+        detail: "Shinjuku 10:00 → Hakone-Yumoto 11:27 · voiture 05, places 4A et 4B · supplément de 2 300 ¥ payé pour 2",
+        alerte: "Le billet express seul ne suffit pas : il faut aussi un billet de transport de base ou un pass valable.",
+      },
+    ],
+    activites: [
+      {
+        titre: "Head spa chez Riraspa à Ueno",
+        statut: "Prévu",
+        date: "2026-12-27", heure: "18:30",
+        detail: "80 min · Hayama Building, 3e étage · 2 min à pied de la gare d'Okachimachi",
+        lieu: "東京都台東区上野6-5-1 羽山ビル3F",
+      },
+      {
+        titre: "Onsen privé à Hakone Yuryo",
+        statut: "Confirmé",
+        date: "2026-12-28", heure: "17:30",
+        detail: "Bain privé Yamazakura · 120 min pour 2 · paiement sur place",
+        lieu: "Hakone Yuryo",
+      },
+    ],
+  },
+
+  // Infos pratiques par pays (onglet "Infos")
+  infos: {
+    japon: {
+      nom: "Japon",
+      drapeau: "🇯🇵",
+      fuseau: "Asia/Tokyo",
+      monnaie: "Yen (JPY)",
+      fiches: [
+        { titre: "Urgences", lignes: ["Police : 110", "Ambulance / pompiers : 119"] },
+        { titre: "Électricité", lignes: ["Prises type A (2 fiches plates), 100 V", "Adaptateur nécessaire"] },
+        { titre: "Argent", lignes: ["Le liquide reste très utilisé", "Retrait aux distributeurs des 7-Eleven et des bureaux de poste", "Pas de pourboire"] },
+        { titre: "Savoir-vivre", lignes: ["Retirer ses chaussures dans les maisons, ryokans et certains temples", "Pas de téléphone à voix haute dans les trains", "On ne mange pas en marchant"] },
+      ],
+      phrases: [
+        { fr: "Bonjour", local: "Konnichiwa" },
+        { fr: "Merci (beaucoup)", local: "Arigatō (gozaimasu)" },
+        { fr: "Excusez-moi / pardon", local: "Sumimasen" },
+        { fr: "Oui / non", local: "Hai / Iie" },
+        { fr: "Combien ça coûte ?", local: "Ikura desu ka ?" },
+        { fr: "L'addition, s'il vous plaît", local: "Okaikei onegaishimasu" },
+        { fr: "Parlez-vous anglais ?", local: "Eigo o hanasemasu ka ?" },
+      ],
+    },
+    thailande: {
+      nom: "Thaïlande",
+      drapeau: "🇹🇭",
+      fuseau: "Asia/Bangkok",
+      monnaie: "Baht (THB)",
+      fiches: [
+        { titre: "Urgences", lignes: ["Police touristique : 1155 (anglais)", "Police : 191", "Urgences médicales : 1669"] },
+        { titre: "Électricité", lignes: ["Prises types A, B, C et O, 220 V", "Les prises françaises passent souvent, adaptateur conseillé"] },
+        { titre: "Argent", lignes: ["Frais fixes à chaque retrait (environ 220 THB)", "Négocier dans les marchés et les tuk-tuks", "Pourboire apprécié mais pas obligatoire"] },
+        { titre: "Savoir-vivre", lignes: ["Épaules et genoux couverts dans les temples", "Ne jamais critiquer la famille royale", "Ne pas toucher la tête des gens"] },
+      ],
+      phrases: [
+        { fr: "Bonjour", local: "Sawasdee khrap (homme) / kha (femme)" },
+        { fr: "Merci", local: "Khop khun khrap / kha" },
+        { fr: "Pas de souci", local: "Mai pen rai" },
+        { fr: "Combien ?", local: "Tao rai ?" },
+        { fr: "Pas épicé, s'il vous plaît", local: "Mai phet" },
+        { fr: "Délicieux", local: "Aroi" },
+      ],
+    },
+  },
+};
