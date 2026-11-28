@@ -66,6 +66,7 @@ const TRIP = {
       ville: "Hakone",
       titre: "Tokyo → Hakone",
       activites: [
+        { titre: "Check-out de l'Airbnb Yanaka", type: "hotel", note: "À 10:00 au plus tard. En pratique, partir vers 9:00 – 9:15 pour le Romancecar de 10:00 à Shinjuku" },
         { titre: "Airbnb → Nippori, puis train jusqu'à Shinjuku", type: "train" },
         { heure: "10:00", titre: "Romancecar Hakone 3 : Shinjuku → Hakone-Yumoto", type: "train", note: "Arrivée 11:27 · voiture 05, places 4A et 4B · il faut aussi un billet de base ou un pass" },
         { titre: "Sanctuaire Hakone-jinja et son torii au bord du lac", type: "sanctuaire", lieu: "Hakone Shrine" },
@@ -210,7 +211,6 @@ const TRIP = {
     { pays: "japon", icone: "⏰", date: "2027-01-02", titre: "Heure de départ pour Narita", detail: "15 h ou 13 h 30 ? À 15 h, on arrive vers 16 h – 16 h 30, alors que l'enregistrement ferme en général vers 16:20." },
     { pays: "japon", icone: "🧳", date: "2026-12-29", titre: "Valises à Hakone le matin", detail: "Check-out à 10:00 au plus tard, avant Owakudani, Gora et le salon de thé : prévoir la consigne de la gare de Hakone-Yumoto." },
     { pays: "japon", icone: "💆", date: "2026-12-27", titre: "Head spa Riraspa", detail: "Réservé ou seulement prévu ?" },
-    { pays: "japon", icone: "🏠", date: "2026-12-28", titre: "Départ de l'Airbnb Yanaka", detail: "À quelle heure faut-il libérer le logement ?" },
     { pays: "thailande", icone: "🚐", date: "2027-01-03", titre: "Transfert aéroport → Villa De Pranakorn", detail: "Pas de réponse à la demande Booking. Email envoyé à info@villadepranakorn.com (arrivée à Don Mueang à 00:15, transfert + prix demandés) : en attente de réponse." },
     { pays: "thailande", icone: "🛥️", date: "2027-01-09", titre: "Retour de Koh Kood le 9", detail: "Le billet indique 14:00 pour la navette et pour le bateau : confirmer avec l'Ajinta l'heure de prise en charge, et vérifier que la traversée + le taxi laissent assez de marge pour le vol de 17:45." },
     { pays: "thailande", icone: "✈️", date: "2027-01-04", titre: "Compagnie du vol Bangkok ⇄ Trat", detail: "Pour savoir où s'enregistrer et quels bagages sont autorisés." },
@@ -288,7 +288,7 @@ const TRIP = {
         titre: "Airbnb à Yanaka",
         du: "2026-12-27", au: "2026-12-28",
         adresse: "7-chōme-17-7 Yanaka, Taitō-ku, Tokyo",
-        detail: "Arrivée à partir de 15:00",
+        detail: "Arrivée après 15:00 · départ avant 10:00",
       },
       {
         titre: "Kōgō Hakone-Yumoto 101",
