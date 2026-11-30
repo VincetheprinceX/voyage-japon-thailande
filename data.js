@@ -12,7 +12,7 @@ const TRIP = {
   titre: "Japon & Thaïlande",
   sousTitre: "Notre carnet de voyage",
   // Bandeau affiché en haut des pages tant que le programme n'est pas complet (mettre "" pour le retirer)
-  bandeau: "Programme en construction : il manque encore la journée à Bangkok (3 janv.).",
+  bandeau: "",
 
   voyageurs: ["Marine the Queen", "Vince the Prince"],
   debut: "2026-12-25",
@@ -158,10 +158,19 @@ const TRIP = {
     {
       date: "2027-01-03",
       ville: "Bangkok",
-      titre: "Arrivée à Bangkok",
+      titre: "Vieux Bangkok et Chinatown",
       activites: [
-        { heure: "00:15", titre: "Arrivée à Bangkok Don Mueang (DMK)", type: "vol", note: "Arrivée en pleine nuit" },
+        { heure: "00:15", titre: "Arrivée à Bangkok Don Mueang (DMK)", type: "vol", note: "Arrivée en pleine nuit. Seulement 2 h de décalage avec Tokyo : 8 h à Bangkok, 10 h à Tokyo" },
         { titre: "Transfert de l'hôtel jusqu'à Villa De Pranakorn", type: "transport", note: "⚠️ Choisi, en cours de réservation : berline de l'hôtel pour 2 avec bagages, 1 700 THB payés à l'avance. Le chauffeur attend dans le terminal à la sortie (Exit Gate) 11, avec une pancarte de l'hôtel. Chambre réservée dès le 2 janv. : elle est à nous en pleine nuit", lieu: "Villa De Pranakorn, 543 Maha Chai Road, Bangkok", gps: [13.7499, 100.5043] },
+        { heure: "10:30", titre: "Réveil tranquille et petit-déjeuner à l'hôtel", type: "repas", note: "Pas de réveil trop tôt après l'arrivée de nuit. Piscine si l'envie, puis on se prépare sans se presser" },
+        { heure: "12:00", titre: "Marché aux fleurs Pak Khlong Talat", type: "visite", note: "Orchidées, roses, lotus et guirlandes de jasmin, fleuristes et compositions traditionnelles. Ambiance locale et photos", lieu: "Pak Khlong Talat, Bangkok", gps: [13.7417, 100.4963] },
+        { heure: "13:00", titre: "Déjeuner thaï dans le quartier", type: "repas", note: "Un petit restaurant autour du marché aux fleurs" },
+        { heure: "14:00", titre: "Talat Noi, le vieux quartier chinois", type: "visite", note: "Petites ruelles historiques, anciennes maisons chinoises, street art, vieux ateliers, petits cafés et coins photo", lieu: "Talat Noi, Bangkok", gps: [13.7335, 100.5130] },
+        { heure: "15:15", titre: "Song Wat Road", type: "visite", note: "Ancienne rue commerçante : façades historiques, vieilles boutiques, pause dans un café", lieu: "Song Wat Road, Bangkok", gps: [13.7376, 100.5085] },
+        { heure: "16:00", titre: "Wat Traimit, le temple du Bouddha d'or", type: "temple", note: "Le Bouddha en or massif de 5,5 tonnes. Horaires à vérifier : le temple ferme en général vers 17:00, ne pas arriver plus tard. Épaules et genoux couverts", lieu: "Wat Traimit, Bangkok", gps: [13.7380, 100.5137] },
+        { heure: "17:30", titre: "Yaowarat, la grande rue de Chinatown", type: "visite", note: "Enseignes lumineuses, lanternes, petites ruelles et ambiance animée", lieu: "Yaowarat Road, Bangkok", gps: [13.7412, 100.5083] },
+        { heure: "18:30", titre: "Dîner street food à Chinatown", type: "repas", note: "Spécialités chinoises et thaïes, plusieurs petites adresses au fil de la balade" },
+        { titre: "Retour à l'hôtel en Grab ou en taxi", type: "transport", note: "Tout est modulable selon la météo et la fatigue. Priorités : marché aux fleurs, Talat Noi, Wat Traimit et Chinatown. Pour se déplacer : Grab ou les bateaux. On ne cherche pas à tout faire" },
       ],
     },
     {
@@ -275,7 +284,6 @@ const TRIP = {
     { pays: "japon", icone: "⏰", date: "2027-01-02", titre: "Heure de départ pour Narita", detail: "15 h ou 13 h 30 ? À 15 h, on arrive vers 16 h – 16 h 30, alors que l'enregistrement ferme en général vers 16:20." },
     { pays: "japon", icone: "🧳", date: "2026-12-29", titre: "Valises à Hakone le matin", detail: "Check-out à 10:00 au plus tard, avant Owakudani, Gora et le salon de thé : prévoir la consigne de la gare de Hakone-Yumoto." },
     { pays: "thailande", icone: "🛥️", date: "2027-01-09", titre: "Retour de Koh Kood le 9", detail: "Le billet indique 14:00 pour la navette et pour le bateau : confirmer avec l'Ajinta l'heure de prise en charge, et vérifier que la traversée + le taxi laissent assez de marge pour le vol de 17:45." },
-    { pays: "thailande", icone: "🛕", date: "2027-01-03", titre: "Journée à Bangkok le 3 janv.", detail: "Le programme de Koh Kood est prêt : il manque encore les envies pour Bangkok (temples, marchés, massage…)." },
   ],
 
   // Choses à faire avant ou pendant le voyage
