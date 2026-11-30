@@ -62,10 +62,6 @@
   const derniereNuit = (h) => addDays(h.au, -1);
   const hebergementDe = (e) => (T.reservations?.hebergements || []).find((h) => h.du <= e.du && e.du < h.au);
 
-  const segments = (T.reservations?.vols || [])
-    .flatMap((v) => (v.segments || []).map((s) => ({ ...s, resa: v })))
-    .sort((a, b) => a.depart.localeCompare(b.depart));
-  const nowLocal = () => { const n = new Date(); return `${todayISO()} ${pad(n.getHours())}:${pad(n.getMinutes())}`; };
 
   // ---------- Pays affiché ----------
   // Pendant le voyage : le pays du jour. Avant : le Japon. Un choix manuel est gardé pour la session.
@@ -101,7 +97,6 @@
       <div class="tl-body">
         <div class="tl-title">${esc(a.titre)}</div>
         ${a.note ? `<div class="tl-note">${esc(a.note)}</div>` : ""}
-        ${a.lieu ? `<div class="chips">${mapLink(a.lieu, "Carte")}</div>` : ""}
       </div>
     </li>`;
 
@@ -151,6 +146,153 @@
       ${galerie(j, max)}
     </article>`;
 
+  // ---------- Carte du voyage (Leaflet, chargé seulement quand une carte est affichée) ----------
+  const lieuxCarte = jours.flatMap((j) =>
+    (j.activites || []).map((a, i) => ({ ...a, date: j.date, i })).filter((a) => Array.isArray(a.gps)));
+  const memeLieu = (a, b) => a && b && Math.abs(a[0] - b[0]) < 1e-4 && Math.abs(a[1] - b[1]) < 1e-4;
+  const dist2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
+  let leafletP = null, carte = null;
+
+  const loadLeaflet = () => leafletP || (leafletP = new Promise((ok, ko) => {
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css";
+    document.head.appendChild(css);
+    const s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js";
+    s.onload = () => ok(window.L);
+    s.onerror = () => { leafletP = null; s.remove(); ko(new Error("leaflet")); };
+    document.head.appendChild(s);
+  }));
+
+  const carteHTML = ({ plein = false } = {}) => `
+    <div class="map-wrap ${plein ? "full" : ""}">
+      <div class="map" id="map"><div class="map-msg">🗺️ Chargement de la carte…</div></div>
+      <div class="map-hint" id="map-hint" hidden></div>
+      ${plein ? "" : `<a class="map-full" href="#/carte" aria-label="Carte en plein écran">⤢</a>`}
+    </div>`;
+
+  async function initCarte({ focusDate, focusIdx, plein = false } = {}) {
+    const el = document.getElementById("map");
+    if (!el) return;
+    let L;
+    try { L = await loadLeaflet(); } catch {
+      el.querySelector(".map-msg").textContent = "🗺️ Carte indisponible sans connexion";
+      return;
+    }
+    if (!el.isConnected) return; // on a changé de page entre-temps
+    el.innerHTML = "";
+    const hint = document.getElementById("map-hint");
+    const t = todayISO();
+    const map = (carte = L.map(el, { zoomControl: plein, scrollWheelZoom: plein, zoomSnap: 0.5 }));
+    // Fond OpenStreetMap (en mode sombre, les tuiles sont inversées en CSS)
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(map);
+
+    const mesEtapes = etapes.filter((e) => e.pays === pays && e.gps);
+    const etapeProche = (gps) => mesEtapes.reduce((b, e) => (!b || dist2(e.gps, gps) < dist2(b.gps, gps) ? e : b), null);
+    // Lieux du pays affiché, sans ceux qui sont déjà l'hébergement d'une étape ; regroupés par endroit
+    const groupes = [];
+    lieuxCarte
+      .filter((a) => paysDe(a.date) === pays && !mesEtapes.some((e) => memeLieu(e.gps, a.gps)))
+      .forEach((a) => {
+        const g = groupes.find((x) => memeLieu(x.gps, a.gps));
+        g ? g.items.push(a) : groupes.push({ gps: a.gps, items: [a] });
+      });
+
+    const quand = (a) => `${fmtDate(a.date, { weekday: "short", day: "numeric", month: "short" })}${a.heure ? ` · ${esc(a.heure)}` : ""}`;
+    const lieuxLayer = L.layerGroup();
+    const markers = new Map();
+    groupes.forEach((g) => {
+      const a0 = g.items[0];
+      const aujourdhui = g.items.some((a) => a.date === (focusDate || t)); // lieux du jour mis en avant
+      const icon = L.divIcon({
+        className: "", iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -14],
+        html: `<span class="pin ${aujourdhui ? "today" : ""}">${TYPE_ICON[a0.type] || "📍"}</span>`,
+      });
+      const m = L.marker(g.gps, { icon, title: a0.titre }).bindPopup(`
+        <div class="pop">
+          ${g.items.map((a) => `<b>${esc(a.titre)}</b><span class="pop-when">${quand(a)}</span>
+            <span class="pop-links"><a href="#/programme/${a.date}">Voir la journée</a><a href="${mapsUrl(a.lieu)}" target="_blank" rel="noopener">Maps ↗</a></span>`).join("")}
+        </div>`, { maxWidth: 240 });
+      lieuxLayer.addLayer(m);
+      g.items.forEach((a) => markers.set(`${a.date}/${a.i}`, m));
+    });
+
+    // Parcours entre les étapes
+    const accent = getComputedStyle(root).getPropertyValue("--accent").trim() || "#c8323c";
+    if (mesEtapes.length > 1) {
+      L.polyline(mesEtapes.map((e) => e.gps), { color: accent, weight: 3, opacity: 0.8, dashArray: "6 8" }).addTo(map);
+    }
+    // Lieux autour d'une étape (rayon d'environ 25 km : on laisse de côté aéroports et ports lointains)
+    const lieuxDe = (e) => groupes.filter((g) => etapeProche(g.gps) === e && dist2(g.gps, e.gps) < 0.25 ** 2).map((g) => g.gps);
+    // Marqueur d'étape(s). Vu de loin, les étapes très proches (les 2 séjours à Tokyo) n'en font qu'un.
+    const marqueurEtapes = (liste) => {
+      const nums = liste.map((e) => mesEtapes.indexOf(e) + 1);
+      const ici = liste.some((e) => t >= e.du && t < e.au);
+      const large = nums.length > 1;
+      const icon = L.divIcon({
+        className: "", iconSize: [large ? 46 : 34, 34], iconAnchor: [large ? 23 : 17, 17], popupAnchor: [0, -16],
+        html: `<span class="pin-etape ${ici ? "now" : ""}">${nums.join("·")}</span>`,
+      });
+      // Popup ouvert sur la carte (pas sur le marqueur, qui peut être remplacé pendant le zoom)
+      const html = `<div class="pop">${liste.map((e, k) => {
+          const h = hebergementDe(e);
+          return `
+            <b>${nums[k]}. ${esc(e.ville)}</b>
+            <span class="pop-when">${fmtShort(e.du)} → ${fmtShort(e.au)} · ${nuits(dayDiff(e.du, e.au))}</span>
+            ${h ? `<span class="pop-when">🏨 ${esc(h.titre)}</span>` : ""}
+            <span class="pop-links"><a href="#/programme/${e.du}">Le programme</a>${h ? `<a href="${mapsUrl(h.maps || h.adresse)}" target="_blank" rel="noopener">Maps ↗</a>` : ""}</span>`;
+        }).join("")}</div>`;
+      const ouvrir = () => L.popup({ maxWidth: 240, offset: [0, -14] }).setLatLng(liste[0].gps).setContent(html).openOn(map);
+      return L.marker(liste[0].gps, { icon, title: liste.map((e) => e.ville).join(" / "), zIndexOffset: 1000 })
+        .on("click", () => {
+          const pts = [...liste.map((e) => e.gps), ...liste.flatMap(lieuxDe)];
+          if (pts.length < 2) return ouvrir();
+          map.once("moveend", ouvrir);
+          map.flyToBounds(pts, { padding: [44, 44], maxZoom: 15, duration: 0.8 });
+        });
+    };
+    const PROCHE = 0.04 ** 2; // environ 4 km
+    const amas = [];
+    mesEtapes.forEach((e) => {
+      const a = amas.find((x) => dist2(x[0].gps, e.gps) < PROCHE);
+      a ? a.push(e) : amas.push([e]);
+    });
+    const etapesLoin = L.layerGroup(amas.map(marqueurEtapes));
+    const etapesPres = L.layerGroup(mesEtapes.map((e) => marqueurEtapes([e])));
+
+    // Les lieux n'apparaissent qu'en zoomant (sinon ils se superposent)
+    const SEUIL = 10.5;
+    const majLieux = () => {
+      const voir = map.getZoom() >= SEUIL;
+      if (voir && !map.hasLayer(lieuxLayer)) lieuxLayer.addTo(map);
+      if (!voir && map.hasLayer(lieuxLayer)) map.removeLayer(lieuxLayer);
+      const [on, off] = map.getZoom() >= 12 ? [etapesPres, etapesLoin] : [etapesLoin, etapesPres];
+      if (map.hasLayer(off)) map.removeLayer(off);
+      if (!map.hasLayer(on)) on.addTo(map);
+      if (hint) {
+        hint.hidden = false;
+        hint.textContent = voir ? `📍 ${groupes.length} lieux du programme` : "Touchez une étape pour voir ses lieux";
+      }
+    };
+    map.on("zoomend", majLieux);
+
+    // Vue de départ : le jour demandé, sinon aujourd'hui pendant le voyage, sinon tout le parcours
+    const R = RANGE[pays];
+    const jourVu = focusDate || (t >= R.du && t <= R.au ? t : null);
+    const ptsJour = jourVu ? lieuxCarte.filter((a) => a.date === jourVu).map((a) => a.gps) : [];
+    const etapeJour = jourVu && etapeDe(jourVu);
+    if (etapeJour?.gps && !focusDate) ptsJour.push(etapeJour.gps);
+    if (ptsJour.length) map.fitBounds(ptsJour, { paddingTopLeft: [40, 50], paddingBottomRight: [40, 50], maxZoom: 15 });
+    else if (mesEtapes.length) map.fitBounds(mesEtapes.map((e) => e.gps), { paddingTopLeft: [44, 50], paddingBottomRight: [44, 56], maxZoom: 12 });
+    else map.setView(pays === "japon" ? [35.5, 139.4] : [12.5, 101.5], 8);
+    majLieux();
+    if (focusIdx != null) markers.get(`${focusDate}/${focusIdx}`)?.openPopup();
+  }
+
   // Points encore ouverts pour le pays affiché, dans l'ordre des dates (sans date à la fin)
   const openList = (l) => (l || [])
     .filter((t) => !t.fait && (t.pays || pays) === pays)
@@ -179,9 +321,6 @@
     const focusDate = t >= R.du && t <= R.au ? t : R.du;
     const focus = jours.find((j) => j.date === focusDate);
     const focusLabel = focusDate === t ? "Aujourd'hui" : pays === "japon" ? "Le grand départ" : "Arrivée en Thaïlande";
-
-    const now = nowLocal();
-    const next = segments.find((s) => s.depart > now && (s.resa.pays || []).includes(pays));
 
     const v = openCount(T.aVerifier), f = openCount(T.aFaire);
 
@@ -234,15 +373,10 @@
           </a>
         </section>` : ""}
 
-        ${next ? `
         <section>
-          <div class="section-head"><h2>Prochain vol</h2><span class="muted">${fmtDate(next.depart.slice(0, 10), { weekday: "short", day: "numeric", month: "short" })}</span></div>
-          <div class="card">
-            <div class="card-head"><b>${esc(next.resa.titre)}</b><span class="muted small">${esc(next.resa.compagnie || next.resa.agence || "")}</span></div>
-            ${segHTML(next)}
-            <div class="tz-note">🕐 Heures locales de chaque aéroport</div>
-          </div>
-        </section>` : ""}
+          <div class="section-head"><h2>🗺️ Notre parcours</h2><a class="muted small" href="#/carte">Plein écran →</a></div>
+          ${carteHTML()}
+        </section>
 
         <section>
           <div class="section-head"><h2>Les étapes</h2><span class="muted">${mesEtapes.length} étape${mesEtapes.length > 1 ? "s" : ""}</span></div>
@@ -308,6 +442,7 @@
           <span class="day-hero-kicker">Jour ${n} · ${fmtDate(sel)}${sel === t ? " · aujourd'hui" : ""}</span>
           <h1>${esc(titre)}</h1>
           ${jour?.ville || e ? `<span class="day-hero-city">📍 ${esc(jour?.ville || e.ville)}</span>` : ""}
+          ${lieuxCarte.some((a) => a.date === sel) ? `<a class="day-hero-map" href="#/carte/${sel}">🗺️ Carte du jour</a>` : ""}
         </div>
       </section>
       <div class="page-pad" id="day-body">
@@ -485,6 +620,19 @@
       </div>`;
   }
 
+  // ---------- Carte plein écran ----------
+  function pageCarte(date) {
+    const jour = /^\d{4}-\d{2}-\d{2}$/.test(date || "") ? date : null;
+    return `
+      <div class="map-page">
+        <div class="map-bar">
+          <b>🗺️ ${jour ? `Carte du ${fmtDate(jour, { weekday: "short", day: "numeric", month: "short" })}` : `${esc(T.infos[pays].nom)} : notre parcours`}</b>
+          ${jour ? `<a class="chip" href="#/programme/${jour}">← La journée</a>` : `<a class="chip" href="#/accueil">← Accueil</a>`}
+        </div>
+        ${carteHTML({ plein: true })}
+      </div>`;
+  }
+
   // ---------- Visionneuse photo ----------
   const lb = document.createElement("div");
   lb.className = "lightbox";
@@ -549,16 +697,19 @@
   });
 
   // ---------- Routeur ----------
-  const ROUTES = { accueil: pageAccueil, programme: pageProgramme, reservations: pageReservations, afaire: pageAFaire, infos: pageInfos, journal: pageJournal };
+  const ROUTES = { accueil: pageAccueil, programme: pageProgramme, reservations: pageReservations, afaire: pageAFaire, infos: pageInfos, journal: pageJournal, carte: pageCarte };
 
   function render({ keepScroll = false } = {}) {
-    const [route, param] = location.hash.replace(/^#\/?/, "").split("/");
+    const [route, param, param2] = location.hash.replace(/^#\/?/, "").split("/");
     const page = ROUTES[route] ? route : route === "itineraire" ? "programme" : "accueil";
 
     // Un jour d'un autre pays dans l'URL : on bascule sur ce pays
-    if (page === "programme" && param && /^\d{4}-\d{2}-\d{2}$/.test(param) && paysDe(param) !== pays) setPays(paysDe(param));
+    if ((page === "programme" || page === "carte") && param && /^\d{4}-\d{2}-\d{2}$/.test(param) && paysDe(param) !== pays) setPays(paysDe(param));
 
+    if (carte) { carte.remove(); carte = null; }
     app.innerHTML = ROUTES[page](param);
+    if (page === "accueil") initCarte();
+    if (page === "carte") initCarte({ plein: true, focusDate: /^\d{4}-\d{2}-\d{2}$/.test(param || "") ? param : null, focusIdx: param2 != null && param2 !== "" ? Number(param2) : null });
     app.dataset.page = page;
     document.querySelectorAll(".tabbar a").forEach((a) =>
       a.setAttribute("aria-current", a.dataset.tab === page ? "page" : "false"));
@@ -600,6 +751,7 @@
       setPays(b.dataset.pays);
       const route = location.hash.replace(/^#\/?/, "").split("/")[0];
       if (route === "programme" || route === "itineraire") location.hash = "#/programme";
+      else if (route === "carte") location.hash = "#/carte";
       else render();
     }));
   app.addEventListener("click", (e) => {
