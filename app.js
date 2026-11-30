@@ -450,7 +450,7 @@
         <a class="strip-day ${d === sel ? "sel" : ""} ${d === t ? "today" : ""} ${has ? "" : "empty"} ${journalDe(d) ? "has-photos" : ""}" href="#/programme/${d}" data-date="${d}">
           <span class="sd-wd">${fmtDate(d, { weekday: "short" }).replace(".", "")}</span>
           <span class="sd-num">${parseDate(d).getDate()}</span>
-          <span class="sd-city">${esc((etapeDe(d)?.ville || "").split(" · ").pop() || (d === debut ? "Départ" : "Vol"))}</span>
+          <span class="sd-city">${esc((etapeDe(d)?.ville || "").split(" · ").pop() || jours.find((j) => j.date === d)?.ville || "Vol")}</span>
         </a>`;
     }).join("");
 

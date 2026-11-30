@@ -15,7 +15,7 @@ const TRIP = {
   bandeau: "Programme en construction : il manque encore la journée à Bangkok (3 janv.).",
 
   voyageurs: ["Marine the Queen", "Vince the Prince"],
-  debut: "2026-12-26",
+  debut: "2026-12-25",
   fin: "2027-01-10",
 
   // Taux de change approximatifs pour le convertisseur (1 € = ...)
@@ -37,10 +37,23 @@ const TRIP = {
   //                       bateau, plage, the, repas, shopping, velo, bagages, fete, autre
   jours: [
     {
+      date: "2026-12-25",
+      ville: "Paris",
+      titre: "Marine rejoint Paris",
+      activites: [
+        { heure: "16:30", titre: "Départ de Salon-de-Provence pour l'aéroport Marseille Provence", type: "transport", note: "Environ 30 min de route. Départ conseillé vers 16:30 pour déposer la valise en soute bien avant 17:50" },
+        { heure: "17:50", titre: "Heure limite d'enregistrement et de dépôt de la valise", type: "bagages", note: "Aéroport Marseille Provence (MRS), terminal 1" },
+        { heure: "18:20", titre: "Vol AF7341 Marseille → Paris CDG", type: "vol", note: "Air France · environ 1 h 35 de vol" },
+        { heure: "19:55", titre: "Arrivée à Paris CDG, terminal 2F", type: "vol", note: "Récupérer la valise en soute" },
+        { titre: "Nuit au citizenM Paris Charles de Gaulle Airport", type: "hotel", note: "Arrivée à partir de 14:00. À Roissypole (gare CDG terminal 3) : navette CDGVAL gratuite depuis le terminal 2", lieu: "citizenM Paris Charles de Gaulle Airport, 7 Rue de Rome, Roissy-en-France", gps: [49.0049, 2.5709] },
+      ],
+    },
+    {
       date: "2026-12-26",
       ville: "Paris",
       titre: "Départ !",
       activites: [
+        { titre: "Check-out du citizenM et CDGVAL jusqu'au terminal 1", type: "hotel", note: "Départ jusqu'à 11:00, mais il faut être au terminal 1 à 08:05" },
         { heure: "08:05", titre: "Arrivée à l'aéroport CDG, terminal 1", type: "transport", note: "3 h avant le vol international" },
         { heure: "11:05", titre: "Vol CZ348 Paris → Canton", type: "vol", note: "China Southern · environ 12 h de vol" },
       ],
@@ -267,6 +280,7 @@ const TRIP = {
 
   // Choses à faire avant ou pendant le voyage
   aFaire: [
+    { pays: "japon", icone: "✈️", date: "2026-12-24", titre: "Enregistrement en ligne Air France (Marine)", detail: "Vol AF7341 du 25 déc. : ouvert 30 h avant le vol, sur airfrance.fr ou l'appli." },
     { pays: "japon", icone: "✈️", date: "2026-12-25", titre: "Enregistrement en ligne China Southern", detail: "Possible à partir du 25 déc." },
     { pays: "japon", icone: "📱", date: "2026-12-27", titre: "Carte SIM / eSIM Japon", detail: "Du 27 déc. au 2 janv." },
     { pays: "japon", icone: "💆", date: "2026-12-27", titre: "Réserver le head spa Riraspa", detail: "Réservé ou seulement prévu ? Si ce n'est pas fait : 27 déc. à 18:30, 80 min pour deux." },
@@ -285,6 +299,16 @@ const TRIP = {
   // ref : seule la fin est affichée (le site est public). Les références complètes sont dans les e-mails.
   reservations: {
     vols: [
+      {
+        titre: "Marseille → Paris (Marine)",
+        pays: ["japon"],
+        compagnie: "Air France",
+        segments: [
+          { vol: "AF7341", de: "Marseille MRS", deTerm: "T1", depart: "2026-12-25 18:20", a: "Paris CDG", aTerm: "T2F", arrivee: "2026-12-25 19:55" },
+        ],
+        bagages: "Avec une valise en soute",
+        note: "Heure limite d'enregistrement : 17:50.",
+      },
       {
         titre: "Paris → Tokyo",
         pays: ["japon"],
@@ -338,6 +362,16 @@ const TRIP = {
       },
     ],
     hebergements: [
+      {
+        titre: "citizenM Paris Charles de Gaulle Airport",
+        sousTitre: "Roissy · la veille du départ",
+        du: "2026-12-25", au: "2026-12-26",
+        adresse: "7 Rue de Rome, Roissypole, 93290 Tremblay-en-France",
+        maps: "citizenM Paris Charles de Gaulle Airport",
+        detail: "Arrivée à partir de 14:00 · départ jusqu'à 11:00 · à la gare CDG terminal 3, navette CDGVAL vers les terminaux 1 et 2",
+        tel: "+33178902653",
+        statut: "Confirmé",
+      },
       {
         titre: "Airbnb à Yanaka",
         du: "2026-12-27", au: "2026-12-28",
