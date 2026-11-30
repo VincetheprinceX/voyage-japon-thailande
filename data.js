@@ -39,13 +39,13 @@ const TRIP = {
     {
       date: "2026-12-25",
       ville: "Paris",
-      titre: "Marine rejoint Paris",
+      titre: "Marine rejoint Paris · nuit à Roissy",
       activites: [
         { heure: "16:30", titre: "Départ de Salon-de-Provence pour l'aéroport Marseille Provence", type: "transport", note: "Environ 30 min de route. Départ conseillé vers 16:30 pour déposer la valise en soute bien avant 17:50" },
         { heure: "17:50", titre: "Heure limite d'enregistrement et de dépôt de la valise", type: "bagages", note: "Aéroport Marseille Provence (MRS), terminal 1" },
         { heure: "18:20", titre: "Vol AF7341 Marseille → Paris CDG", type: "vol", note: "Air France · environ 1 h 35 de vol" },
         { heure: "19:55", titre: "Arrivée à Paris CDG, terminal 2F", type: "vol", note: "Récupérer la valise en soute" },
-        { titre: "Nuit au citizenM Paris Charles de Gaulle Airport", type: "hotel", note: "Arrivée à partir de 14:00. À Roissypole (gare CDG terminal 3) : navette CDGVAL gratuite depuis le terminal 2", lieu: "citizenM Paris Charles de Gaulle Airport, 7 Rue de Rome, Roissy-en-France", gps: [49.0049, 2.5709] },
+        { titre: "Nuit au citizenM Paris Charles de Gaulle Airport, avec Vince", type: "hotel", note: "On y dort tous les deux. Arrivée à partir de 14:00. À Roissypole (gare CDG terminal 3) : navette CDGVAL gratuite depuis le terminal 2", lieu: "citizenM Paris Charles de Gaulle Airport, 7 Rue de Rome, Roissy-en-France", gps: [49.0049, 2.5709] },
       ],
     },
     {
@@ -161,7 +161,7 @@ const TRIP = {
       titre: "Arrivée à Bangkok",
       activites: [
         { heure: "00:15", titre: "Arrivée à Bangkok Don Mueang (DMK)", type: "vol", note: "Arrivée en pleine nuit" },
-        { titre: "Transfert ou taxi jusqu'à Villa De Pranakorn", type: "transport", note: "Transfert demandé à l'hôtel par email (réponse en attente), sinon taxi. Chambre réservée dès le 2 janv. : elle est à nous en pleine nuit", lieu: "Villa De Pranakorn, 543 Maha Chai Road, Bangkok", gps: [13.7499, 100.5043] },
+        { titre: "Transfert de l'hôtel jusqu'à Villa De Pranakorn", type: "transport", note: "⚠️ À confirmer. Proposé par l'hôtel : berline pour 2 avec bagages, 1 700 THB. Le chauffeur attend dans le terminal à la sortie (Exit Gate) 11, avec une pancarte de l'hôtel. Chambre réservée dès le 2 janv. : elle est à nous en pleine nuit", lieu: "Villa De Pranakorn, 543 Maha Chai Road, Bangkok", gps: [13.7499, 100.5043] },
       ],
     },
     {
@@ -288,7 +288,7 @@ const TRIP = {
     { pays: "japon", icone: "🎫", date: "2026-12-28", titre: "Pass Hakone / Kamakura", detail: "L'acheter et vérifier sa date d'activation." },
     { pays: "japon", icone: "🚲", date: "2026-12-31", titre: "Appli de vélos en libre-service", detail: "HELLO CYCLING ou une autre, pour le 31 déc. et le 1er janv." },
     { pays: "japon", icone: "🧳", date: "2027-01-02", titre: "Consigne à bagages à Tokyo", detail: "Selon le quartier de shopping et le trajet vers Narita." },
-    { pays: "thailande", icone: "🚕", date: "2027-01-03", titre: "Réserver le transfert Don Mueang → Villa De Pranakorn", detail: "Arrivée à 00:15. Email envoyé à info@villadepranakorn.com (transfert + prix), en attente de réponse. Sans réponse : réserver un taxi à l'avance." },
+    { pays: "thailande", icone: "🚕", date: "2027-01-03", titre: "Confirmer le transfert Don Mueang → Villa De Pranakorn", detail: "L'hôtel propose une berline (2 personnes avec bagages) à 1 700 THB l'aller, à payer à l'avance par lien de paiement. Pour réserver, leur répondre avec le vol SL395, le départ le 2 janv. à 17:20 de Narita, l'arrivée à 00:15 à Don Mueang (DMK) et un numéro WhatsApp. Annulation moins de 24 h avant ou absence : tout est facturé." },
     { pays: "thailande", icone: "📱", date: "2027-01-03", titre: "Carte SIM / eSIM Thaïlande", detail: "Du 3 au 9 janv." },
     { pays: "thailande", icone: "🤿", date: "2027-01-07", titre: "Excursion bateau + snorkeling du jeudi 7", detail: "Pas encore réservée : décider si on réserve avant ou sur place (Koh Rang ou Koh Raet selon la mer)." },
     { pays: "thailande", icone: "🛵", date: "2027-01-04", titre: "Scooter à Koh Kood", detail: "À réserver pour le séjour du 4 au 9 janv." },
@@ -364,7 +364,7 @@ const TRIP = {
     hebergements: [
       {
         titre: "citizenM Paris Charles de Gaulle Airport",
-        sousTitre: "Roissy · la veille du départ",
+        sousTitre: "Roissy · la veille du départ, pour nous deux",
         du: "2026-12-25", au: "2026-12-26",
         adresse: "7 Rue de Rome, Roissypole, 93290 Tremblay-en-France",
         maps: "citizenM Paris Charles de Gaulle Airport",
@@ -411,7 +411,8 @@ const TRIP = {
         detail: "Arrivée 14:00 – minuit · départ jusqu'à 12:00",
         tel: "+6622211122",
         statut: "Confirmé",
-        alerte: "Transfert depuis l'aéroport Don Mueang (DMK) : email envoyé à info@villadepranakorn.com, en attente de réponse. Sans réponse, réserver un taxi.",
+        alerte: "Transfert depuis Don Mueang (DMK) proposé par l'hôtel, à confirmer : berline pour 2 avec bagages, 1 700 THB l'aller, payé à l'avance. Rendez-vous dans le terminal, sortie (Exit Gate) 11. Annulation moins de 24 h avant : tout est facturé.",
+        whatsapp: "+66 86 337 9543",
         note: "Arrivée vers 1 h du matin le 3 janv. Chambre réservée dès le 2 janv. pour qu'elle soit à nous en pleine nuit.",
       },
       {

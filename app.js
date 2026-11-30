@@ -88,6 +88,8 @@
   const mapLink = (q, label = "Itinéraire") =>
     q ? `<a class="chip" href="${mapsUrl(q)}" target="_blank" rel="noopener">📍 ${esc(label)}</a>` : "";
   const telLink = (t) => (t ? `<a class="chip" href="tel:${esc(t)}">📞 Appeler</a>` : "");
+  const waLink = (t) =>
+    t ? `<a class="chip" href="https://wa.me/${esc(String(t).replace(/\D/g, ""))}" target="_blank" rel="noopener">💬 WhatsApp</a>` : "";
   const notice = () => (T.bandeau ? `<div class="notice">${esc(T.bandeau)}</div>` : "");
 
   const activite = (a) => `
@@ -518,7 +520,7 @@
           <div class="hotel-dates">${fmtDate(h.du, { weekday: "short", day: "numeric", month: "short" })} → ${fmtDate(h.au, { weekday: "short", day: "numeric", month: "short" })}</div>
           ${h.detail ? `<div class="muted small">${esc(h.detail)}</div>` : ""}
           ${h.adresse ? `<div class="muted small">${esc(h.adresse)}</div>` : ""}
-          ${h.adresse || h.tel ? `<div class="chips">${h.adresse ? mapLink(h.maps || h.adresse, "Carte") : ""}${telLink(h.tel)}</div>` : ""}
+          ${h.adresse || h.tel || h.whatsapp ? `<div class="chips">${h.adresse ? mapLink(h.maps || h.adresse, "Carte") : ""}${telLink(h.tel)}${waLink(h.whatsapp)}</div>` : ""}
           ${extras(h)}
         </div>
       </div>`;
