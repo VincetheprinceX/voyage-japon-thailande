@@ -161,7 +161,7 @@ const TRIP = {
       titre: "Arrivée à Bangkok",
       activites: [
         { heure: "00:15", titre: "Arrivée à Bangkok Don Mueang (DMK)", type: "vol", note: "Arrivée en pleine nuit" },
-        { titre: "Transfert de l'hôtel jusqu'à Villa De Pranakorn", type: "transport", note: "⚠️ À confirmer. Proposé par l'hôtel : berline pour 2 avec bagages, 1 700 THB. Le chauffeur attend dans le terminal à la sortie (Exit Gate) 11, avec une pancarte de l'hôtel. Chambre réservée dès le 2 janv. : elle est à nous en pleine nuit", lieu: "Villa De Pranakorn, 543 Maha Chai Road, Bangkok", gps: [13.7499, 100.5043] },
+        { titre: "Transfert de l'hôtel jusqu'à Villa De Pranakorn", type: "transport", note: "⚠️ Choisi, en cours de réservation : berline de l'hôtel pour 2 avec bagages, 1 700 THB payés à l'avance. Le chauffeur attend dans le terminal à la sortie (Exit Gate) 11, avec une pancarte de l'hôtel. Chambre réservée dès le 2 janv. : elle est à nous en pleine nuit", lieu: "Villa De Pranakorn, 543 Maha Chai Road, Bangkok", gps: [13.7499, 100.5043] },
       ],
     },
     {
@@ -288,7 +288,7 @@ const TRIP = {
     { pays: "japon", icone: "🎫", date: "2026-12-28", titre: "Pass Hakone / Kamakura", detail: "L'acheter et vérifier sa date d'activation." },
     { pays: "japon", icone: "🚲", date: "2026-12-31", titre: "Appli de vélos en libre-service", detail: "HELLO CYCLING ou une autre, pour le 31 déc. et le 1er janv." },
     { pays: "japon", icone: "🧳", date: "2027-01-02", titre: "Consigne à bagages à Tokyo", detail: "Selon le quartier de shopping et le trajet vers Narita." },
-    { pays: "thailande", icone: "🚕", date: "2027-01-03", titre: "Confirmer le transfert Don Mueang → Villa De Pranakorn", detail: "L'hôtel propose une berline (2 personnes avec bagages) à 1 700 THB l'aller, à payer à l'avance par lien de paiement. Pour réserver, leur répondre avec le vol SL395, le départ le 2 janv. à 17:20 de Narita, l'arrivée à 00:15 à Don Mueang (DMK) et un numéro WhatsApp. Annulation moins de 24 h avant ou absence : tout est facturé." },
+    { pays: "thailande", icone: "🚕", date: "2027-01-03", titre: "Réserver et payer le transfert de Villa De Pranakorn", detail: "On prend la berline de l'hôtel (1 700 THB). 1) Répondre à l'hôtel avec le vol SL395, le départ le 2 janv. à 17:20 de Narita, l'arrivée à 00:15 à Don Mueang (DMK) et un numéro WhatsApp. 2) Payer avec le lien de paiement qu'ils enverront. Annulation moins de 24 h avant ou absence : tout est facturé." },
     { pays: "thailande", icone: "📱", date: "2027-01-03", titre: "Carte SIM / eSIM Thaïlande", detail: "Du 3 au 9 janv." },
     { pays: "thailande", icone: "🤿", date: "2027-01-07", titre: "Excursion bateau + snorkeling du jeudi 7", detail: "Pas encore réservée : décider si on réserve avant ou sur place (Koh Rang ou Koh Raet selon la mer)." },
     { pays: "thailande", icone: "🛵", date: "2027-01-04", titre: "Scooter à Koh Kood", detail: "À réserver pour le séjour du 4 au 9 janv." },
@@ -411,7 +411,7 @@ const TRIP = {
         detail: "Arrivée 14:00 – minuit · départ jusqu'à 12:00",
         tel: "+6622211122",
         statut: "Confirmé",
-        alerte: "Transfert depuis Don Mueang (DMK) proposé par l'hôtel, à confirmer : berline pour 2 avec bagages, 1 700 THB l'aller, payé à l'avance. Rendez-vous dans le terminal, sortie (Exit Gate) 11. Annulation moins de 24 h avant : tout est facturé.",
+        alerte: "Transfert depuis Don Mueang (DMK) avec l'hôtel, choisi mais pas encore payé : berline pour 2 avec bagages, 1 700 THB l'aller, payé à l'avance. Rendez-vous dans le terminal, sortie (Exit Gate) 11. Annulation moins de 24 h avant : tout est facturé.",
         whatsapp: "+66 86 337 9543",
         note: "Arrivée vers 1 h du matin le 3 janv. Chambre réservée dès le 2 janv. pour qu'elle soit à nous en pleine nuit.",
       },
