@@ -283,7 +283,6 @@ const TRIP = {
     { pays: "japon", icone: "✈️", date: "2026-12-24", titre: "Enregistrement en ligne Air France (Marine)", detail: "Vol AF7341 du 25 déc. : ouvert 30 h avant le vol, sur airfrance.fr ou l'appli." },
     { pays: "japon", icone: "✈️", date: "2026-12-25", titre: "Enregistrement en ligne China Southern", detail: "Possible à partir du 25 déc." },
     { pays: "japon", icone: "📱", date: "2026-12-27", titre: "Carte SIM / eSIM Japon", detail: "Du 27 déc. au 2 janv." },
-    { pays: "japon", icone: "💆", date: "2026-12-27", titre: "Réserver le head spa Riraspa", detail: "Réservé ou seulement prévu ? Si ce n'est pas fait : 27 déc. à 18:30, 80 min pour deux." },
     { pays: "japon", icone: "🔑", date: "2026-12-31", titre: "Check-in anticipé à l'Airbnb d'Asakusa", detail: "Demander à l'hôte si on peut arriver à 14 h, pour partir faire les courses du réveillon vers 15 h." },
     { pays: "japon", icone: "🎫", date: "2026-12-28", titre: "Pass Hakone / Kamakura", detail: "L'acheter et vérifier sa date d'activation." },
     { pays: "japon", icone: "🚲", date: "2026-12-31", titre: "Appli de vélos en libre-service", detail: "HELLO CYCLING ou une autre, pour le 31 déc. et le 1er janv." },
@@ -466,7 +465,7 @@ const TRIP = {
     activites: [
       {
         titre: "Head spa chez Riraspa à Ueno",
-        statut: "Prévu",
+        statut: "Confirmé",
         date: "2026-12-27", heure: "18:30",
         detail: "80 min · Hayama Building, 3e étage · 2 min à pied de la gare d'Okachimachi",
         lieu: "東京都台東区上野6-5-1 羽山ビル3F",
