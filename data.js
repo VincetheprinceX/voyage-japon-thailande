@@ -12,7 +12,7 @@ const TRIP = {
   titre: "Japon & Thaïlande",
   sousTitre: "Notre carnet de voyage",
   // Bandeau affiché en haut des pages tant que le programme n'est pas complet (mettre "" pour le retirer)
-  bandeau: "Programme en construction : il manque encore les activités en Thaïlande.",
+  bandeau: "Programme en construction : il manque encore la journée à Bangkok (3 janv.).",
 
   voyageurs: ["Marine the Queen", "Vince the Prince"],
   debut: "2026-12-26",
@@ -112,7 +112,9 @@ const TRIP = {
       activites: [
         { heure: "11:00", titre: "Check-out de l'Hotel Metropolitan Kamakura", type: "hotel", note: "Au plus tard" },
         { titre: "Retour à Tokyo", type: "train" },
-        { heure: "15:00", titre: "Installation à l'Airbnb d'Asakusa", type: "hotel", note: "Arrivée possible à partir de 15 h", lieu: "6-chōme-31-4 Asakusa, Taitō-ku, Tokyo" },
+        { heure: "14:00", titre: "Installation à l'Airbnb d'Asakusa", type: "hotel", note: "Check-in anticipé à 14 h à demander à l'hôte (sinon à partir de 15 h)", lieu: "6-chōme-31-4 Asakusa, Taitō-ku, Tokyo" },
+        { heure: "15:00", titre: "Courses du réveillon au Matsuya Asakusa, rayon gastronomique (sous-sol B1)", type: "shopping", note: "Départ vers 15 h – 15 h 30, ouvert jusqu'à 18 h le 31. Acheter d'abord poissons et sushis : journée très fréquentée. Privilégier le frais et l'artisanal. Plan B : Seiyu Asakusa ROX s'il manque des produits", lieu: "Matsuya Asakusa, 1-4-1 Hanakawado, Taitō-ku, Tokyo" },
+        { titre: "Grand repas japonais à l'Airbnb", type: "repas", note: "Le panier pour deux : sashimis (thon, saumon, sériole), sushis, tempuras de crevettes et légumes, petits plats traditionnels, quelques spécialités osechi du Nouvel An, toshikoshi soba (les nouilles du 31), mochi ou daifuku en dessert, boissons japonaises" },
         { titre: "Réveillon du Nouvel An au temple Sensō-ji", type: "fete", note: "Profiter de l'ambiance sur place", lieu: "Senso-ji, Asakusa, Tokyo" },
         { titre: "Vélo possible", type: "velo", note: "Selon la météo" },
       ],
@@ -162,15 +164,55 @@ const TRIP = {
         { heure: "16:00", titre: "Catamaran Koh Kood Express : Laem Sok → Koh Kood", type: "bateau", note: "Arrivée à l'embarcadère d'Ao Salad · billets réservés" },
         { heure: "17:00", titre: "Navette jusqu'à l'Ajinta Resort", type: "transport", note: "Depuis l'embarcadère d'Ao Salad, comprise dans le billet" },
         { titre: "Installation à l'Ajinta Resort, villa avec piscine", type: "hotel", note: "Arrivée possible 15:00 – 22:00", lieu: "Ajinta Resort, Koh Kood" },
+        { titre: "Plage de l'hôtel, baignade et coucher de soleil", type: "plage" },
+        { titre: "Dîner au resort ou à proximité", type: "repas" },
+      ],
+    },
+    {
+      date: "2027-01-05",
+      ville: "Koh Kood",
+      titre: "Découverte des plages",
+      activites: [
+        { titre: "Matin : plage de Klong Chao", type: "plage", note: "Baignade et découverte de la plage", lieu: "Klong Chao Beach, Koh Kood" },
+        { titre: "Déjeuner dans un restaurant en bord de mer", type: "repas" },
+        { titre: "Après-midi : Bang Bao Beach ou Ao Tapao Beach", type: "plage", lieu: "Ao Tapao Beach, Koh Kood" },
+        { titre: "Retour à l'hôtel, piscine et détente", type: "hotel" },
+        { titre: "Dîner libre", type: "repas" },
+      ],
+    },
+    {
+      date: "2027-01-06",
+      ville: "Koh Kood",
+      titre: "Nature et cascade",
+      activites: [
+        { titre: "Matin : cascade de Khlong Chao", type: "nature", note: "Petite randonnée dans la végétation tropicale, baignade dans le bassin naturel si possible", lieu: "Khlong Chao Waterfall, Koh Kood" },
+        { titre: "Déjeuner", type: "repas" },
+        { titre: "Après-midi : kayak sur la rivière Khlong Chao", type: "bateau", note: "Si les conditions le permettent" },
+        { titre: "Retour à l'hôtel et soirée tranquille", type: "hotel" },
+      ],
+    },
+    {
+      date: "2027-01-07",
+      ville: "Koh Kood",
+      titre: "Snorkeling et excursion en bateau",
+      activites: [
+        { titre: "Matin : excursion en bateau et snorkeling", type: "bateau", note: "⚠️ Pas encore réservée : réserver avant ou sur place. Koh Rang ou Koh Raet selon l'excursion et l'état de la mer. Journée prioritaire, à déplacer selon la météo" },
+        { titre: "Déjeuner", type: "repas" },
+        { titre: "Après-midi : retour à l'hôtel et détente", type: "hotel" },
+        { titre: "Soirée libre", type: "autre" },
       ],
     },
     {
       date: "2027-01-08",
       ville: "Koh Kood",
-      titre: "Changement de chambre à l'Ajinta Resort",
+      titre: "Village de pêcheurs · changement de chambre",
       activites: [
+        { titre: "Matin : village de pêcheurs d'Ao Yai", type: "visite", note: "Promenade sur les pontons. Faire les valises avant de partir (check-out à 12:00)", lieu: "Ao Yai Fishing Village, Koh Kood" },
         { heure: "12:00", titre: "Check-out de la villa avec piscine", type: "hotel", note: "Au plus tard. Demander à la réception de garder ou de déplacer les bagages" },
+        { titre: "Déjeuner de fruits de mer", type: "repas" },
+        { titre: "Après-midi : une dernière plage ou détente à l'hôtel", type: "plage" },
         { heure: "15:00", titre: "Installation dans la chambre Grand Deluxe Jacuzzi vue mer", type: "hotel" },
+        { titre: "Dernière soirée à Koh Kood", type: "fete" },
       ],
     },
     {
@@ -178,6 +220,7 @@ const TRIP = {
       ville: "Koh Kood → Bangkok",
       titre: "Trat → Bangkok → retour",
       activites: [
+        { titre: "Petit-déjeuner, dernière baignade et valises", type: "plage" },
         { heure: "12:00", titre: "Check-out de l'Ajinta Resort", type: "hotel", note: "Au plus tard (départ tardif possible jusqu'à 18:00, avec un supplément de 50 %)" },
         { heure: "14:00", titre: "Navette de l'Ajinta Resort à l'embarcadère d'Ao Salad", type: "transport", note: "Comprise dans le billet. Le billet indique 14:00 pour la navette comme pour le bateau : confirmer l'heure de prise en charge avec l'hôtel" },
         { heure: "14:00", titre: "Catamaran Koh Kood Express : Koh Kood → Laem Sok", type: "bateau", note: "Billets réservés" },
@@ -210,20 +253,22 @@ const TRIP = {
   aVerifier: [
     { pays: "japon", icone: "⏰", date: "2027-01-02", titre: "Heure de départ pour Narita", detail: "15 h ou 13 h 30 ? À 15 h, on arrive vers 16 h – 16 h 30, alors que l'enregistrement ferme en général vers 16:20." },
     { pays: "japon", icone: "🧳", date: "2026-12-29", titre: "Valises à Hakone le matin", detail: "Check-out à 10:00 au plus tard, avant Owakudani, Gora et le salon de thé : prévoir la consigne de la gare de Hakone-Yumoto." },
-    { pays: "japon", icone: "💆", date: "2026-12-27", titre: "Head spa Riraspa", detail: "Réservé ou seulement prévu ?" },
-    { pays: "thailande", icone: "🚐", date: "2027-01-03", titre: "Transfert aéroport → Villa De Pranakorn", detail: "Pas de réponse à la demande Booking. Email envoyé à info@villadepranakorn.com (arrivée à Don Mueang à 00:15, transfert + prix demandés) : en attente de réponse." },
     { pays: "thailande", icone: "🛥️", date: "2027-01-09", titre: "Retour de Koh Kood le 9", detail: "Le billet indique 14:00 pour la navette et pour le bateau : confirmer avec l'Ajinta l'heure de prise en charge, et vérifier que la traversée + le taxi laissent assez de marge pour le vol de 17:45." },
-    { pays: "thailande", icone: "🌴", titre: "Activités en Thaïlande", detail: "Des envies à Bangkok le 3 janv. ou à Koh Kood (snorkeling, cascades, kayak…) ?" },
+    { pays: "thailande", icone: "🛕", date: "2027-01-03", titre: "Journée à Bangkok le 3 janv.", detail: "Le programme de Koh Kood est prêt : il manque encore les envies pour Bangkok (temples, marchés, massage…)." },
   ],
 
   // Choses à faire avant ou pendant le voyage
   aFaire: [
     { pays: "japon", icone: "✈️", date: "2026-12-25", titre: "Enregistrement en ligne China Southern", detail: "Possible à partir du 25 déc." },
     { pays: "japon", icone: "📱", date: "2026-12-27", titre: "Carte SIM / eSIM Japon", detail: "Du 27 déc. au 2 janv." },
+    { pays: "japon", icone: "💆", date: "2026-12-27", titre: "Réserver le head spa Riraspa", detail: "Réservé ou seulement prévu ? Si ce n'est pas fait : 27 déc. à 18:30, 80 min pour deux." },
+    { pays: "japon", icone: "🔑", date: "2026-12-31", titre: "Check-in anticipé à l'Airbnb d'Asakusa", detail: "Demander à l'hôte si on peut arriver à 14 h, pour partir faire les courses du réveillon vers 15 h." },
     { pays: "japon", icone: "🎫", date: "2026-12-28", titre: "Pass Hakone / Kamakura", detail: "L'acheter et vérifier sa date d'activation." },
     { pays: "japon", icone: "🚲", date: "2026-12-31", titre: "Appli de vélos en libre-service", detail: "HELLO CYCLING ou une autre, pour le 31 déc. et le 1er janv." },
     { pays: "japon", icone: "🧳", date: "2027-01-02", titre: "Consigne à bagages à Tokyo", detail: "Selon le quartier de shopping et le trajet vers Narita." },
+    { pays: "thailande", icone: "🚕", date: "2027-01-03", titre: "Réserver le transfert Don Mueang → Villa De Pranakorn", detail: "Arrivée à 00:15. Email envoyé à info@villadepranakorn.com (transfert + prix), en attente de réponse. Sans réponse : réserver un taxi à l'avance." },
     { pays: "thailande", icone: "📱", date: "2027-01-03", titre: "Carte SIM / eSIM Thaïlande", detail: "Du 3 au 9 janv." },
+    { pays: "thailande", icone: "🤿", date: "2027-01-07", titre: "Excursion bateau + snorkeling du jeudi 7", detail: "Pas encore réservée : décider si on réserve avant ou sur place (Koh Rang ou Koh Raet selon la mer)." },
     { pays: "thailande", icone: "🛵", date: "2027-01-04", titre: "Scooter à Koh Kood", detail: "À réserver pour le séjour du 4 au 9 janv." },
     { pays: "thailande", icone: "🛂", date: "2027-01-09", titre: "Infos passeport sur ba.com", detail: "À renseigner dans « Gérer ma réservation » avant le vol retour." },
   ],
@@ -324,7 +369,7 @@ const TRIP = {
         detail: "Arrivée 14:00 – minuit · départ jusqu'à 12:00",
         tel: "+6622211122",
         statut: "Confirmé",
-        alerte: "Transfert depuis l'aéroport Don Mueang (DMK) : email envoyé à info@villadepranakorn.com, en attente de réponse.",
+        alerte: "Transfert depuis l'aéroport Don Mueang (DMK) : email envoyé à info@villadepranakorn.com, en attente de réponse. Sans réponse, réserver un taxi.",
         note: "Arrivée vers 1 h du matin le 3 janv. Chambre réservée dès le 2 janv. pour qu'elle soit à nous en pleine nuit.",
       },
       {
@@ -430,6 +475,8 @@ const TRIP = {
         { titre: "Électricité", lignes: ["Prises types A, B, C et O, 220 V", "Les prises françaises passent souvent, adaptateur conseillé"] },
         { titre: "Argent", lignes: ["Frais fixes à chaque retrait (environ 220 THB)", "Négocier dans les marchés et les tuk-tuks", "Pourboire apprécié mais pas obligatoire"] },
         { titre: "Savoir-vivre", lignes: ["Épaules et genoux couverts dans les temples", "Ne jamais critiquer la famille royale", "Ne pas toucher la tête des gens"] },
+        { titre: "Koh Kood selon la météo", lignes: ["☀️ Beau temps : snorkeling et bateau, plages, kayak, couchers de soleil", "⛅ Temps variable : cascade de Khlong Chao, village de pêcheurs d'Ao Yai, balades sur l'île", "🌧️ Pluie : massage thaï, restaurant, piscine, villa et jacuzzi", "Programme flexible : plages et snorkeling en priorité quand la mer est belle"] },
+        { titre: "Koh Kood : lieux à découvrir", lignes: ["Klong Chao Beach", "Bang Bao Beach", "Ao Tapao Beach", "Khlong Chao Waterfall", "Village de pêcheurs d'Ao Yai", "Koh Raet", "Koh Rang"] },
       ],
       phrases: [
         { fr: "Bonjour", local: "Sawasdee khrap (homme) / kha (femme)" },
