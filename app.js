@@ -122,6 +122,35 @@
     ${x.note ? `<div class="info-line">ℹ️ ${esc(x.note)}</div>` : ""}
     ${x.ref ? `<div class="info-line">Réf. <code>${esc(x.ref)}</code></div>` : ""}`;
 
+  // ---------- Carnet photo ----------
+  // Une entrée par jour : { date, texte, photos: [{ src, legende }] }. Miniature carrée = même nom + "-mini".
+  const journal = [...(T.journal || [])]
+    .filter((j) => j.texte || j.photos?.length)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const journalDe = (date) => journal.find((j) => j.date === date);
+  const photosDe = (j) => (j?.photos || []).map((p) => (typeof p === "string" ? { src: p } : p));
+  const mini = (src) => src.replace(/\.jpe?g$/i, "-mini.jpg");
+
+  const galerie = (j, max) => {
+    const ps = photosDe(j);
+    if (!ps.length) return "";
+    const shown = max ? ps.slice(0, max) : ps;
+    const reste = ps.length - shown.length;
+    return `<div class="gallery n${Math.min(shown.length, 3)}">${shown.map((p, i) => `
+      <button class="ph" data-lb="${esc(j.date)}" data-i="${i}" aria-label="Agrandir la photo ${i + 1}">
+        <img src="${esc(ps.length === 1 ? p.src : mini(p.src))}" alt="${esc(p.legende || "")}" loading="lazy">
+        ${reste > 0 && i === shown.length - 1 ? `<span class="ph-more">+${reste}</span>` : ""}
+      </button>`).join("")}</div>`;
+  };
+
+  const carnet = (j, { entete = true, max } = {}) => `
+    <article class="journal">
+      ${entete ? `<a class="journal-head" href="#/programme/${esc(j.date)}">
+        <b>${fmtDate(j.date)}</b><span class="muted small">${esc((etapeDe(j.date)?.ville || "").split(" · ").pop())}</span></a>` : ""}
+      ${j.texte ? `<p class="journal-text">${esc(j.texte)}</p>` : ""}
+      ${galerie(j, max)}
+    </article>`;
+
   // Points encore ouverts pour le pays affiché, dans l'ordre des dates (sans date à la fin)
   const openList = (l) => (l || [])
     .filter((t) => !t.fait && (t.pays || pays) === pays)
@@ -156,6 +185,20 @@
 
     const v = openCount(T.aVerifier), f = openCount(T.aFaire);
 
+    // Dernières nouvelles du carnet photo (pays affiché)
+    const mesNouvelles = journal.filter((j) => paysDe(j.date) === pays);
+    const derniere = mesNouvelles[mesNouvelles.length - 1];
+    const nouvelles = derniere ? `
+        <section>
+          <div class="section-head"><h2>📸 Dernières nouvelles</h2><a class="muted small" href="#/journal">Tout le carnet →</a></div>
+          ${carnet(derniere, { max: 6 })}
+        </section>`
+      : !journal.length ? `
+        <a class="journal-teaser" href="#/journal">
+          <span aria-hidden="true">📸</span>
+          <span><b>Le carnet photo</b><br><span class="muted small">Pendant le voyage, nos photos de chaque jour apparaîtront ici.</span></span>
+        </a>` : "";
+
     return `
       <section class="hero" style="--photo:url('${esc(P.photo)}')">
         <div class="hero-content">
@@ -174,6 +217,8 @@
           ${f ? `<span class="pill">⬜ ${f} à faire</span>` : ""}
           <span class="pending-go">Voir →</span>
         </a>` : ""}
+
+        ${nouvelles}
 
         ${focus ? `
         <section>
@@ -236,7 +281,7 @@
     const strip = dates.map((d) => {
       const has = jours.some((j) => j.date === d);
       return `
-        <a class="strip-day ${d === sel ? "sel" : ""} ${d === t ? "today" : ""} ${has ? "" : "empty"}" href="#/programme/${d}" data-date="${d}">
+        <a class="strip-day ${d === sel ? "sel" : ""} ${d === t ? "today" : ""} ${has ? "" : "empty"} ${journalDe(d) ? "has-photos" : ""}" href="#/programme/${d}" data-date="${d}">
           <span class="sd-wd">${fmtDate(d, { weekday: "short" }).replace(".", "")}</span>
           <span class="sd-num">${parseDate(d).getDate()}</span>
           <span class="sd-city">${esc((etapeDe(d)?.ville || "").split(" · ").pop() || (d === debut ? "Départ" : "Vol"))}</span>
@@ -248,6 +293,13 @@
       ? `<p class="tz-note">🕐 Toutes les heures sont en heure locale${jour.activites.some((a) => a.type === "vol") ? ", celle de l'aéroport concerné" : ""}</p>
          <ol class="timeline">${jour.activites.map(activite).join("")}</ol>`
       : `<div class="empty-day">🌴<p>Rien de prévu pour l'instant.<br>Profitez !</p></div>`;
+    const jj = journalDe(sel);
+    const notreJournee = jj ? `
+      <section class="day-journal">
+        <div class="section-head"><h2>📸 Notre journée</h2>${photosDe(jj).length ? `<span class="muted">${photosDe(jj).length} photo${photosDe(jj).length > 1 ? "s" : ""}</span>` : ""}</div>
+        ${carnet(jj, { entete: false })}
+        <div class="section-head"><h2>🗓️ Le programme</h2></div>
+      </section>` : "";
 
     return `
       <div class="strip" id="strip">${strip}</div>
@@ -259,6 +311,7 @@
         </div>
       </section>
       <div class="page-pad" id="day-body">
+        ${notreJournee}
         ${body}
         <nav class="day-nav">
           ${idx > 0 ? `<a data-dir="prev" href="#/programme/${dates[idx - 1]}">← ${fmtDate(dates[idx - 1], { weekday: "short", day: "numeric" })}</a>` : "<span></span>"}
@@ -413,8 +466,90 @@
       </div>`;
   }
 
+  // ---------- Carnet complet ----------
+  function pageJournal() {
+    const P = T.infos[pays];
+    const mes = journal.filter((j) => paysDe(j.date) === pays).reverse();
+    const nbPhotos = mes.reduce((n, j) => n + photosDe(j).length, 0);
+    return `
+      <section class="hero small" style="--photo:url('${esc(P.photo)}')">
+        <div class="hero-content">
+          <div class="hero-kicker">Notre carnet ${PAYS[pays].flag}</div>
+          <h1>${esc(P.nom)} en photos</h1>
+          ${nbPhotos ? `<p class="hero-dates">${mes.length} jour${mes.length > 1 ? "s" : ""} · ${nbPhotos} photo${nbPhotos > 1 ? "s" : ""}</p>` : ""}
+        </div>
+      </section>
+      <div class="page-pad">
+        ${mes.length ? mes.map((j) => carnet(j)).join("")
+          : `<div class="empty-day">📸<p>Pas encore de photos ${pays === "japon" ? "du Japon" : "de Thaïlande"}.<br>Elles arriveront pendant le voyage !</p></div>`}
+      </div>`;
+  }
+
+  // ---------- Visionneuse photo ----------
+  const lb = document.createElement("div");
+  lb.className = "lightbox";
+  lb.hidden = true;
+  lb.setAttribute("role", "dialog");
+  lb.setAttribute("aria-label", "Photo");
+  lb.innerHTML = `
+    <span class="lb-count"></span>
+    <button class="lb-close" aria-label="Fermer">✕</button>
+    <button class="lb-prev" aria-label="Photo précédente">‹</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="lb-next" aria-label="Photo suivante">›</button>`;
+  document.body.appendChild(lb);
+  const lbImg = lb.querySelector("img"), lbCap = lb.querySelector("figcaption"), lbCount = lb.querySelector(".lb-count");
+  let lbList = [], lbI = 0;
+
+  function lbShow(i) {
+    lbI = (i + lbList.length) % lbList.length;
+    const p = lbList[lbI];
+    lbImg.src = p.src;
+    lbImg.alt = p.legende || "";
+    lbCap.textContent = p.legende || "";
+    lbCap.hidden = !p.legende;
+    lbCount.textContent = lbList.length > 1 ? `${lbI + 1} / ${lbList.length}` : "";
+    lb.classList.toggle("single", lbList.length < 2);
+    if (lbList.length > 1) new Image().src = lbList[(lbI + 1) % lbList.length].src; // précharge la suivante
+  }
+  function lbOpen(date, i) {
+    lbList = photosDe(journalDe(date));
+    if (!lbList.length) return;
+    lb.hidden = false;
+    document.body.classList.add("lb-open");
+    history.pushState({ lb: 1 }, ""); // le bouton retour du téléphone ferme la photo
+    lbShow(i);
+    lb.querySelector(".lb-close").focus();
+  }
+  function lbHide() {
+    lb.hidden = true;
+    document.body.classList.remove("lb-open");
+    lbImg.removeAttribute("src");
+  }
+  const lbClose = () => (history.state?.lb ? history.back() : lbHide());
+  window.addEventListener("popstate", () => { if (!lb.hidden) lbHide(); });
+  lb.querySelector(".lb-close").addEventListener("click", lbClose);
+  lb.querySelector(".lb-prev").addEventListener("click", () => lbShow(lbI - 1));
+  lb.querySelector(".lb-next").addEventListener("click", () => lbShow(lbI + 1));
+  lb.addEventListener("click", (e) => { if (e.target === lb || e.target.tagName === "FIGURE") lbClose(); });
+  document.addEventListener("keydown", (e) => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") lbClose();
+    else if (e.key === "ArrowLeft") lbShow(lbI - 1);
+    else if (e.key === "ArrowRight") lbShow(lbI + 1);
+  });
+  let lx = null, ly = null;
+  lb.addEventListener("touchstart", (e) => { lx = e.touches[0].clientX; ly = e.touches[0].clientY; }, { passive: true });
+  lb.addEventListener("touchend", (e) => {
+    if (lx === null) return;
+    const dx = e.changedTouches[0].clientX - lx, dy = e.changedTouches[0].clientY - ly;
+    lx = null;
+    if (Math.abs(dy) > 100 && Math.abs(dy) > Math.abs(dx)) lbClose(); // glisser vers le bas : fermer
+    else if (Math.abs(dx) > 50 && lbList.length > 1) lbShow(lbI + (dx < 0 ? 1 : -1));
+  });
+
   // ---------- Routeur ----------
-  const ROUTES = { accueil: pageAccueil, programme: pageProgramme, reservations: pageReservations, afaire: pageAFaire, infos: pageInfos };
+  const ROUTES = { accueil: pageAccueil, programme: pageProgramme, reservations: pageReservations, afaire: pageAFaire, infos: pageInfos, journal: pageJournal };
 
   function render({ keepScroll = false } = {}) {
     const [route, param] = location.hash.replace(/^#\/?/, "").split("/");
@@ -468,6 +603,8 @@
       else render();
     }));
   app.addEventListener("click", (e) => {
+    const ph = e.target.closest("[data-lb]");
+    if (ph) { lbOpen(ph.dataset.lb, Number(ph.dataset.i)); return; }
     const b = e.target.closest("[data-goto]");
     if (!b) return;
     setPays(b.dataset.goto);

@@ -12,6 +12,8 @@ Une app web pour téléphone (PWA). Il suffit d'un lien pour l'ouvrir, elle s'in
 | `index.html`, `styles.css`, `app.js` | Structure, design et logique de l'app |
 | `sw.js` | Mode hors-ligne |
 | `img/` | Photos (Unsplash, licence libre), gardées en cache pour le mode hors-ligne |
+| `photos/` | Nos photos du carnet, une sous-dossier par jour (créé par `outils/ajouter_photos.py`) |
+| `outils/ajouter_photos.py` | Prépare les photos du jour : `python outils/ajouter_photos.py 2026-12-27 IMG_1.jpg IMG_2.jpg` (taille réduite, miniature, GPS et métadonnées retirés), puis ajouter les lignes affichées dans `journal` (data.js) |
 | `manifest.webmanifest`, `icons/` | Installation sur l'écran d'accueil |
 
 ## Mettre l'app en ligne (GitHub Pages, gratuit)

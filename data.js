@@ -243,6 +243,14 @@ const TRIP = {
   ],
 
   // =====================================================================
+  // CARNET PHOTO : nos nouvelles du jour, affichées dans le programme et sur l'accueil.
+  //   { date: "AAAA-MM-JJ", texte: "Petit mot du jour", photos: [{ src: "photos/AAAA-MM-JJ/01.jpg", legende: "..." }] }
+  //   Photos préparées avec : python outils/ajouter_photos.py AAAA-MM-JJ fichiers...
+  //   (redimensionnées, GPS retiré). Le site est public : tout le monde avec le lien les voit.
+  // =====================================================================
+  journal: [],
+
+  // =====================================================================
   // À FAIRE (onglet "À faire"), séparé par pays : seul le pays affiché est montré.
   //   titre  : court, en gras          detail : précision (facultatif)
   //   icone  : emoji                   date   : jour concerné ("AAAA-MM-JJ", facultatif)
