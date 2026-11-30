@@ -472,5 +472,5 @@ body.lb-open { overflow: hidden; }
   background: rgba(255, 255, 255, .2); color: #fff; text-decoration: none; backdrop-filter: blur(6px);
 }
 @media (prefers-color-scheme: dark) {
-  .map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.9) saturate(.7); }
+  .map.raster .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.9) saturate(.7); }
 }

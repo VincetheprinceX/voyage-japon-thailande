@@ -153,17 +153,42 @@
   const dist2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
   let leafletP = null, carte = null;
 
-  const loadLeaflet = () => leafletP || (leafletP = new Promise((ok, ko) => {
-    const css = document.createElement("link");
-    css.rel = "stylesheet";
-    css.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css";
-    document.head.appendChild(css);
+  const loadCSS = (href) => {
+    if (document.querySelector(`link[href="${href}"]`)) return;
+    const l = document.createElement("link");
+    l.rel = "stylesheet";
+    l.href = href;
+    document.head.appendChild(l);
+  };
+  const loadJS = (src) => new Promise((ok, ko) => {
     const s = document.createElement("script");
-    s.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js";
-    s.onload = () => ok(window.L);
-    s.onerror = () => { leafletP = null; s.remove(); ko(new Error("leaflet")); };
+    s.src = src;
+    s.onload = ok;
+    s.onerror = () => { s.remove(); ko(new Error(src)); };
     document.head.appendChild(s);
-  }));
+  });
+  const loadLeaflet = () => leafletP || (leafletP = (async () => {
+    loadCSS("https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css");
+    await loadJS("https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js");
+    return window.L;
+  })().catch((e) => { leafletP = null; throw e; }));
+
+  // Fond de carte vectoriel OpenFreeMap, avec les noms en français (sinon en alphabet latin)
+  let fondP = null;
+  const STYLE_FOND = "liberty"; // le style sombre rend les îles peu lisibles : fond clair dans les deux modes
+  const loadFondFR = () => fondP || (fondP = (async () => {
+    loadCSS("https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css");
+    await loadJS("https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js");
+    await loadJS("https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js");
+    const style = await (await fetch(`https://tiles.openfreemap.org/styles/${STYLE_FOND}`)).json();
+    const nom = ["coalesce", ["get", "name:fr"], ["get", "name:latin"], ["get", "name_en"], ["get", "name"]];
+    style.layers.forEach((l) => {
+      const tf = l.layout?.["text-field"];
+      if (tf && JSON.stringify(tf).includes("name")) l.layout["text-field"] = nom;
+    });
+    return style;
+  })().catch((e) => { fondP = null; throw e; }));
+  const webgl = (() => { try { return !!document.createElement("canvas").getContext("webgl"); } catch { return false; } })();
 
   const carteHTML = ({ plein = false } = {}) => `
     <div class="map-wrap ${plein ? "full" : ""}">
@@ -185,11 +210,18 @@
     const hint = document.getElementById("map-hint");
     const t = todayISO();
     const map = (carte = L.map(el, { zoomControl: plein, scrollWheelZoom: plein, zoomSnap: 0.5 }));
-    // Fond OpenStreetMap (en mode sombre, les tuiles sont inversées en CSS)
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-    }).addTo(map);
+    const osm = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+    // Fond en français ; si impossible (vieux téléphone, réseau), fond OpenStreetMap classique
+    const fondClassique = () => {
+      el.classList.add("raster");
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: osm }).addTo(map);
+    };
+    if (webgl) {
+      loadFondFR().then((style) => {
+        if (carte !== map) return;
+        L.maplibreGL({ style, attribution: `<a href="https://openfreemap.org">OpenFreeMap</a> ${osm}` }).addTo(map);
+      }).catch(() => { if (carte === map) fondClassique(); });
+    } else fondClassique();
 
     const mesEtapes = etapes.filter((e) => e.pays === pays && e.gps);
     const etapeProche = (gps) => mesEtapes.reduce((b, e) => (!b || dist2(e.gps, gps) < dist2(b.gps, gps) ? e : b), null);
