@@ -740,7 +740,8 @@
     // Un jour d'un autre pays dans l'URL : on bascule sur ce pays
     if ((page === "programme" || page === "carte") && param && /^\d{4}-\d{2}-\d{2}$/.test(param) && paysDe(param) !== pays) setPays(paysDe(param));
 
-    if (carte) { carte.remove(); carte = null; }
+    // Quitter la page pendant que le fond de carte charge encore fait lever une AbortError sans conséquence
+    if (carte) { try { carte.remove(); } catch (e) {} carte = null; }
     app.innerHTML = ROUTES[page](param);
     if (page === "accueil") initCarte();
     if (page === "carte") initCarte({ plein: true, focusDate: /^\d{4}-\d{2}-\d{2}$/.test(param || "") ? param : null, focusIdx: param2 != null && param2 !== "" ? Number(param2) : null });
