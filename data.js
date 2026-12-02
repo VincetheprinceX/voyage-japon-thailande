@@ -154,7 +154,7 @@ const TRIP = {
       ville: "Tokyo",
       titre: "Dernier jour à Tokyo · Tokyo → Bangkok",
       activites: [
-        { heure: "10:00", titre: "Check-out de l'Airbnb d'Asakusa", type: "hotel", note: "On part vers 10:00 – 10:15. ⚠️ La réservation indique un départ avant 10:00 : partir à 10:00 pile, ou demander à l'hôte un petit quart d'heure de plus" },
+        { heure: "10:00", titre: "Check-out de l'Airbnb d'Asakusa", type: "hotel", note: "On part tranquillement vers 10:00 – 10:15" },
         { titre: "Asakusa → Shibuya avec les valises", type: "train", note: "Ligne Ginza, directe, environ 30 min. On fait le shopping à Shibuya pour être sur la ligne directe du Narita Express" },
         { titre: "Valises à la consigne de Shibuya", type: "bagages", note: "Garder seulement le nécessaire pour la journée" },
         { heure: "11:00", titre: "Environ 1 h 30 de shopping à Shibuya : Uniqlo, Onitsuka Tiger, Loft", type: "shopping", note: "Les magasins ouvrent à 11:00. Loft : papeterie, cartes postales et souvenirs" },
