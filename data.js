@@ -299,7 +299,6 @@ const TRIP = {
     { pays: "japon", icone: "✈️", date: "2026-12-25", titre: "Enregistrement en ligne China Southern", detail: "Possible à partir du 25 déc." },
     { pays: "japon", icone: "📦", date: "2026-12-27", titre: "Prévenir l'Hotel Metropolitan Kamakura de la livraison des valises", detail: "Message envoyé par l'appli de réservation : deux valises par Yamato le 29 déc., arrivée prévue entre 14:30 et 15:00. Attendre leur confirmation qu'ils les reçoivent et les gardent pour nous." },
     { pays: "japon", icone: "💴", date: "2026-12-27", titre: "Budget Yamato pour les deux valises", detail: "Environ 5 780 ¥ par valise de 160 cm vers Kanagawa (la 2e selon ses dimensions et son poids) : prévoir une marge." },
-    { pays: "japon", icone: "📱", date: "2026-12-27", titre: "Carte SIM / eSIM Japon pour Marine", detail: "Du 27 déc. au 2 janv., si son forfait ne couvre pas le Japon. Vince n'en a pas besoin : son forfait inclut internet au Japon." },
     { pays: "japon", icone: "🔑", date: "2026-12-31", titre: "Check-in anticipé à l'Airbnb d'Asakusa", detail: "Demander à l'hôte si on peut arriver à 14 h, pour partir faire les courses du réveillon vers 15 h." },
     { pays: "japon", icone: "🎫", date: "2026-12-28", titre: "Acheter le pass Hakone", detail: "Il couvre tout le 28 déc. : le bus vers Moto-Hakone, le bateau pirate et le bus depuis Togendai. Marine l'achète le week-end du 5 – 6 déc. Vérifier sa date d'activation." },
     { pays: "japon", icone: "🏠", date: "2026-12-28", titre: "Heure d'arrivée au Kōgō Hakone-Yumoto 101", detail: "Leur dire qu'on arrive seulement vers 19:30 : on ne passe pas avant, on garde nos sacs avec nous à l'onsen et les grandes valises partent à Kamakura." },
@@ -307,7 +306,6 @@ const TRIP = {
     { pays: "japon", icone: "🧳", date: "2027-01-02", titre: "Consigne à bagages à Shibuya", detail: "Pour nos valises le 2 janv., de 10:45 à 13:30 environ. Repérer des casiers assez grands à la gare de Shibuya, ou un service de dépôt à réserver." },
     { pays: "japon", icone: "🚄", date: "2027-01-02", titre: "Billets Narita Express du 2 janv.", detail: "Shibuya 13:44 → aéroport de Narita, 2 personnes. Places réservées obligatoires : les prendre à l'avance." },
     { pays: "thailande", icone: "🚕", date: "2027-01-03", titre: "Réserver et payer le transfert de Villa De Pranakorn", detail: "On prend la berline de l'hôtel (1 700 THB). 1) Répondre à l'hôtel avec le vol SL395, le départ le 2 janv. à 17:20 de Narita, l'arrivée à 00:15 à Don Mueang (DMK) et un numéro WhatsApp. 2) Payer avec le lien de paiement qu'ils enverront. Annulation moins de 24 h avant ou absence : tout est facturé." },
-    { pays: "thailande", icone: "📱", date: "2027-01-03", titre: "Carte SIM / eSIM Thaïlande pour Marine", detail: "Du 3 au 9 janv., si son forfait ne couvre pas la Thaïlande. Vince n'en a pas besoin : son forfait inclut internet en Thaïlande." },
     { pays: "thailande", icone: "🤿", date: "2027-01-07", titre: "Excursion bateau + snorkeling du jeudi 7", detail: "Pas encore réservée : décider si on réserve avant ou sur place (Koh Rang ou Koh Raet selon la mer)." },
     { pays: "thailande", icone: "🛵", date: "2027-01-04", titre: "Scooter à Koh Kood", detail: "À réserver pour le séjour du 4 au 9 janv." },
     { pays: "thailande", icone: "🛂", date: "2027-01-09", titre: "Infos passeport sur ba.com", detail: "À renseigner dans « Gérer ma réservation » avant le vol retour." },
@@ -514,9 +512,9 @@ const TRIP = {
         { titre: "Électricité", lignes: ["Prises type A (2 fiches plates), 100 V", "Adaptateur nécessaire"] },
         { titre: "Argent", lignes: ["Le liquide reste très utilisé", "Retrait aux distributeurs des 7-Eleven et des bureaux de poste", "Pas de pourboire"] },
         { titre: "Savoir-vivre", lignes: ["Retirer ses chaussures dans les maisons, ryokans et certains temples", "Pas de téléphone à voix haute dans les trains", "On ne mange pas en marchant"] },
-        { titre: "Téléphone de Vince", lignes: [
-          "Internet inclus au Japon et en Thaïlande : 40 Go par mois à pleine vitesse, puis débit très lent. Le compteur repart le 1er janv.",
-          "300 min d'appels par mois incluses : appels locaux, entre le Japon et la Thaïlande, et vers la Suisse",
+        { titre: "Nos téléphones", lignes: [
+          "Pas besoin de carte SIM : nos deux forfaits sont les mêmes", "Internet inclus au Japon et en Thaïlande : 40 Go par mois chacun à pleine vitesse, puis débit très lent. Le compteur repart le 1er janv.",
+          "300 min d'appels par mois chacun : appels locaux, entre le Japon et la Thaïlande, et vers la Suisse",
           "Appels vers la France non inclus : passer par WhatsApp",
           "Activer l'itinérance des données sur le téléphone en arrivant",
           "Ce qui n'est pas inclus est bloqué (plafond de frais à 0 CHF) : pas de mauvaise surprise sur la facture",
@@ -551,9 +549,9 @@ const TRIP = {
         { titre: "Électricité", lignes: ["Prises types A, B, C et O, 220 V", "Les prises françaises passent souvent, adaptateur conseillé"] },
         { titre: "Argent", lignes: ["Frais fixes à chaque retrait (environ 220 THB)", "Négocier dans les marchés et les tuk-tuks", "Pourboire apprécié mais pas obligatoire"] },
         { titre: "Savoir-vivre", lignes: ["Épaules et genoux couverts dans les temples", "Ne jamais critiquer la famille royale", "Ne pas toucher la tête des gens"] },
-        { titre: "Téléphone de Vince", lignes: [
-          "Internet inclus au Japon et en Thaïlande : 40 Go par mois à pleine vitesse, puis débit très lent. Le compteur repart le 1er janv.",
-          "300 min d'appels par mois incluses : appels locaux, entre le Japon et la Thaïlande, et vers la Suisse",
+        { titre: "Nos téléphones", lignes: [
+          "Pas besoin de carte SIM : nos deux forfaits sont les mêmes", "Internet inclus au Japon et en Thaïlande : 40 Go par mois chacun à pleine vitesse, puis débit très lent. Le compteur repart le 1er janv.",
+          "300 min d'appels par mois chacun : appels locaux, entre le Japon et la Thaïlande, et vers la Suisse",
           "Appels vers la France non inclus : passer par WhatsApp",
           "Activer l'itinérance des données sur le téléphone en arrivant",
           "Ce qui n'est pas inclus est bloqué (plafond de frais à 0 CHF) : pas de mauvaise surprise sur la facture",
