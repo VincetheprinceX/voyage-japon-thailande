@@ -333,6 +333,196 @@
     .sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
   const openCount = (l) => openList(l).length;
 
+  // ---------- Météo ----------
+  // Open-Meteo : gratuit, sans clé (le site est public). Son choix automatique prend le modèle de la
+  // météo japonaise (JMA, 5 km) au Japon et le modèle européen ECMWF (9 km) en Thaïlande.
+  // Chaque jour, la météo de l'étape où l'on sera, d'après le programme.
+  const METEO_JOURS = 4;          // aujourd'hui + 3 jours
+  const METEO_HORIZON = 7;        // au-delà, les prévisions ne sont pas assez fiables
+  const METEO_FRAIS = 20 * 60000; // on redemande au bout de 20 min
+  const METEO_OFFICIELLE = {
+    japon: "https://www.data.jma.go.jp/multi/yoho/index.html?lang=fr",
+    thailande: "https://www.tmd.go.th/en",
+  };
+  const WMO = {
+    0: ["☀️", "Ciel dégagé"], 1: ["🌤️", "Plutôt ensoleillé"], 2: ["⛅", "Éclaircies"], 3: ["☁️", "Couvert"],
+    45: ["🌫️", "Brouillard"], 48: ["🌫️", "Brouillard givrant"],
+    51: ["🌦️", "Bruine légère"], 53: ["🌦️", "Bruine"], 55: ["🌧️", "Bruine forte"],
+    56: ["🌧️", "Bruine verglaçante"], 57: ["🌧️", "Bruine verglaçante"],
+    61: ["🌧️", "Pluie faible"], 63: ["🌧️", "Pluie"], 65: ["🌧️", "Forte pluie"],
+    66: ["🌧️", "Pluie verglaçante"], 67: ["🌧️", "Pluie verglaçante"],
+    71: ["🌨️", "Neige faible"], 73: ["🌨️", "Neige"], 75: ["❄️", "Forte neige"], 77: ["🌨️", "Grésil"],
+    80: ["🌦️", "Averses"], 81: ["🌧️", "Averses"], 82: ["⛈️", "Fortes averses"],
+    85: ["🌨️", "Averses de neige"], 86: ["❄️", "Averses de neige"],
+    95: ["⛈️", "Orages"], 96: ["⛈️", "Orages et grêle"], 99: ["⛈️", "Orages et grêle"],
+  };
+  const wmo = (code, jour = 1) => {
+    const [icone, label] = WMO[code] || ["🌡️", "—"];
+    if (jour) return [icone, label];
+    return [code <= 1 ? "🌙" : code === 2 ? "☁️" : icone, code <= 1 ? "Ciel dégagé" : label];
+  };
+  const deg = (x) => (x == null ? "–" : `${Math.round(x)}°`);
+  const nbFR = (x, d = 0) => Number(x).toLocaleString("fr-FR", { maximumFractionDigits: d });
+  const pluieTxt = (p, mm) => {
+    const bouts = [];
+    if (p != null) bouts.push(`${p} %`);
+    if (mm != null && mm >= 0.1) bouts.push(`${nbFR(mm, 1)} mm`);
+    return `💧 ${bouts.join(" · ") || "–"}`;
+  };
+  const uvTxt = (u) => (u < 3 ? "faible" : u < 6 ? "modéré" : u < 8 ? "élevé" : u < 11 ? "très élevé" : "extrême");
+  const gpsKey = (g) => g.join(",");
+
+  // Jours affichés pour le pays de la page : null si le séjour dans ce pays est terminé
+  function meteoPlan() {
+    const t = todayISO();
+    const premier = etapes.find((e) => e.pays === pays)?.du;
+    if (!premier || t > fin || (t >= premier && paysDe(t) !== pays)) return null;
+    const start = t >= premier ? t : premier;
+    const dates = [];
+    for (let i = 0; i < METEO_JOURS; i++) {
+      const d = addDays(start, i), e = etapeDe(d);
+      if (e?.gps) dates.push({ date: d, ville: e.ville, gps: e.gps });
+    }
+    if (!dates.length) return null;
+    return {
+      t, start, dates,
+      lieux: [...new Map(dates.map((d) => [gpsKey(d.gps), d.gps])).values()],
+      attente: dayDiff(t, start) > METEO_HORIZON,
+      key: dates.map((d) => `${d.date}@${gpsKey(d.gps)}`).join("|"),
+    };
+  }
+
+  function meteoSection() {
+    const plan = meteoPlan();
+    if (!plan) return "";
+    const d0 = plan.dates[0];
+    const lien = `<a class="muted small" href="${METEO_OFFICIELLE[paysDe(d0.date)]}" target="_blank" rel="noopener">Détail officiel →</a>`;
+    const body = plan.attente
+      ? `<div class="meteo-msg">🌤️ La météo de nos premiers jours ${pays === "japon" ? "au Japon" : "en Thaïlande"} apparaîtra ici à partir du ${fmtDate(addDays(plan.start, -METEO_HORIZON), { day: "numeric", month: "long" })}, quand les prévisions seront fiables.</div>`
+      : `<div class="meteo-msg">🌤️ Chargement de la météo…</div>`;
+    return `
+        <section class="meteo">
+          <div class="section-head"><h2>🌤️ Météo</h2>${plan.attente ? "" : lien}</div>
+          <div id="meteo-body" data-key="${esc(plan.key)}">${body}</div>
+        </section>`;
+  }
+
+  const meteoLire = () => { try { return JSON.parse(localStorage.getItem(`meteo-${pays}`)); } catch { return null; } };
+  const meteoGarder = (c) => { try { localStorage.setItem(`meteo-${pays}`, JSON.stringify(c)); } catch { /* plein ou privé */ } };
+
+  async function meteoCharger(plan) {
+    const q = new URLSearchParams({
+      latitude: plan.lieux.map((g) => g[0]).join(","),
+      longitude: plan.lieux.map((g) => g[1]).join(","),
+      current: "temperature_2m,apparent_temperature,weather_code,is_day",
+      hourly: "temperature_2m,weather_code,precipitation_probability,is_day",
+      daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,uv_index_max",
+      timezone: "auto",
+      start_date: addDays(plan.start, -1),
+      end_date: addDays(plan.start, METEO_JOURS + 1), // 2 jours de plus : utile le lendemain sans réseau
+    });
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 10000);
+    try {
+      const res = await fetch(`https://api.open-meteo.com/v1/forecast?${q}`, { signal: ctrl.signal });
+      if (!res.ok) throw new Error(`Open-Meteo ${res.status}`);
+      const json = await res.json();
+      const liste = Array.isArray(json) ? json : [json];
+      const lieux = {};
+      plan.lieux.forEach((g, i) => { if (liste[i]?.daily) lieux[gpsKey(g)] = liste[i]; });
+      return { at: Date.now(), lieux };
+    } finally { clearTimeout(timer); }
+  }
+
+  function meteoHTML(plan, c, { horsLigne = false } = {}) {
+    const jourDe = (d) => {
+      const r = c.lieux?.[gpsKey(d.gps)];
+      const i = r?.daily?.time?.indexOf(d.date) ?? -1;
+      return i < 0 ? null : { r, i, D: r.daily };
+    };
+    const [d0, ...suite] = plan.dates;
+    const j0 = jourDe(d0);
+    if (!j0) return `<div class="meteo-msg">🌤️ Pas encore de prévisions pour ces jours-là.</div>`;
+    const { r, i, D } = j0;
+    const auj = d0.date === plan.t;
+    const cur = auj && !horsLigne && Date.now() - c.at < 3 * 3600000 ? r.current : null;
+    const [icone, label] = cur ? wmo(cur.weather_code, cur.is_day) : wmo(D.weather_code[i]);
+    const thai = paysDe(d0.date) === "thailande";
+    const H = r.hourly || {};
+    const moments = [["Matin", "09:00"], ["Après-midi", "14:00"], ["Soir", "19:00"]].map(([nom, h]) => {
+      const k = H.time?.indexOf(`${d0.date}T${h}`) ?? -1;
+      if (k < 0) return "";
+      const [ic] = wmo(H.weather_code[k], H.is_day?.[k] ?? 1);
+      return `<div class="mt-moment"><span class="muted small">${nom}</span><span class="mt-mic">${ic}</span><b>${deg(H.temperature_2m[k])}</b><span class="muted small">💧 ${H.precipitation_probability?.[k] ?? "–"} %</span></div>`;
+    }).join("");
+    const maj = new Date(c.at);
+    const heure = maj.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    const majTxt = iso(maj) === todayISO() ? `à ${heure}` : `le ${maj.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })} à ${heure}`;
+
+    const lignes = suite.map((d) => {
+      const j = jourDe(d);
+      const dl = fmtDate(d.date, { weekday: "short", day: "numeric" }).replace(".", "");
+      const court = d.ville.split(" · ").pop();
+      if (!j) return `
+            <li><span class="md-day"><b>${dl}</b><span class="muted small">${esc(court)}</span></span><span class="md-icon">·</span><span class="md-info"><b>Pas de données</b></span></li>`;
+      const [ic, lab] = wmo(j.D.weather_code[j.i]);
+      return `
+            <li>
+              <span class="md-day"><b>${dl}</b><span class="muted small">${esc(court)}</span></span>
+              <span class="md-icon">${ic}</span>
+              <span class="md-info"><b>${lab}</b><span class="muted small">${pluieTxt(j.D.precipitation_probability_max[j.i], j.D.precipitation_sum[j.i])}</span></span>
+              <span class="md-temp"><b>${deg(j.D.temperature_2m_max[j.i])}</b> <span class="muted">${deg(j.D.temperature_2m_min[j.i])}</span></span>
+            </li>`;
+    }).join("");
+
+    return `
+          <div class="meteo-today">
+            <div class="mt-head"><b>${auj ? "Aujourd'hui" : fmtDate(d0.date, { weekday: "long", day: "numeric", month: "long" })}</b><span class="muted small">📍 ${esc(d0.ville)}</span></div>
+            <div class="mt-main">
+              <span class="mt-icon">${icone}</span>
+              <div class="mt-now">
+                <div class="mt-temp">${cur ? deg(cur.temperature_2m) : deg(D.temperature_2m_max[i])}</div>
+                <div class="small">${cur ? `Maintenant · ${label} · ressenti ${deg(cur.apparent_temperature)}` : label}</div>
+              </div>
+              <div class="mt-minmax"><span>↑ <b>${deg(D.temperature_2m_max[i])}</b></span><span class="muted">↓ ${deg(D.temperature_2m_min[i])}</span></div>
+            </div>
+            ${moments ? `<div class="mt-moments">${moments}</div>` : ""}
+            <div class="mt-facts small">
+              <span>${pluieTxt(D.precipitation_probability_max[i], D.precipitation_sum[i])}</span>
+              ${D.wind_speed_10m_max[i] != null ? `<span>💨 ${nbFR(D.wind_speed_10m_max[i])} km/h</span>` : ""}
+              ${thai && D.uv_index_max?.[i] != null ? `<span>🧴 UV ${nbFR(D.uv_index_max[i])} · ${uvTxt(D.uv_index_max[i])}</span>` : ""}
+            </div>
+          </div>
+          ${lignes ? `<ul class="meteo-days">${lignes}
+          </ul>` : ""}
+          <p class="meteo-src muted small">Mis à jour ${majTxt}${horsLigne ? " · hors ligne" : ""} · Prévisions Open-Meteo : météo japonaise (JMA) au Japon, modèle européen (ECMWF) en Thaïlande</p>`;
+  }
+
+  async function initMeteo({ force = false } = {}) {
+    const plan = meteoPlan();
+    const el = () => {
+      const b = document.getElementById("meteo-body");
+      return b && plan && b.dataset.key === plan.key ? b : null;
+    };
+    if (!el() || plan.attente) return;
+    const a = (c, d) => c?.lieux?.[gpsKey(d.gps)]?.daily?.time?.includes(d.date);
+    let c = meteoLire();
+    const complet = c && plan.dates.every((d) => a(c, d));
+    if (!a(c, plan.dates[0])) c = null;
+    if (c) el().innerHTML = meteoHTML(plan, c);
+    if (c && complet && !force && Date.now() - c.at < METEO_FRAIS) return;
+    try {
+      const n = await meteoCharger(plan);
+      meteoGarder(n);
+      if (el()) el().innerHTML = meteoHTML(plan, n);
+    } catch {
+      if (!el()) return;
+      el().innerHTML = c
+        ? meteoHTML(plan, c, { horsLigne: true })
+        : `<div class="meteo-msg">🌤️ Météo indisponible pour l'instant (pas de réseau ?) <button class="chip" data-meteo-retry>Réessayer</button></div>`;
+    }
+  }
+
   // ---------- Accueil ----------
   function pageAccueil() {
     const P = T.infos[pays], R = RANGE[pays], t = todayISO();
@@ -390,6 +580,8 @@
           ${f ? `<span class="pill">⬜ ${f} à faire</span>` : ""}
           <span class="pending-go">Voir →</span>
         </a>` : ""}
+
+        ${meteoSection()}
 
         ${nouvelles}
 
@@ -743,7 +935,7 @@
     // Quitter la page pendant que le fond de carte charge encore fait lever une AbortError sans conséquence
     if (carte) { try { carte.remove(); } catch (e) {} carte = null; }
     app.innerHTML = ROUTES[page](param);
-    if (page === "accueil") initCarte();
+    if (page === "accueil") { initCarte(); initMeteo(); }
     if (page === "carte") initCarte({ plein: true, focusDate: /^\d{4}-\d{2}-\d{2}$/.test(param || "") ? param : null, focusIdx: param2 != null && param2 !== "" ? Number(param2) : null });
     app.dataset.page = page;
     document.querySelectorAll(".tabbar a").forEach((a) =>
@@ -790,6 +982,7 @@
       else render();
     }));
   app.addEventListener("click", (e) => {
+    if (e.target.closest("[data-meteo-retry]")) { initMeteo({ force: true }); return; }
     const ph = e.target.closest("[data-lb]");
     if (ph) { lbOpen(ph.dataset.lb, Number(ph.dataset.i)); return; }
     const b = e.target.closest("[data-goto]");
@@ -810,6 +1003,13 @@
 
   setPays(pays, { remember: false });
   window.addEventListener("hashchange", () => render());
+  // Retour dans l'app : nouveau jour → on redessine l'accueil, sinon on rafraîchit la météo si elle date
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible" || app.dataset.page !== "accueil") return;
+    const b = document.getElementById("meteo-body");
+    if ((b?.dataset.key || null) !== (meteoPlan()?.key || null)) render({ keepScroll: true });
+    else initMeteo();
+  });
   render();
 
   // Mode hors-ligne
