@@ -169,7 +169,7 @@ const TRIP = {
       titre: "Vieux Bangkok et Chinatown",
       activites: [
         { heure: "00:15", titre: "Arrivée à Bangkok Don Mueang (DMK)", type: "vol", note: "Arrivée en pleine nuit. Seulement 2 h de décalage avec Tokyo : 8 h à Bangkok, 10 h à Tokyo" },
-        { titre: "Transfert de l'hôtel jusqu'à Villa De Pranakorn", type: "transport", note: "⚠️ Choisi, en cours de réservation : berline de l'hôtel pour 2 avec bagages, 1 700 THB payés à l'avance. Le chauffeur attend dans le terminal à la sortie (Exit Gate) 11, avec une pancarte de l'hôtel. Chambre réservée dès le 2 janv. : elle est à nous en pleine nuit", lieu: "Villa De Pranakorn, 543 Maha Chai Road, Bangkok", gps: [13.7499, 100.5043] },
+        { titre: "Transfert de l'hôtel jusqu'à Villa De Pranakorn", type: "transport", note: "Payé : berline de l'hôtel pour 2 avec bagages (1 700 THB). Le chauffeur attend dans le terminal à la sortie (Exit Gate) 11, avec une pancarte de l'hôtel. Chambre réservée dès le 2 janv. : elle est à nous en pleine nuit", lieu: "Villa De Pranakorn, 543 Maha Chai Road, Bangkok", gps: [13.7499, 100.5043] },
         { heure: "10:30", titre: "Réveil tranquille et petit-déjeuner à l'hôtel", type: "repas", note: "Pas de réveil trop tôt après l'arrivée de nuit. Piscine si l'envie, puis on se prépare sans se presser" },
         { heure: "12:00", titre: "Marché aux fleurs Pak Khlong Talat", type: "visite", note: "Orchidées, roses, lotus et guirlandes de jasmin, fleuristes et compositions traditionnelles. Ambiance locale et photos", lieu: "Pak Khlong Talat, Bangkok", gps: [13.7417, 100.4963] },
         { heure: "13:00", titre: "Déjeuner thaï dans le quartier", type: "repas", note: "Un petit restaurant autour du marché aux fleurs" },
@@ -305,7 +305,6 @@ const TRIP = {
     { pays: "japon", icone: "🚲", date: "2026-12-31", titre: "Appli de vélos en libre-service", detail: "HELLO CYCLING ou une autre, pour le 31 déc. et le 1er janv." },
     { pays: "japon", icone: "🧳", date: "2027-01-02", titre: "Consigne à bagages à Shibuya", detail: "Pour nos valises le 2 janv., de 10:45 à 13:30 environ. Repérer des casiers assez grands à la gare de Shibuya, ou un service de dépôt à réserver." },
     { pays: "japon", icone: "🚄", date: "2027-01-02", titre: "Billets Narita Express du 2 janv.", detail: "Shibuya 13:44 → aéroport de Narita, 2 personnes. Places réservées obligatoires : les prendre à l'avance." },
-    { pays: "thailande", icone: "🚕", date: "2027-01-03", titre: "Réserver et payer le transfert de Villa De Pranakorn", detail: "On prend la berline de l'hôtel (1 700 THB). 1) Répondre à l'hôtel avec le vol SL395, le départ le 2 janv. à 17:20 de Narita, l'arrivée à 00:15 à Don Mueang (DMK) et un numéro WhatsApp. 2) Payer avec le lien de paiement qu'ils enverront. Annulation moins de 24 h avant ou absence : tout est facturé." },
     { pays: "thailande", icone: "🤿", date: "2027-01-07", titre: "Excursion bateau + snorkeling du jeudi 7", detail: "Pas encore réservée : décider si on réserve avant ou sur place (Koh Rang ou Koh Raet selon la mer)." },
     { pays: "thailande", icone: "🛵", date: "2027-01-04", titre: "Scooter à Koh Kood", detail: "À réserver pour le séjour du 4 au 9 janv." },
     { pays: "thailande", icone: "🛂", date: "2027-01-09", titre: "Infos passeport sur ba.com", detail: "À renseigner dans « Gérer ma réservation » avant le vol retour." },
@@ -428,9 +427,8 @@ const TRIP = {
         detail: "Arrivée 14:00 – minuit · départ jusqu'à 12:00",
         tel: "+6622211122",
         statut: "Confirmé",
-        alerte: "Transfert depuis Don Mueang (DMK) avec l'hôtel, choisi mais pas encore payé : berline pour 2 avec bagages, 1 700 THB l'aller, payé à l'avance. Rendez-vous dans le terminal, sortie (Exit Gate) 11. Annulation moins de 24 h avant : tout est facturé.",
         whatsapp: "+66 86 337 9543",
-        note: "Arrivée vers 1 h du matin le 3 janv. Chambre réservée dès le 2 janv. pour qu'elle soit à nous en pleine nuit.",
+        note: "Arrivée vers 1 h du matin le 3 janv. Chambre réservée dès le 2 janv. pour qu'elle soit à nous en pleine nuit. Transfert depuis Don Mueang payé (voir Transports).",
       },
       {
         titre: "Ajinta Resort",
@@ -461,6 +459,14 @@ const TRIP = {
         date: "2026-12-28", heure: "10:00",
         detail: "Shinjuku 10:00 → Hakone-Yumoto 11:27 · voiture 05, places 4A et 4B · supplément de 2 300 ¥ payé pour 2",
         alerte: "Le billet express seul ne suffit pas : il faut aussi un billet de transport de base ou un pass valable.",
+      },
+      {
+        titre: "Transfert Don Mueang → Villa De Pranakorn",
+        statut: "Payé",
+        date: "2027-01-03", heure: "00:15",
+        detail: "Transfert privé de l'hôtel · Toyota Camry pour 2 avec bagages · 1 700 THB l'aller · prise en charge à l'arrivée du vol SL395",
+        lieu: "Don Mueang International Airport, Bangkok",
+        note: "Le chauffeur attend dans le terminal à la sortie (Exit Gate) 11, avec une pancarte de l'hôtel. Il nous contacte sur WhatsApp. Annulation moins de 24 h avant ou absence : tout est facturé.",
       },
       {
         titre: "Koh Kood Express · aller",
