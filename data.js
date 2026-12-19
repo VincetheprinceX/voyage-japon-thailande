@@ -302,7 +302,6 @@ const TRIP = {
     { pays: "japon", icone: "📦", date: "2026-12-27", titre: "Prévenir l'Hotel Metropolitan Kamakura de la livraison des valises", detail: "Message envoyé par l'appli de réservation : deux valises par Yamato le 29 déc., arrivée prévue entre 14:30 et 15:00. Attendre leur confirmation qu'ils les reçoivent et les gardent pour nous." },
     { pays: "japon", icone: "💴", date: "2026-12-27", titre: "Budget Yamato pour les deux valises", detail: "Environ 5 780 ¥ par valise de 160 cm vers Kanagawa (la 2e selon ses dimensions et son poids) : prévoir une marge." },
     { pays: "japon", icone: "🔑", date: "2026-12-31", titre: "Check-in anticipé à l'Airbnb d'Asakusa", detail: "Demander à l'hôte si on peut arriver à 14 h, pour partir faire les courses du réveillon vers 15 h." },
-    { pays: "japon", icone: "🎫", date: "2026-12-28", titre: "Acheter le pass Hakone", detail: "Prendre le pass 2 jours au départ de Shinjuku, 7 100 ¥ par adulte. Il couvre aussi le trajet de base Shinjuku → Hakone-Yumoto de la Romancecar (le supplément est déjà payé), tout le 28 déc. (bus vers Moto-Hakone, bateau pirate, bus depuis Togendai) et le trajet du 29 jusqu'à Odawara. En version numérique sur EMot Online Tickets (site officiel d'Odakyu), avec le 28 déc. comme premier jour." },
     { pays: "japon", icone: "🏠", date: "2026-12-28", titre: "Heure d'arrivée au Kōgō Hakone-Yumoto 101", detail: "Leur dire qu'on arrive seulement vers 19:30 : on ne passe pas avant, on garde nos sacs avec nous à l'onsen et les grandes valises partent à Kamakura." },
     { pays: "japon", icone: "🚲", date: "2026-12-31", titre: "Appli de vélos en libre-service", detail: "HELLO CYCLING ou une autre, pour le 31 déc. et le 1er janv." },
     { pays: "japon", icone: "🧳", date: "2027-01-02", titre: "Consigne à bagages à Shibuya", detail: "Pour nos valises le 2 janv., de 10:45 à 13:30 environ. Repérer des casiers assez grands à la gare de Shibuya, ou un service de dépôt à réserver." },
@@ -460,7 +459,14 @@ const TRIP = {
         statut: "Payé",
         date: "2026-12-28", heure: "10:00",
         detail: "Shinjuku 10:00 → Hakone-Yumoto 11:27 · voiture 05, places 4A et 4B · supplément de 2 300 ¥ payé pour 2",
-        alerte: "Le billet express seul ne suffit pas : il faut aussi un billet de transport de base ou un pass valable.",
+        note: "Le trajet de base est couvert par notre pass Hakone : présenter son QR code aux portiques, avec le billet Romancecar.",
+      },
+      {
+        titre: "Pass Hakone numérique « pour groupe »",
+        statut: "Payé",
+        date: "2026-12-28",
+        detail: "2 jours, valable les 28 et 29 déc. · 2 adultes, 14 200 ¥ · aller-retour Odakyu Shinjuku ↔ Odawara + tous les transports de la zone de Hakone (train de montagne, téléphérique, bateau pirate, bus)",
+        note: "Un seul pass sur un téléphone pour nous deux : on reste ensemble. Dans l'appli ou le site EMot, se connecter avec la même méthode qu'à l'achat, puis My Page > List of owned tickets > Activate le 28. Il faut du réseau et de la batterie : les captures d'écran ne sont pas acceptées. Ne couvre pas Odawara → Kamakura (JR, avec la Suica).",
       },
       {
         titre: "Narita Express 31",
