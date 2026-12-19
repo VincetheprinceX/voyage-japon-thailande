@@ -461,7 +461,7 @@ const TRIP = {
         statut: "Payé",
         date: "2026-12-28", heure: "10:00",
         detail: "Shinjuku 10:00 → Hakone-Yumoto 11:27 · voiture 05, places 4A et 4B · supplément de 2 300 ¥ payé pour 2",
-        note: "Le trajet de base est couvert par notre pass Hakone : présenter son QR code aux portiques, avec le billet Romancecar.",
+        note: "Le trajet de base est couvert par notre pass Hakone : passer les portiques avec son QR code. Le billet Romancecar a été acheté par Marine sur e-Romancecar, le site de réservation d'Odakyu : rien à montrer pour monter, on s'assoit à nos places. Si le contrôleur demande, Marine montre l'e-mail de confirmation d'Odakyu (« e-Romancecar: Notifying purchase completion ») ou le billet dans son espace e-Romancecar. Elle garde aussi sur elle la carte bancaire qui a servi à payer.",
       },
       {
         titre: "Pass Hakone numérique « pour groupe »",
