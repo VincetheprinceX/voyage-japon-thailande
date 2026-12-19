@@ -156,10 +156,11 @@ const TRIP = {
       activites: [
         { heure: "10:00", titre: "Check-out de l'Airbnb d'Asakusa", type: "hotel", note: "On part tranquillement vers 10:00 – 10:15" },
         { titre: "Asakusa → Shibuya avec les valises", type: "train", note: "Ligne Ginza, directe, environ 30 min. On fait le shopping à Shibuya pour être sur la ligne directe du Narita Express" },
+        { titre: "Retirer les billets du Narita Express à une borne JR", type: "train", note: "Dès l'arrivée à Shibuya, pour ne pas courir à 13:44 : bornes vertes de billets réservés de la gare JR de Shibuya. Scanner le QR code qui se trouve dans l'e-mail de confirmation de JR-EAST Train Reservation (ou insérer la carte bancaire utilisée pour payer). Garder les 2 billets : voiture 3, places 5A et 5B" },
         { titre: "Valises à la consigne de Shibuya", type: "bagages", note: "Garder seulement le nécessaire pour la journée" },
         { heure: "11:00", titre: "Environ 1 h 30 de shopping à Shibuya : Uniqlo, Onitsuka Tiger, Loft", type: "shopping", note: "Les magasins ouvrent à 11:00. Loft : papeterie, cartes postales et souvenirs" },
         { titre: "Déjeuner rapide", type: "repas" },
-        { heure: "13:44", titre: "Narita Express 31 de Shibuya à l'aéroport de Narita", type: "train", note: "Payé : voiture 3, places 5A et 5B. Avant le train : récupérer les valises à la consigne et retirer les billets à un distributeur vert de JR, avec le QR code de la réservation ou la carte bancaire utilisée. Arrivée à Narita terminal 1 vers 14:58, environ 2 h 20 avant le décollage. ⚠️ Narita, pas Haneda. L'enregistrement ferme en général 1 h avant le vol (vers 16:20)" },
+        { heure: "13:44", titre: "Narita Express 31 de Shibuya à l'aéroport de Narita", type: "train", note: "Payé : voiture 3, places 5A et 5B, billets retirés le matin à la borne JR. Récupérer les valises à la consigne avant. Arrivée à Narita terminal 1 vers 14:58, environ 2 h 20 avant le décollage. ⚠️ Narita, pas Haneda. L'enregistrement ferme en général 1 h avant le vol (vers 16:20)" },
         { heure: "17:20", titre: "Décollage du vol SL395 Tokyo Narita → Bangkok Don Mueang", type: "vol", note: "Décollage à 17:20 heure de Tokyo. Atterrissage à 00:15 heure de Bangkok (2 h de moins qu'à Tokyo), dans la nuit du 2 au 3 janv. · Thai Lion Air · environ 8 h 55 de vol" },
       ],
     },
