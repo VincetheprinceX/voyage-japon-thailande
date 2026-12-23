@@ -511,3 +511,30 @@ body.lb-open { overflow: hidden; }
 @media (prefers-color-scheme: dark) {
   .map.raster .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.9) saturate(.7); }
 }
+
+/* ===== Checklist du départ ===== */
+.ck-lien { flex-wrap: wrap; }
+.ck-retour { display: inline-block; padding: 8px 0; text-decoration: none; }
+.ck-count { margin: 0 0 8px; }
+.ck-bar { height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.ck-bar span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.ck { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.ck li + li { border-top: 1px solid var(--line); }
+.ck-row {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 54px; padding: 10px 14px;
+  font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer;
+}
+.ck-row:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.ck-box { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid var(--accent); border-radius: 8px; color: transparent; font-weight: 800; line-height: 1; }
+.ck-row[aria-checked="true"] { color: var(--muted); text-decoration: line-through; }
+.ck-row[aria-checked="true"] .ck-box { background: var(--ok); border-color: var(--ok); color: #fff; }
+.ck-faits { margin: 28px 0 70px; }
+.ck-faits summary { padding: 12px 0; color: var(--muted); cursor: pointer; }
+.ck-toast {
+  position: fixed; z-index: 30; left: 16px; right: 16px; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 12px);
+  max-width: 560px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 4px 4px 4px 16px; border-radius: 14px; background: var(--text); color: var(--bg);
+}
+.ck-toast[hidden] { display: none; }
+.ck-toast span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ck-toast button { flex: none; min-height: 44px; padding: 0 14px; font: inherit; font-weight: 800; color: inherit; text-decoration: underline; background: none; border: 0; cursor: pointer; }

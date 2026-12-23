@@ -289,6 +289,53 @@ const TRIP = {
   //   pays   : "japon" ou "thailande"  fait   : true = réglé (n'est plus affiché)
   // =====================================================================
 
+  // Checklist du départ (page "Checklist", ouverte depuis "À faire") : on touche, ça disparaît.
+  // Les coches restent sur le téléphone. Garder les "id" : c'est eux qui sont mémorisés.
+  //   fait : true = déjà coché au départ
+  checklist: [
+    { titre: "Voiture", icone: "🚗", items: [
+      { id: "v1", texte: "Terminer de ranger tous les cadeaux de Noël dans la voiture" },
+      { id: "v2", texte: "Prendre les chocolats posés sur le bar pour la famille" },
+      { id: "v3", texte: "Prendre la tablette de chocolat" },
+      { id: "v4", texte: "Ne pas oublier mon sandwich" },
+    ] },
+    { titre: "Poppy", icone: "🐕", items: [
+      { id: "p1", texte: "Prendre des croquettes supplémentaires" },
+      { id: "p2", texte: "Mettre des croquettes en plus dans un Tupperware" },
+      { id: "p3", texte: "Prendre ses bonbons" },
+      { id: "p4", texte: "Prendre son os" },
+    ] },
+    { titre: "Valise", icone: "🧳", items: [
+      { id: "b1", texte: "Terminer de ranger les habits d'hiver" },
+      { id: "b2", texte: "Mettre les habits qui ont séché sur l'étendoir" },
+      { id: "b3", texte: "Terminer de ranger tous mes sous-vêtements" },
+      { id: "b4", texte: "Tout remettre correctement dans la valise" },
+      { id: "b5", texte: "Faire un dernier check-up de la valise" },
+      { id: "b6", texte: "Prendre ma brosse à dents" },
+      { id: "b7", texte: "Prendre mon pyjama" },
+      { id: "b8", texte: "Prendre mon chargeur" },
+      { id: "b9", texte: "Prendre ma tablette pour regarder des films 🎬" },
+      { id: "b10", texte: "Récupérer tous les petits sacs à côté de l'étendoir" },
+      { id: "b11", texte: "Ajouter les affaires qui sont actuellement sur le bureau" },
+    ] },
+    { titre: "Avant de partir", icone: "🏠", items: [
+      { id: "m1", texte: "Arroser les plantes" },
+      { id: "m2", texte: "Vérifier une dernière fois toute la maison" },
+      { id: "m3", texte: "Dernier coup d'œil pour ne rien oublier" },
+    ] },
+    { titre: "Dernière vérification", icone: "🔑", items: [
+      { id: "k1", texte: "Téléphone" },
+      { id: "k2", texte: "Portefeuille" },
+      { id: "k3", texte: "Clés" },
+      { id: "k4", texte: "Sandwich" },
+    ] },
+    { titre: "Déjà fait", icone: "✅", items: [
+      { id: "d1", texte: "Passeport", fait: true },
+      { id: "d2", texte: "Yens japonais", fait: true },
+      { id: "d3", texte: "Affaires déjà préparées sur le bureau", fait: true },
+    ] },
+  ],
+
   // Points à vérifier / questions en suspens
   aVerifier: [
     { pays: "japon", icone: "🧳", date: "2026-12-29", titre: "Sacs à Hakone le matin", detail: "Les grandes valises sont déjà à Kamakura (Yamato). Check-out à 10:00 au plus tard, avant Owakudani, Gora et le salon de thé : consigne de la gare de Hakone-Yumoto pour nos sacs, ou les garder avec nous s'ils sont légers." },

@@ -773,12 +773,93 @@
         </div>
       </section>
       <div class="page-pad">
+        ${checklistLien()}
         ${verif.length + faire.length ? `
           ${group("À vérifier", "Questions à trancher et points à confirmer", verif, "warn")}
           ${group("À faire", "À réserver, acheter ou préparer", faire, "do")}
           <p class="credits">Chaque point disparaît de la liste une fois réglé.</p>`
         : `<div class="all-done">🎉<h2>Tout est prêt pour ${pays === "japon" ? "le Japon" : "la Thaïlande"} !</h2><p class="muted">Plus rien à vérifier ni à faire.</p></div>`}
       </div>`;
+  }
+
+  // ---------- Checklist du départ ----------
+  // Les coches sont gardées sur le téléphone : { id: true | false }
+  const ckItems = (T.checklist || []).flatMap((g) => g.items);
+  let ckEtat = {};
+  try { ckEtat = JSON.parse(localStorage.getItem("checklist")) || {}; } catch { /* navigation privée */ }
+  const ckFait = (i) => ckEtat[i.id] ?? !!i.fait;
+  const ckReste = () => ckItems.filter((i) => !ckFait(i)).length;
+  let ckDernier = null, ckTimer = null;
+
+  // Bouton en haut de "À faire", jusqu'au jour du départ
+  const checklistLien = () => {
+    if (!ckItems.length || pays !== "japon" || todayISO() > debut) return "";
+    const n = ckReste();
+    return `<a class="pending ck-lien" href="#/checklist">
+      <b>🧳 Checklist du départ</b>
+      <span class="pill">${n ? `⬜ ${n} à cocher` : "✅ Tout est coché"}</span>
+      <span class="pending-go">Ouvrir →</span>
+    </a>`;
+  };
+
+  const ckLigne = (i) => `
+    <li><button class="ck-row" role="checkbox" aria-checked="${ckFait(i)}" data-ck="${esc(i.id)}">
+      <span class="ck-box" aria-hidden="true">✓</span><span>${esc(i.texte)}</span>
+    </button></li>`;
+
+  function checklistHTML() {
+    const total = ckItems.length, reste = ckReste(), faits = ckItems.filter(ckFait);
+    return `
+      <p class="muted ck-count" aria-live="polite">${reste ? `${reste} à cocher` : "Tout est coché"}, ${faits.length} sur ${total} faits</p>
+      <div class="ck-bar" aria-hidden="true"><span style="width:${(100 * faits.length) / total}%"></span></div>
+      ${reste ? T.checklist.map((g) => {
+        const l = g.items.filter((i) => !ckFait(i));
+        return l.length ? `
+        <section>
+          <div class="section-head"><h2>${esc(g.icone)} ${esc(g.titre)}</h2><span class="count-pill do">${l.length}</span></div>
+          <ul class="ck">${l.map(ckLigne).join("")}</ul>
+        </section>` : "";
+      }).join("") : `<div class="all-done">🎉<h2>Tout est prêt, bonne route !</h2><p class="muted">Plus rien à cocher.</p></div>`}
+      ${faits.length ? `
+      <details class="ck-faits">
+        <summary>Déjà cochés (${faits.length}) : toucher pour remettre</summary>
+        <ul class="ck">${faits.map(ckLigne).join("")}</ul>
+      </details>` : ""}`;
+  }
+
+  function pageChecklist() {
+    return `<div class="page-pad top">
+      <a class="muted small ck-retour" href="#/afaire">← À faire</a>
+      <h1 class="page-title">Checklist du départ</h1>
+      <div id="ck">${checklistHTML()}</div>
+      <div class="ck-toast" id="ck-toast" hidden><span></span><button data-ck-undo>Annuler</button></div>
+    </div>`;
+  }
+
+  function ckRedessine() {
+    const el = document.getElementById("ck");
+    if (!el) return;
+    const ouvert = el.querySelector(".ck-faits")?.open;
+    el.innerHTML = checklistHTML();
+    const d = el.querySelector(".ck-faits");
+    if (d && ouvert) d.open = true;
+  }
+
+  function ckCoche(id, valeur) {
+    ckEtat[id] = valeur;
+    try { localStorage.setItem("checklist", JSON.stringify(ckEtat)); } catch { /* plein ou privé */ }
+    const toast = document.getElementById("ck-toast");
+    clearTimeout(ckTimer);
+    if (!valeur) { if (toast) toast.hidden = true; ckRedessine(); return; }
+    // On montre la coche un instant, puis la ligne disparaît
+    ckDernier = id;
+    app.querySelector(`[data-ck="${id}"]`)?.setAttribute("aria-checked", "true");
+    setTimeout(ckRedessine, 350);
+    if (toast) {
+      toast.firstElementChild.textContent = `Coché : ${ckItems.find((i) => i.id === id)?.texte || ""}`;
+      toast.hidden = false;
+      ckTimer = setTimeout(() => { toast.hidden = true; }, 6000);
+    }
   }
 
   // ---------- Infos ----------
@@ -923,7 +1004,7 @@
   });
 
   // ---------- Routeur ----------
-  const ROUTES = { accueil: pageAccueil, programme: pageProgramme, reservations: pageReservations, afaire: pageAFaire, infos: pageInfos, journal: pageJournal, carte: pageCarte };
+  const ROUTES = { accueil: pageAccueil, programme: pageProgramme, reservations: pageReservations, afaire: pageAFaire, checklist: pageChecklist, infos: pageInfos, journal: pageJournal, carte: pageCarte };
 
   function render({ keepScroll = false } = {}) {
     const [route, param, param2] = location.hash.replace(/^#\/?/, "").split("/");
@@ -939,7 +1020,7 @@
     if (page === "carte") initCarte({ plein: true, focusDate: /^\d{4}-\d{2}-\d{2}$/.test(param || "") ? param : null, focusIdx: param2 != null && param2 !== "" ? Number(param2) : null });
     app.dataset.page = page;
     document.querySelectorAll(".tabbar a").forEach((a) =>
-      a.setAttribute("aria-current", a.dataset.tab === page ? "page" : "false"));
+      a.setAttribute("aria-current", a.dataset.tab === (page === "checklist" ? "afaire" : page) ? "page" : "false"));
     if (!keepScroll) window.scrollTo(0, 0);
     if (page === "infos") bindInfos();
     if (page === "programme") bindProgramme();
@@ -983,6 +1064,9 @@
     }));
   app.addEventListener("click", (e) => {
     if (e.target.closest("[data-meteo-retry]")) { initMeteo({ force: true }); return; }
+    const ck = e.target.closest("[data-ck]");
+    if (ck) { ckCoche(ck.dataset.ck, ck.getAttribute("aria-checked") !== "true"); return; }
+    if (e.target.closest("[data-ck-undo]")) { if (ckDernier) ckCoche(ckDernier, false); return; }
     const ph = e.target.closest("[data-lb]");
     if (ph) { lbOpen(ph.dataset.lb, Number(ph.dataset.i)); return; }
     const b = e.target.closest("[data-goto]");
