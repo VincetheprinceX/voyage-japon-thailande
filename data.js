@@ -55,6 +55,7 @@ const TRIP = {
       activites: [
         { titre: "Check-out du citizenM et CDGVAL jusqu'au terminal 1", type: "hotel", note: "Départ jusqu'à 11:00, mais il faut être au terminal 1 à 07:40" },
         { heure: "07:40", titre: "Arrivée à l'aéroport CDG, terminal 1", type: "transport", note: "3 h avant le vol international" },
+        { titre: "Enregistrement et dépôt des valises au comptoir China Southern", type: "bagages", note: "Comptoirs T1-5, fermeture à 09:40. Pas d'enregistrement en ligne pour ce vol : on reçoit nos cartes d'embarquement ici. Passeports à la main. Demander si les valises sont étiquetées jusqu'à Tokyo Haneda (HND)." },
         { heure: "10:40", titre: "Vol CZ348 Paris → Canton", type: "vol", note: "China Southern · 11 h 45 de vol · horaire avancé par la compagnie (11:05 sur la réservation d'origine)" },
       ],
     },
@@ -344,8 +345,8 @@ const TRIP = {
 
   // Choses à faire avant ou pendant le voyage
   aFaire: [
-    { pays: "japon", icone: "✈️", date: "2026-12-24", titre: "Enregistrement en ligne Air France (Marine)", detail: "Vol AF7341 du 25 déc. : ouvert 30 h avant le vol, sur airfrance.fr ou l'appli." },
-    { pays: "japon", icone: "✈️", date: "2026-12-25", titre: "Enregistrement en ligne China Southern", detail: "Possible à partir du 25 déc." },
+    { pays: "japon", icone: "✈️", date: "2026-12-24", titre: "Enregistrement en ligne Air France (Marine)", detail: "Vol AF7341 du 25 déc. : ouvert 30 h avant le vol, sur airfrance.fr ou l'appli.", fait: true },
+    { pays: "japon", icone: "✈️", date: "2026-12-25", titre: "Enregistrement en ligne China Southern", detail: "Pas proposé pour ce vol (vérifié le 25 déc. au soir) : au comptoir.", fait: true },
     { pays: "japon", icone: "📱", date: "2026-12-26", titre: "Installer l'appli EMot et s'y connecter", detail: "Sur le téléphone de Vince, avant le départ : c'est là que s'affiche notre pass Hakone (pas d'envoi par e-mail). Se connecter avec la même méthode qu'à l'achat (même e-mail ou même compte Google) et vérifier que le pass apparaît dans My Page > List of owned tickets." },
     { pays: "japon", icone: "💴", date: "2026-12-27", titre: "Budget Yamato pour les deux valises", detail: "Environ 5 780 ¥ par valise de 160 cm vers Kanagawa (la 2e selon ses dimensions et son poids) : prévoir une marge." },
     { pays: "japon", icone: "🔑", date: "2026-12-31", titre: "Check-in anticipé à l'Airbnb d'Asakusa", detail: "Demander à l'hôte si on peut arriver à 14 h, pour partir faire les courses du réveillon vers 15 h." },
@@ -383,7 +384,7 @@ const TRIP = {
           { vol: "CZ385", de: "Canton CAN", deTerm: "T2", depart: "2026-12-27 08:50", a: "Tokyo Haneda HND", aTerm: "T3", arrivee: "2026-12-27 13:35" },
         ],
         bagages: "Par personne : 2 bagages en soute, 1 bagage cabine, 1 petit sac (40 × 30 × 15 cm)",
-        note: "Sièges 58A / 58B. Enregistrement en ligne sur le site de China Southern à partir du 25 déc.",
+        note: "Sièges 58A / 58B. Pas d'enregistrement en ligne : au comptoir T1-5, à CDG T1, avant 09:40.",
       },
       {
         titre: "Tokyo → Bangkok",
