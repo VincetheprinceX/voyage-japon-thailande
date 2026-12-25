@@ -495,7 +495,7 @@
           </div>
           ${lignes ? `<ul class="meteo-days">${lignes}
           </ul>` : ""}
-          <p class="meteo-src muted small">Mis à jour ${majTxt}${horsLigne ? " · hors ligne" : ""} · Prévisions Open-Meteo : météo japonaise (JMA) au Japon, modèle européen (ECMWF) en Thaïlande</p>`;
+          ${horsLigne ? `<p class="meteo-src muted small">Hors ligne · prévisions reçues ${majTxt}</p>` : ""}`;
   }
 
   async function initMeteo({ force = false } = {}) {
@@ -904,7 +904,7 @@
           <dl class="phrases">${P.phrases.map((p) => `<div><dt>${esc(p.fr)}</dt><dd>${esc(p.local)}</dd></div>`).join("")}</dl>
         </div>` : ""}
 
-        <p class="credits">Photos : Unsplash</p>
+        <p class="credits">Photos : Unsplash · Météo : Open-Meteo</p>
       </div>`;
   }
 
