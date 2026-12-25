@@ -281,7 +281,16 @@ const TRIP = {
   //   Photos préparées avec : python outils/ajouter_photos.py AAAA-MM-JJ fichiers...
   //   (redimensionnées, GPS retiré). Le site est public : tout le monde avec le lien les voit.
   // =====================================================================
-  journal: [],
+  journal: [
+    {
+      date: "2026-12-25",
+      texte: "C'est parti ! Marine est en route pour l'aéroport CDG ✈️",
+      photos: [
+        { src: "photos/2026-12-25/01.jpg", legende: "Départ de la maison, avec Poppy" },
+        { src: "photos/2026-12-25/02.jpg", legende: "À l'aéroport, carte d'embarquement en main" },
+      ],
+    },
+  ],
 
   // =====================================================================
   // À FAIRE (onglet "À faire"), séparé par pays : seul le pays affiché est montré.

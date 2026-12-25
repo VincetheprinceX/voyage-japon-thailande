@@ -40,7 +40,9 @@ def main() -> None:
         grande.thumbnail((1600, 1600), Image.LANCZOS)
         # Sans paramètre exif=, Pillow n'écrit aucune métadonnée
         grande.save(dossier / f"{n:02d}.jpg", "JPEG", quality=82, optimize=True, progressive=True)
-        ImageOps.fit(im, (480, 480), Image.LANCZOS).save(
+        # Portrait : on cadre plus haut que le centre, pour ne pas couper les visages
+        haut = 0.2 if im.height > im.width else 0.5
+        ImageOps.fit(im, (480, 480), Image.LANCZOS, centering=(0.5, haut)).save(
             dossier / f"{n:02d}-mini.jpg", "JPEG", quality=78, optimize=True)
         print(f'        {{ src: "photos/{date}/{n:02d}.jpg", legende: "" }},')
 
