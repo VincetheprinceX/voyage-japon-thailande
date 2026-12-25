@@ -45,7 +45,7 @@ const TRIP = {
         { heure: "17:50", titre: "Heure limite d'enregistrement et de dépôt de la valise", type: "bagages", note: "Aéroport Marseille Provence (MRS), terminal 1" },
         { heure: "18:20", titre: "Vol AF7341 Marseille → Paris CDG", type: "vol", note: "Air France · environ 1 h 35 de vol" },
         { heure: "19:55", titre: "Arrivée à Paris CDG, terminal 2F", type: "vol", note: "Récupérer la valise en soute" },
-        { titre: "Nuit au citizenM Paris Charles de Gaulle Airport, avec Vince", type: "hotel", note: "On y dort tous les deux. Arrivée à partir de 14:00. À Roissypole (gare CDG terminal 3) : navette CDGVAL gratuite depuis le terminal 2", lieu: "citizenM Paris Charles de Gaulle Airport, 7 Rue de Rome, Roissy-en-France", gps: [49.0049, 2.5709] },
+        { titre: "Nuit au citizenM Paris Charles de Gaulle Airport, avec Vince", type: "hotel", note: "On y dort tous les deux. Arrivée à partir de 14:00. À Roissypole, à 5 min à pied du terminal 3. En RER B : descendre à Aéroport Charles de Gaulle 1, pas à CDG 2. Depuis le terminal 2 : navette CDGVAL gratuite", lieu: "citizenM Paris Charles de Gaulle Airport, 7 Rue de Rome, Roissy-en-France", gps: [49.0095, 2.5563] },
       ],
     },
     {
