@@ -959,6 +959,7 @@
   function lbShow(i) {
     lbI = (i + lbList.length) % lbList.length;
     const p = lbList[lbI];
+    zReset();
     lbImg.src = p.src;
     lbImg.alt = p.legende || "";
     lbCap.textContent = p.legende || "";
@@ -979,6 +980,7 @@
   function lbHide() {
     lb.hidden = true;
     document.body.classList.remove("lb-open");
+    zReset();
     lbImg.removeAttribute("src");
   }
   const lbClose = () => (history.state?.lb ? history.back() : lbHide());
@@ -993,15 +995,93 @@
     else if (e.key === "ArrowLeft") lbShow(lbI - 1);
     else if (e.key === "ArrowRight") lbShow(lbI + 1);
   });
-  let lx = null, ly = null;
-  lb.addEventListener("touchstart", (e) => { lx = e.touches[0].clientX; ly = e.touches[0].clientY; }, { passive: true });
+
+  // Zoom : écarter deux doigts, ou toucher deux fois. Une fois zoomé, un doigt déplace la photo.
+  const ZMAX = 4;
+  let z = 1, zx = 0, zy = 0;   // échelle et décalage de la photo
+  let geste = null;            // geste en cours : { type: "glisse" | "pince" | "deplace" | "fini", ... }
+  let tapT = 0, tapX = 0, tapY = 0;
+
+  function zAppliquer(doux) {
+    lbImg.style.transition = doux ? "transform .2s ease-out" : "none";
+    lbImg.style.transform = z > 1 ? `translate(${zx}px, ${zy}px) scale(${z})` : "";
+    lb.classList.toggle("zoomed", z > 1);
+  }
+  function zReset() { z = 1; zx = zy = 0; geste = null; zAppliquer(false); }
+  // Centre de la photo à l'écran, sans le zoom
+  const zCentre = () => ({ x: lbImg.offsetLeft + lbImg.offsetWidth / 2, y: lbImg.offsetTop + lbImg.offsetHeight / 2 });
+  // Garde la photo dans l'écran : on ne peut pas la perdre en la déplaçant
+  function zBorner(c) {
+    const borne = (v, taille, centre, ecran) => {
+      const a = taille * z / 2 - centre, b = ecran - centre - taille * z / 2;
+      return Math.min(Math.max(v, Math.min(a, b)), Math.max(a, b));
+    };
+    zx = borne(zx, lbImg.offsetWidth, c.x, lb.clientWidth);
+    zy = borne(zy, lbImg.offsetHeight, c.y, lb.clientHeight);
+  }
+  // Zoome à l'échelle voulue en gardant le point (x, y) sous le doigt
+  function zVers(echelle, x, y) {
+    const c = zCentre(), ux = (x - c.x - zx) / z, uy = (y - c.y - zy) / z;
+    z = echelle; zx = x - c.x - ux * z; zy = y - c.y - uy * z;
+    if (z > 1) zBorner(c); else zx = zy = 0;
+    zAppliquer(true);
+  }
+  const zBascule = (x, y) => zVers(z > 1 ? 1 : 2.5, x, y);
+  const zPince = (t) => ({
+    d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1,
+    x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2,
+  });
+  function zDebut(t) {
+    if (t.length >= 2) {
+      const p = zPince(t), c = zCentre();
+      geste = { type: "pince", d: p.d, z0: z, c, ux: (p.x - c.x - zx) / z, uy: (p.y - c.y - zy) / z };
+    } else {
+      const x = t[0].clientX, y = t[0].clientY;
+      geste = z > 1 ? { type: "deplace", x, y, zx, zy, c: zCentre() } : { type: "glisse", x, y };
+    }
+  }
+  lb.addEventListener("touchstart", (e) => zDebut(e.touches), { passive: true });
+  lb.addEventListener("touchmove", (e) => {
+    if (e.cancelable) e.preventDefault(); // sinon le téléphone zoome toute la page
+    if (!geste) return;
+    if (geste.type === "pince" && e.touches.length >= 2) {
+      const p = zPince(e.touches);
+      z = Math.min(ZMAX, Math.max(1, geste.z0 * p.d / geste.d));
+      zx = p.x - geste.c.x - geste.ux * z; zy = p.y - geste.c.y - geste.uy * z;
+    } else if (geste.type === "deplace") {
+      const x = e.touches[0].clientX, y = e.touches[0].clientY;
+      if (Math.hypot(x - geste.x, y - geste.y) > 10) geste.bouge = true;
+      zx = geste.zx + x - geste.x; zy = geste.zy + y - geste.y;
+    } else return;
+    zBorner(geste.c);
+    zAppliquer(false);
+  }, { passive: false });
   lb.addEventListener("touchend", (e) => {
-    if (lx === null) return;
-    const dx = e.changedTouches[0].clientX - lx, dy = e.changedTouches[0].clientY - ly;
-    lx = null;
+    const g = geste;
+    if (!g) return;
+    if (e.touches.length) { // il reste un doigt après un pincement : il déplace la photo, il ne la change pas
+      if (z > 1) zDebut(e.touches); else geste = { type: "fini" };
+      if (z > 1) geste.bouge = true;
+      return;
+    }
+    geste = null;
+    if (z > 1 && z < 1.05) zReset();
+    if (g.type !== "glisse" && g.type !== "deplace") return;
+    const x = e.changedTouches[0].clientX, y = e.changedTouches[0].clientY, dx = x - g.x, dy = y - g.y;
+    if (!g.bouge && Math.hypot(dx, dy) < 10 && e.target === lbImg) { // toucher deux fois : zoomer / dézoomer
+      const double = e.timeStamp - tapT < 300 && Math.hypot(x - tapX, y - tapY) < 40;
+      tapT = double ? 0 : e.timeStamp; tapX = x; tapY = y;
+      if (double) { if (e.cancelable) e.preventDefault(); zBascule(x, y); }
+      return;
+    }
+    if (g.type === "deplace") return;
     if (Math.abs(dy) > 100 && Math.abs(dy) > Math.abs(dx)) lbClose(); // glisser vers le bas : fermer
     else if (Math.abs(dx) > 50 && lbList.length > 1) lbShow(lbI + (dx < 0 ? 1 : -1));
   });
+  lb.addEventListener("touchcancel", () => { geste = null; });
+  lb.addEventListener("gesturestart", (e) => e.preventDefault()); // iPhone : pas de zoom de la page
+  lbImg.addEventListener("dblclick", (e) => zBascule(e.clientX, e.clientY)); // ordinateur
+  window.addEventListener("resize", () => { if (!lb.hidden) zReset(); });
 
   // ---------- Routeur ----------
   const ROUTES = { accueil: pageAccueil, programme: pageProgramme, reservations: pageReservations, afaire: pageAFaire, checklist: pageChecklist, infos: pageInfos, journal: pageJournal, carte: pageCarte };
