@@ -56,7 +56,7 @@ const TRIP = {
         { titre: "Check-out du citizenM et CDGVAL jusqu'au terminal 1", type: "hotel", note: "Départ jusqu'à 11:00, mais il faut être au terminal 1 à 07:40" },
         { heure: "07:40", titre: "Arrivée à l'aéroport CDG, terminal 1", type: "transport", note: "3 h avant le vol international" },
         { titre: "Enregistrement et dépôt des valises au comptoir China Southern", type: "bagages", note: "Comptoirs T1-5, fermeture à 09:40. Pas d'enregistrement en ligne pour ce vol : on reçoit nos cartes d'embarquement ici. Passeports à la main. Demander si les valises sont étiquetées jusqu'à Tokyo Haneda (HND)." },
-        { heure: "10:40", titre: "Vol CZ348 Paris → Canton", type: "vol", note: "China Southern · 11 h 45 de vol · horaire avancé par la compagnie (11:05 sur la réservation d'origine)" },
+        { heure: "10:40", titre: "Vol CZ348 Paris → Canton", type: "vol", note: "Porte 16, terminal 1 · embarquement 09:40, fermeture de la porte 10:20 · sièges 58A / 58B · China Southern, 11 h 45 de vol. Porte à revérifier sur les écrans." },
       ],
     },
     {
@@ -65,7 +65,7 @@ const TRIP = {
       titre: "Arrivée à Tokyo",
       activites: [
         { heure: "05:25", titre: "Arrivée à Canton (CAN), terminal 2", type: "vol", note: "Correspondance de 3 h 25" },
-        { heure: "08:50", titre: "Vol CZ385 Canton → Tokyo Haneda", type: "vol", note: "China Southern · environ 3 h 45 de vol" },
+        { heure: "08:50", titre: "Vol CZ385 Canton → Tokyo Haneda", type: "vol", note: "Embarquement 08:10 · carte d'embarquement déjà reçue à Paris, porte exacte à lire sur les écrans à Canton · siège de Vince : 74E · China Southern, environ 3 h 45 de vol" },
         { heure: "13:35", titre: "Arrivée à Tokyo Haneda (HND), terminal 3", type: "vol", note: "Visit Japan Web fait pour nous deux (immigration et douane) : à l'immigration puis à la douane, chacun montre son QR code. Dans Visit Japan Web, voyage « Japon dec 2026 » > Display QR Code, en changeant le demandeur (Applicant) pour l'autre. Avoir une capture d'écran des 2 QR codes au cas où il n'y aurait pas de réseau" },
         { titre: "Envoi des deux grandes valises à Kamakura avec Yamato", type: "bagages", note: "Après l'immigration et les bagages. Comptoir Yamato Transport du terminal 3 : 2e étage (2F), hall des arrivées internationales, à droite en sortant de la zone des arrivées (5:00 – 23:00, tél. +81 3-6428-0661). Adresse : Hotel Metropolitan Kamakura, 1-8-1 Komachi, Kamakura, Kanagawa. Service Airport TA-Q-BIN, livraison en 2 jours minimum : envoi le 27 pour le 29, c'est dans les délais (l'heure limite pour un envoi le jour même dépend du comptoir). Demander une livraison le mardi 29 déc., créneau 14:00 – 16:00, et faire confirmer la date et le créneau. Service client Yamato en anglais : +81 3-6834-7503 (8:00 – 21:00). Environ 5 780 ¥ par valise de 160 cm / 25 kg max vers Kanagawa, la 2e selon ses dimensions et son poids. Puis transfert vers Yanaka", lieu: "Haneda Airport Terminal 3", gps: [35.5437, 139.7684] },
         { heure: "15:00", titre: "Installation à l'Airbnb de Yanaka", type: "hotel", note: "Arrivée possible à partir de 15 h", lieu: "7-chōme-17-7 Yanaka, Taitō-ku, Tokyo", gps: [35.7252, 139.7715] },
@@ -393,7 +393,7 @@ const TRIP = {
           { vol: "CZ385", de: "Canton CAN", deTerm: "T2", depart: "2026-12-27 08:50", a: "Tokyo Haneda HND", aTerm: "T3", arrivee: "2026-12-27 13:35" },
         ],
         bagages: "Par personne : 2 bagages en soute, 1 bagage cabine, 1 petit sac (40 × 30 × 15 cm)",
-        note: "Sièges 58A / 58B. Pas d'enregistrement en ligne : au comptoir T1-5, à CDG T1, avant 09:40.",
+        note: "Enregistrement fait à CDG. Paris → Canton : porte 16, embarquement 09:40, sièges 58A / 58B. Canton → Tokyo : embarquement 08:10, siège de Vince 74E.",
       },
       {
         titre: "Tokyo → Bangkok",
