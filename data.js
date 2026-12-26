@@ -290,6 +290,14 @@ const TRIP = {
         { src: "photos/2026-12-25/02.jpg", legende: "À l'aéroport, carte d'embarquement en main" },
       ],
     },
+    {
+      date: "2026-12-26",
+      texte: "Enregistrés, à bord, et c'est parti pour Tokyo via Canton ! Vince the Prince ouvre la marche, Marine the Queen fait le selfie 👑",
+      photos: [
+        { src: "photos/2026-12-26/01.jpg", legende: "CDG terminal 1 : sac orange sur le dos, carte d'embarquement en main, direction la porte 16" },
+        { src: "photos/2026-12-26/02.jpg", legende: "Installés à bord, prochain arrêt : Canton ✈️" },
+      ],
+    },
   ],
 
   // =====================================================================
