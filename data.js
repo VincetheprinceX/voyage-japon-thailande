@@ -296,6 +296,7 @@ const TRIP = {
       photos: [
         { src: "photos/2026-12-26/01.jpg", legende: "CDG terminal 1 : sac orange sur le dos, carte d'embarquement en main, direction la porte 16" },
         { src: "photos/2026-12-26/02.jpg", legende: "Installés à bord, prochain arrêt : Canton ✈️" },
+        { src: "photos/2026-12-26/03.jpg", legende: "Une paire d'écouteurs pour deux : au royaume, on partage tout 👑🎧" },
       ],
     },
   ],
