@@ -292,7 +292,7 @@ const TRIP = {
     },
     {
       date: "2026-12-26",
-      texte: "Enregistrés, à bord, et c'est parti pour Tokyo via Canton ! Vince the Prince ouvre la marche, Marine the Queen fait le selfie 👑",
+      texte: "Enregistrés, à bord, et c'est parti pour Tokyo via Canton ! Vincent ouvre la marche, Marine fait le selfie 🤳",
       photos: [
         { src: "photos/2026-12-26/01.jpg", legende: "CDG terminal 1 : sac orange sur le dos, carte d'embarquement en main, direction la porte 16" },
         { src: "photos/2026-12-26/02.jpg", legende: "Installés à bord, prochain arrêt : Canton ✈️" },
@@ -306,11 +306,11 @@ const TRIP = {
         { src: "photos/2026-12-27/01.jpg", legende: "Escale à Canton : le bonnet et le sourire tiennent bon, la doudoune derrière est déjà passée en mode avion 😴✈️" },
         { src: "photos/2026-12-27/02.jpg", legende: "Bienvenue à Yanaka : une façade rose, des petits pains en vitrine et un vélo qui passe pile au bon moment 🚲" },
         { src: "photos/2026-12-27/03.jpg", legende: "La Tokyo Skytree, 634 m : impossible de la rater, même en plein décalage horaire 🗼" },
-        { src: "photos/2026-12-27/04.jpg", legende: "Marine the Queen inspecte le poste de police du quartier. Rien à signaler 👮" },
+        { src: "photos/2026-12-27/04.jpg", legende: "Marine inspecte le poste de police du quartier. Rien à signaler 👮" },
         { src: "photos/2026-12-27/05.jpg", legende: "Le grand Bouddha du temple Tennō-ji : lui, le décalage horaire ne l'atteint pas 🧘" },
-        { src: "photos/2026-12-27/06.jpg", legende: "Le soleil pile dans l'axe de la porte : la Queen avait commandé la lumière ✨" },
+        { src: "photos/2026-12-27/06.jpg", legende: "Le soleil pile dans l'axe de la porte : Marine avait commandé la lumière ✨" },
         { src: "photos/2026-12-27/07.jpg", legende: "Fin décembre, et cet érable refuse toujours de rendre ses feuilles. On ne va pas s'en plaindre 🍁" },
-        { src: "photos/2026-12-27/08.jpg", legende: "Vince the Prince, sac orange et regard au loin : très zen, ou complètement perdu 🎒" },
+        { src: "photos/2026-12-27/08.jpg", legende: "Vincent, sac orange et regard au loin : très zen, ou complètement perdu 🎒" },
         { src: "photos/2026-12-27/09.jpg", legende: "Yanaka Ginza à la tombée du jour : visiblement, tout Tokyo a eu la même idée que nous 🏮" },
         { src: "photos/2026-12-27/10.jpg", legende: "On a arrêté de compter les assiettes à la dixième 🍣" },
       ],
