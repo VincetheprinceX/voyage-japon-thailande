@@ -299,6 +299,13 @@ const TRIP = {
         { src: "photos/2026-12-26/03.jpg", legende: "Une paire d'écouteurs pour deux : l'amour, c'est aussi négocier la playlist 🎧✌️" },
       ],
     },
+    {
+      date: "2026-12-27",
+      texte: "Transit en Chine, Japon en approche ! 🇨🇳 → 🇯🇵 Prochaine étape : Tokyo, les ruelles de Yanaka et un vrai lit.",
+      photos: [
+        { src: "photos/2026-12-27/01.jpg", legende: "Escale à Canton : le bonnet et le sourire tiennent bon, la doudoune derrière est déjà passée en mode avion 😴✈️" },
+      ],
+    },
   ],
 
   // =====================================================================
