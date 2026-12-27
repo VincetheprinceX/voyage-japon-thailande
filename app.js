@@ -90,6 +90,11 @@
   const mapLink = (q, label = "Itinéraire") =>
     q ? `<a class="chip" href="${mapsUrl(q)}" target="_blank" rel="noopener">📍 ${esc(label)}</a>` : "";
   const plansLink = (h) => `<a class="chip" href="${esc(plansUrl(h))}" target="_blank" rel="noopener">📍 Ouvrir dans Plans</a>`;
+  // Lieu à visiter : repère à la position exacte (gps), avec l'adresse postale quand il y en a une.
+  // "nom" = nom affiché dans Plans (sinon "lieu"), "bouton" = texte du bouton.
+  const lieuUrl = (a) => `https://maps.apple.com/?${a.adresse ? `address=${encodeURIComponent(a.adresse)}&` : ""}ll=${a.gps.join(",")}&q=${encodeURIComponent(a.nom || a.lieu)}`;
+  const lieuLink = (a) => a.lieu && Array.isArray(a.gps)
+    ? `<a class="chip" href="${esc(lieuUrl(a))}" target="_blank" rel="noopener">📍 ${esc(a.bouton || "Ouvrir dans Plans")}</a>` : "";
   const logementDe = (a) => a.logement && (T.reservations?.hebergements || []).find((h) => h.titre === a.logement && h.plans);
   const telLink = (t) => (t ? `<a class="chip" href="tel:${esc(t)}">📞 Appeler</a>` : "");
   const waLink = (t) =>
@@ -103,7 +108,7 @@
       <div class="tl-body">
         <div class="tl-title">${esc(a.titre)}</div>
         ${a.note ? `<div class="tl-note">${esc(a.note)}</div>` : ""}
-        ${logementDe(a) ? `<div class="chips">${plansLink(logementDe(a))}</div>` : ""}
+        ${logementDe(a) || lieuLink(a) ? `<div class="chips">${logementDe(a) ? plansLink(logementDe(a)) : lieuLink(a)}</div>` : ""}
       </div>
     </li>`;
 
@@ -254,7 +259,7 @@
       const m = L.marker(g.gps, { icon, title: a0.titre }).bindPopup(`
         <div class="pop">
           ${g.items.map((a) => `<b>${esc(a.titre)}</b><span class="pop-when">${quand(a)}</span>
-            <span class="pop-links"><a href="#/programme/${a.date}">Voir la journée</a><a href="${esc(logementDe(a) ? plansUrl(logementDe(a)) : mapsUrl(a.lieu))}" target="_blank" rel="noopener">${logementDe(a) ? "Plans" : "Maps"} ↗</a></span>`).join("")}
+            <span class="pop-links"><a href="#/programme/${a.date}">Voir la journée</a><a href="${esc(logementDe(a) ? plansUrl(logementDe(a)) : lieuUrl(a))}" target="_blank" rel="noopener">Plans ↗</a></span>`).join("")}
         </div>`, { maxWidth: 240 });
       lieuxLayer.addLayer(m);
       g.items.forEach((a) => markers.set(`${a.date}/${a.i}`, m));
@@ -728,7 +733,7 @@
         <div class="card-head"><b>${esc(x.titre)}</b>${statut(x.statut)}</div>
         ${x.date ? `<div>${fmtDate(x.date)}${x.heure ? ` · <b>${esc(x.heure)}</b>` : ""}</div>` : ""}
         ${x.detail ? `<div class="muted small">${esc(x.detail)}</div>` : ""}
-        ${x.lieu ? `<div class="chips">${mapLink(x.lieu, "Carte")}</div>` : ""}
+        ${x.lieu ? `<div class="chips">${lieuLink(x) || mapLink(x.lieu, "Carte")}</div>` : ""}
         ${extras(x)}
       </div>`;
 
