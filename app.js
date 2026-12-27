@@ -23,6 +23,8 @@
   const fmtShort = (s) => fmtDate(s, { day: "numeric", month: "short" });
   const nuits = (n) => `${n} nuit${n > 1 ? "s" : ""}`;
   const mapsUrl = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+  // Logements : lien vers l'app Plans de l'iPhone, à l'adresse exacte (champ « plans » dans data.js)
+  const plansUrl = (h) => `https://maps.apple.com/?address=${encodeURIComponent(h.plans.adresse)}&ll=${h.plans.gps.join(",")}&q=${encodeURIComponent(h.titre)}`;
   const store = {
     get: (k) => { try { return sessionStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { sessionStorage.setItem(k, v); } catch { /* navigation privée */ } },
@@ -87,6 +89,8 @@
   // ---------- Morceaux réutilisables ----------
   const mapLink = (q, label = "Itinéraire") =>
     q ? `<a class="chip" href="${mapsUrl(q)}" target="_blank" rel="noopener">📍 ${esc(label)}</a>` : "";
+  const plansLink = (h) => `<a class="chip" href="${esc(plansUrl(h))}" target="_blank" rel="noopener">📍 Ouvrir dans Plans</a>`;
+  const logementDe = (a) => a.logement && (T.reservations?.hebergements || []).find((h) => h.titre === a.logement && h.plans);
   const telLink = (t) => (t ? `<a class="chip" href="tel:${esc(t)}">📞 Appeler</a>` : "");
   const waLink = (t) =>
     t ? `<a class="chip" href="https://wa.me/${esc(String(t).replace(/\D/g, ""))}" target="_blank" rel="noopener">💬 WhatsApp</a>` : "";
@@ -99,6 +103,7 @@
       <div class="tl-body">
         <div class="tl-title">${esc(a.titre)}</div>
         ${a.note ? `<div class="tl-note">${esc(a.note)}</div>` : ""}
+        ${logementDe(a) ? `<div class="chips">${plansLink(logementDe(a))}</div>` : ""}
       </div>
     </li>`;
 
@@ -249,7 +254,7 @@
       const m = L.marker(g.gps, { icon, title: a0.titre }).bindPopup(`
         <div class="pop">
           ${g.items.map((a) => `<b>${esc(a.titre)}</b><span class="pop-when">${quand(a)}</span>
-            <span class="pop-links"><a href="#/programme/${a.date}">Voir la journée</a><a href="${mapsUrl(a.lieu)}" target="_blank" rel="noopener">Maps ↗</a></span>`).join("")}
+            <span class="pop-links"><a href="#/programme/${a.date}">Voir la journée</a><a href="${esc(logementDe(a) ? plansUrl(logementDe(a)) : mapsUrl(a.lieu))}" target="_blank" rel="noopener">${logementDe(a) ? "Plans" : "Maps"} ↗</a></span>`).join("")}
         </div>`, { maxWidth: 240 });
       lieuxLayer.addLayer(m);
       g.items.forEach((a) => markers.set(`${a.date}/${a.i}`, m));
@@ -278,7 +283,7 @@
             <b>${nums[k]}. ${esc(e.ville)}</b>
             <span class="pop-when">${fmtShort(e.du)} → ${fmtShort(e.au)} · ${nuits(dayDiff(e.du, e.au))}</span>
             ${h ? `<span class="pop-when">🏨 ${esc(h.titre)}</span>` : ""}
-            <span class="pop-links"><a href="#/programme/${e.du}">Le programme</a>${h ? `<a href="${mapsUrl(h.maps || h.adresse)}" target="_blank" rel="noopener">Maps ↗</a>` : ""}</span>`;
+            <span class="pop-links"><a href="#/programme/${e.du}">Le programme</a>${h ? `<a href="${esc(h.plans ? plansUrl(h) : mapsUrl(h.maps || h.adresse))}" target="_blank" rel="noopener">${h.plans ? "Plans" : "Maps"} ↗</a>` : ""}</span>`;
         }).join("")}</div>`;
       const ouvrir = () => L.popup({ maxWidth: 240, offset: [0, -14] }).setLatLng(liste[0].gps).setContent(html).openOn(map);
       return L.marker(liste[0].gps, { icon, title: liste.map((e) => e.ville).join(" / "), zIndexOffset: 1000 })
@@ -712,7 +717,7 @@
           <div class="hotel-dates">${fmtDate(h.du, { weekday: "short", day: "numeric", month: "short" })} → ${fmtDate(h.au, { weekday: "short", day: "numeric", month: "short" })}</div>
           ${h.detail ? `<div class="muted small">${esc(h.detail)}</div>` : ""}
           ${h.adresse ? `<div class="muted small">${esc(h.adresse)}</div>` : ""}
-          ${h.adresse || h.tel || h.whatsapp ? `<div class="chips">${h.adresse ? mapLink(h.maps || h.adresse, "Carte") : ""}${telLink(h.tel)}${waLink(h.whatsapp)}</div>` : ""}
+          ${h.adresse || h.tel || h.whatsapp ? `<div class="chips">${h.plans ? plansLink(h) : h.adresse ? mapLink(h.maps || h.adresse, "Carte") : ""}${telLink(h.tel)}${waLink(h.whatsapp)}</div>` : ""}
           ${extras(h)}
         </div>
       </div>`;
