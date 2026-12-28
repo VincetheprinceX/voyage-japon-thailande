@@ -315,6 +315,22 @@ const TRIP = {
         { src: "photos/2026-12-27/10.jpg", legende: "On a arrêté de compter les assiettes à la dixième 🍣" },
       ],
     },
+    {
+      date: "2026-12-28",
+      texte: "Hakone en un jour : Romancecar, sanctuaire, bateau pirate, onsen et udon. Et le mont Fuji, sans un nuage, qui a posé toute la journée 🗻",
+      photos: [
+        { src: "photos/2026-12-28/01.jpg", legende: "Le dragon du sanctuaire de Hakone, préposé au lavage des mains. Il prend son travail très au sérieux 🐉" },
+        { src: "photos/2026-12-28/02.jpg", legende: "Vincent devant l'anneau de paille qui purifie des malheurs de l'année. Le sac de courses, lui, attend toujours sa bénédiction 🛍️" },
+        { src: "photos/2026-12-28/03.jpg", legende: "Le torii rouge les pieds dans l'eau, vu entre les cèdres : la même vue, sans la file d'attente 😎" },
+        { src: "photos/2026-12-28/04.jpg", legende: "Bonnet, gants, lunettes de soleil et le mont Fuji en invité d'honneur 🗻" },
+        { src: "photos/2026-12-28/05.jpg", legende: "Marine sourit, Vincent a sorti la capuche : au bord du lac Ashi, chacun gère le vent à sa façon 🌬️" },
+        { src: "photos/2026-12-28/06.jpg", legende: "Un bateau pirate, le mont Fuji et un torii sur la même photo : le Japon n'a pas lésiné 🏴‍☠️" },
+        { src: "photos/2026-12-28/07.jpg", legende: "Le mont Fuji sort de derrière sa colline. On ne s'en lasse pas, la preuve : c'est la troisième photo 📷" },
+        { src: "photos/2026-12-28/08.jpg", legende: "L'onsen privé à la nuit tombée : après les bus et les bouchons, on l'avait bien mérité ♨️" },
+        { src: "photos/2026-12-28/09.jpg", legende: "Vincent a commandé d'abord et demandé les avis du restaurant ensuite. Le tofu grillé, lui, reste très calme 🥢" },
+        { src: "photos/2026-12-28/10.jpg", legende: "Udon à la viande pour Marine : une nouille à la fois, mais avec le sourire 🍜" },
+      ],
+    },
   ],
 
   // =====================================================================
