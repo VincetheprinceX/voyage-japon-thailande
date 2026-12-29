@@ -101,15 +101,15 @@ const TRIP = {
     {
       date: "2026-12-29",
       ville: "Hakone → Kamakura",
-      titre: "Hakone puis Kamakura",
+      titre: "Téléphérique, volcan puis Kamakura",
       activites: [
-        { heure: "10:00", titre: "Check-out du Kōgō Hakone-Yumoto 101", type: "bagages", note: "Au plus tard (départ 8:00 – 10:00). Laisser nos sacs dans une consigne de la gare de Hakone-Yumoto pour la matinée. Les grandes valises nous attendent à Kamakura" },
-        { titre: "Owakudani", type: "nature", lieu: "Owakudani, Hakone", gps: [35.244418, 139.019576] },
-        { titre: "Gora Park", type: "nature", lieu: "Gora Park, Hakone", gps: [35.2486, 139.0453] },
-        { titre: "Balade en forêt", type: "nature" },
-        { titre: "Pavillon de thé Hakuundo Chaen", type: "the", lieu: "Hakuundo Chaen, Gora, Hakone", gps: [35.248982, 139.044795] },
-        { titre: "Départ pour Kamakura", type: "train", note: "Récupérer nos sacs à la gare de Hakone-Yumoto. Compter environ 1 h 30 à 2 h de trajet (par Odawara), donc partir vers 12:30 – 13:00 pour arriver à l'hôtel vers 14:30 – 15:00" },
-        { logement: "Hotel Metropolitan Kamakura", heure: "14:30", titre: "Installation à l'Hotel Metropolitan Kamakura", type: "hotel", note: "Arrivée prévue entre 14:30 et 15:00 (annoncée à l'hôtel). Nos deux grandes valises envoyées de Haneda par Yamato doivent y être livrées entre 14:00 et 16:00 : l'hôtel a confirmé qu'il les réceptionne et les garde pour nous", lieu: "Hotel Metropolitan Kamakura, 1-8-1 Komachi, Kamakura", gps: [35.3191, 139.5526] },
+        { heure: "10:00", titre: "Check-out du Kōgō Hakone-Yumoto 101", type: "bagages", note: "Au plus tard, et vers 9:50 pour le train de 10:11 (10 min à pied jusqu'à la gare). Sacs à l'Odakyu Sightseeing Service Center comme hier, au 2e étage de la gare. Les grandes valises nous attendent à Kamakura" },
+        { heure: "10:11", titre: "Train de Hakone-Yumoto à Gora", type: "train", note: "Arrivée 10:48, puis funiculaire 11:03 → Sounzan 11:14. Train suivant : 10:38, arrivée 11:18, funiculaire 11:30 → Sounzan 11:41. Compris dans le Hakone Freepass, aucun bus" },
+        { heure: "11:15", titre: "Téléphérique de Sounzan à Owakudani", type: "nature", note: "Une cabine par minute environ, 10 min de trajet, au-dessus de la vallée volcanique. Ouvert de 9:00 à 16:15. Compris dans le Hakone Freepass" },
+        { heure: "11:30", titre: "Owakudani : le volcan et le mont Fuji", type: "nature", note: "Environ 1 h sur place, fumerolles et œufs noirs. Il fait 3 °C avec du vent : bien se couvrir. Une partie des terrasses peut être fermée à cause du gel", lieu: "Owakudani, Hakone", gps: [35.244418, 139.019576] },
+        { heure: "12:25", titre: "Redescente vers Hakone-Yumoto", type: "train", note: "Téléphérique vers Sounzan vers 12:25, funiculaire 12:46 → Gora 12:57, train 13:08 → Hakone-Yumoto 13:45. Récupérer les sacs" },
+        { heure: "14:10", titre: "Train pour Kamakura", type: "train", note: "Hakone-Yumoto 14:10 → Odawara 14:24, JR 14:36 → Ofuna 15:12, JR 15:19 → Kamakura 15:25. Hors Freepass après Odawara : payer avec Suica. Train suivant : 14:34, arrivée 15:54" },
+        { logement: "Hotel Metropolitan Kamakura", heure: "15:30", titre: "Installation à l'Hotel Metropolitan Kamakura", type: "hotel", note: "Nos deux grandes valises envoyées de Haneda par Yamato doivent y être livrées entre 14:00 et 16:00 : l'hôtel a confirmé qu'il les réceptionne et les garde pour nous", lieu: "Hotel Metropolitan Kamakura, 1-8-1 Komachi, Kamakura", gps: [35.3191, 139.5526] },
         { titre: "Komachi-dori", type: "shopping", lieu: "Komachi-dori, Kamakura", gps: [35.3232, 139.5532] },
         { titre: "Sanctuaire Tsurugaoka Hachimangu", type: "sanctuaire", lieu: "Tsurugaoka Hachimangu, Kamakura", gps: [35.3252, 139.5562] },
       ],
@@ -389,7 +389,7 @@ const TRIP = {
 
   // Points à vérifier / questions en suspens
   aVerifier: [
-    { pays: "japon", icone: "🧳", date: "2026-12-29", titre: "Sacs à Hakone le matin", detail: "Les grandes valises sont déjà à Kamakura (Yamato). Check-out à 10:00 au plus tard, avant Owakudani, Gora et le salon de thé : consigne de la gare de Hakone-Yumoto pour nos sacs, ou les garder avec nous s'ils sont légers." },
+    { pays: "japon", icone: "🧳", date: "2026-12-29", titre: "Sacs à Hakone le matin", detail: "Les grandes valises sont déjà à Kamakura (Yamato). Check-out à 10:00 au plus tard, avant le téléphérique et Owakudani : consigne de la gare de Hakone-Yumoto pour nos sacs, ou les garder avec nous s'ils sont légers." },
     { pays: "thailande", icone: "🛥️", date: "2027-01-09", titre: "Retour de Koh Kood le 9", detail: "Le billet indique 14:00 pour la navette et pour le bateau : confirmer avec l'Ajinta l'heure de prise en charge, et vérifier que la traversée + le taxi laissent assez de marge pour le vol de 17:45." },
   ],
 
