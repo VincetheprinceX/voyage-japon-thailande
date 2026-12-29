@@ -963,20 +963,46 @@
     <figure><img alt=""><figcaption></figcaption></figure>
     <button class="lb-next" aria-label="Photo suivante">›</button>`;
   document.body.appendChild(lb);
-  const lbImg = lb.querySelector("img"), lbCap = lb.querySelector("figcaption"), lbCount = lb.querySelector(".lb-count");
-  let lbList = [], lbI = 0;
+  let lbImg = lb.querySelector("img");
+  const lbCap = lb.querySelector("figcaption"), lbCount = lb.querySelector(".lb-count");
+  let lbList = [], lbI = 0, lbTour = 0;
+  const lbPretes = new Map(); // photos chargées d'avance : src -> { img, prete }
+
+  // Charge et décode la photo hors écran. Affichée avant la fin, l'iPhone la laissait floue et mal cadrée.
+  function lbCharger(p) {
+    let c = lbPretes.get(p.src);
+    if (!c) {
+      const img = new Image();
+      img.alt = p.legende || "";
+      const prete = new Promise((ok) => {
+        img.onload = () => {
+          setTimeout(ok, 1500); // si le décodage ne répond pas, on affiche quand même
+          (img.decode ? img.decode() : Promise.resolve()).then(ok, ok);
+        };
+        img.onerror = () => { lbPretes.delete(p.src); ok(); }; // hors ligne : on réessaiera la prochaine fois
+      });
+      img.src = p.src;
+      lbPretes.set(p.src, c = { img, prete });
+    }
+    return c;
+  }
 
   function lbShow(i) {
     lbI = (i + lbList.length) % lbList.length;
-    const p = lbList[lbI];
-    zReset();
-    lbImg.src = p.src;
-    lbImg.alt = p.legende || "";
-    lbCap.textContent = p.legende || "";
-    lbCap.hidden = !p.legende;
-    lbCount.textContent = lbList.length > 1 ? `${lbI + 1} / ${lbList.length}` : "";
+    const p = lbList[lbI], tour = ++lbTour, { img, prete } = lbCharger(p);
+    lb.classList.add("charge");
     lb.classList.toggle("single", lbList.length < 2);
-    if (lbList.length > 1) new Image().src = lbList[(lbI + 1) % lbList.length].src; // précharge la suivante
+    prete.then(() => {
+      if (tour !== lbTour) return; // fermée, ou déjà passé à une autre photo
+      zReset();
+      if (img !== lbImg) { lbImg.replaceWith(img); lbImg = img; }
+      zReset();
+      lbCap.textContent = p.legende || "";
+      lbCap.hidden = !p.legende;
+      lbCount.textContent = lbList.length > 1 ? `${lbI + 1} / ${lbList.length}` : "";
+      lb.classList.remove("charge");
+      if (lbList.length > 1) [1, -1].forEach((d) => lbCharger(lbList[(lbI + d + lbList.length) % lbList.length])); // les voisines
+    });
   }
   function lbOpen(date, i) {
     lbList = photosDe(journalDe(date));
@@ -991,7 +1017,13 @@
     lb.hidden = true;
     document.body.classList.remove("lb-open");
     zReset();
-    lbImg.removeAttribute("src");
+    lbTour++;
+    lbPretes.clear();
+    const vide = new Image();
+    lbImg.replaceWith(vide);
+    lbImg = vide;
+    lbCap.textContent = lbCount.textContent = "";
+    lb.classList.remove("charge");
   }
   const lbClose = () => (history.state?.lb ? history.back() : lbHide());
   window.addEventListener("popstate", () => { if (!lb.hidden) lbHide(); });
@@ -1014,6 +1046,7 @@
 
   function zAppliquer(doux) {
     lbImg.style.transition = doux ? "transform .2s ease-out" : "none";
+    lbImg.style.willChange = geste ? "transform" : ""; // seulement pendant le geste, sinon le zoom reste flou
     lbImg.style.transform = z > 1 ? `translate(${zx}px, ${zy}px) scale(${z})` : "";
     lb.classList.toggle("zoomed", z > 1);
   }
@@ -1075,6 +1108,7 @@
       return;
     }
     geste = null;
+    lbImg.style.willChange = "";
     if (z > 1 && z < 1.05) zReset();
     if (g.type !== "glisse" && g.type !== "deplace") return;
     const x = e.changedTouches[0].clientX, y = e.changedTouches[0].clientY, dx = x - g.x, dy = y - g.y;
@@ -1090,7 +1124,7 @@
   });
   lb.addEventListener("touchcancel", () => { geste = null; });
   lb.addEventListener("gesturestart", (e) => e.preventDefault()); // iPhone : pas de zoom de la page
-  lbImg.addEventListener("dblclick", (e) => zBascule(e.clientX, e.clientY)); // ordinateur
+  lb.addEventListener("dblclick", (e) => { if (e.target === lbImg) zBascule(e.clientX, e.clientY); }); // ordinateur
   window.addEventListener("resize", () => { if (!lb.hidden) zReset(); });
 
   // ---------- Routeur ----------
