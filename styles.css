@@ -480,6 +480,12 @@ body.lb-open { overflow: hidden; }
   display: grid; place-items: center; text-decoration: none; font-size: 1.15rem; font-weight: 800;
   background: var(--surface); color: var(--text); box-shadow: var(--shadow);
 }
+.map-jour {
+  position: absolute; top: 10px; left: 10px; z-index: 500; height: 36px; padding: 0 14px; border: 0; border-radius: 999px;
+  font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer;
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+}
+.map-wrap.full .map-jour { left: auto; right: 10px; }
 .map-page {
   display: flex; flex-direction: column;
   height: calc(100dvh - var(--top-h) - env(safe-area-inset-top) - var(--tabbar-h) - env(safe-area-inset-bottom));
@@ -500,6 +506,11 @@ body.lb-open { overflow: hidden; }
 .pin { background: #fff; border: 2px solid var(--accent); font-size: 15px; line-height: 1; }
 .pin.today { border-color: var(--accent-2); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-2) 45%, transparent), 0 2px 6px rgba(0, 0, 0, .3); }
 .pin-etape { background: var(--accent); color: #fff; border: 3px solid #fff; font-weight: 800; font-size: 15px; }
+.pin-nom {
+  position: absolute; top: calc(100% + 2px); left: 50%; transform: translateX(-50%); white-space: nowrap;
+  font-size: 12px; font-weight: 800; line-height: 1; padding: 3px 7px; border-radius: 999px;
+  background: #fff; color: #222; box-shadow: 0 1px 4px rgba(0, 0, 0, .3);
+}
 .pin-etape.now { animation: pulse 1.8s ease-out infinite; }
 @keyframes pulse {
   0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); }

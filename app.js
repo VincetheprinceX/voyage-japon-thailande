@@ -206,6 +206,7 @@
     <div class="map-wrap ${plein ? "full" : ""}">
       <div class="map" id="map"><div class="map-msg">🗺️ Chargement de la carte…</div></div>
       <div class="map-hint" id="map-hint" hidden></div>
+      <button class="map-jour" id="map-jour" type="button" hidden></button>
       ${plein ? "" : `<a class="map-full" href="#/carte" aria-label="Carte en plein écran">⤢</a>`}
     </div>`;
 
@@ -273,13 +274,13 @@
     // Lieux autour d'une étape (rayon d'environ 25 km : on laisse de côté aéroports et ports lointains)
     const lieuxDe = (e) => groupes.filter((g) => etapeProche(g.gps) === e && dist2(g.gps, e.gps) < 0.25 ** 2).map((g) => g.gps);
     // Marqueur d'étape(s). Vu de loin, les étapes très proches (les 2 séjours à Tokyo) n'en font qu'un.
-    const marqueurEtapes = (liste) => {
+    const marqueurEtapes = (liste, avecNom) => {
       const nums = liste.map((e) => mesEtapes.indexOf(e) + 1);
       const ici = liste.some((e) => t >= e.du && t < e.au);
       const large = nums.length > 1;
       const icon = L.divIcon({
         className: "", iconSize: [large ? 46 : 34, 34], iconAnchor: [large ? 23 : 17, 17], popupAnchor: [0, -16],
-        html: `<span class="pin-etape ${ici ? "now" : ""}">${nums.join("·")}</span>`,
+        html: `<span class="pin-etape ${ici ? "now" : ""}">${nums.join("·")}</span>${avecNom ? `<span class="pin-nom">${esc(liste[0].ville.split(" · ")[0])}</span>` : ""}`,
       });
       // Popup ouvert sur la carte (pas sur le marqueur, qui peut être remplacé pendant le zoom)
       const html = `<div class="pop">${liste.map((e, k) => {
@@ -305,7 +306,7 @@
       const a = amas.find((x) => dist2(x[0].gps, e.gps) < PROCHE);
       a ? a.push(e) : amas.push([e]);
     });
-    const etapesLoin = L.layerGroup(amas.map(marqueurEtapes));
+    const etapesLoin = L.layerGroup(amas.map((a) => marqueurEtapes(a, true)));
     const etapesPres = L.layerGroup(mesEtapes.map((e) => marqueurEtapes([e])));
 
     // Les lieux n'apparaissent qu'en zoomant (sinon ils se superposent)
@@ -324,14 +325,31 @@
     };
     map.on("zoomend", majLieux);
 
-    // Vue de départ : le jour demandé, sinon aujourd'hui pendant le voyage, sinon tout le parcours
+    // Vue de départ : le jour demandé, sinon tout le parcours (un bouton permet de voir la journée en cours)
     const R = RANGE[pays];
     const jourVu = focusDate || (t >= R.du && t <= R.au ? t : null);
     const ptsJour = jourVu ? lieuxCarte.filter((a) => a.date === jourVu).map((a) => a.gps) : [];
     const etapeJour = jourVu && etapeDe(jourVu);
     if (etapeJour?.gps && !focusDate) ptsJour.push(etapeJour.gps);
-    if (ptsJour.length) map.fitBounds(ptsJour, { paddingTopLeft: [40, 50], paddingBottomRight: [40, 50], maxZoom: 15 });
-    else if (mesEtapes.length) map.fitBounds(mesEtapes.map((e) => e.gps), { paddingTopLeft: [44, 50], paddingBottomRight: [44, 56], maxZoom: 12 });
+    const vueJour = { paddingTopLeft: [40, 50], paddingBottomRight: [40, 50], maxZoom: 15 };
+    const vueParcours = { paddingTopLeft: [44, 50], paddingBottomRight: [44, 72], maxZoom: 12 };
+    const btnJour = document.getElementById("map-jour");
+    if (focusDate && ptsJour.length) map.fitBounds(ptsJour, vueJour);
+    else if (mesEtapes.length) {
+      map.fitBounds(mesEtapes.map((e) => e.gps), vueParcours);
+      if (btnJour && ptsJour.length) {
+        let surJour = false;
+        const libelle = () => { btnJour.textContent = surJour ? "🗺️ Tout le parcours" : "📍 Aujourd'hui"; };
+        btnJour.hidden = false;
+        libelle();
+        btnJour.addEventListener("click", () => {
+          surJour = !surJour;
+          libelle();
+          map.closePopup();
+          map.flyToBounds(surJour ? ptsJour : mesEtapes.map((e) => e.gps), { ...(surJour ? vueJour : vueParcours), duration: 0.8 });
+        });
+      }
+    }
     else map.setView(pays === "japon" ? [35.5, 139.4] : [12.5, 101.5], 8);
     majLieux();
     if (focusIdx != null) markers.get(`${focusDate}/${focusIdx}`)?.openPopup();
@@ -1138,7 +1156,7 @@
     if ((page === "programme" || page === "carte") && param && /^\d{4}-\d{2}-\d{2}$/.test(param) && paysDe(param) !== pays) setPays(paysDe(param));
 
     // Quitter la page pendant que le fond de carte charge encore fait lever une AbortError sans conséquence
-    if (carte) { try { carte.remove(); } catch (e) {} carte = null; }
+    if (carte) { try { carte.stop(); carte.remove(); } catch (e) {} carte = null; }
     app.innerHTML = ROUTES[page](param);
     if (page === "accueil") { initCarte(); initMeteo(); }
     if (page === "carte") initCarte({ plein: true, focusDate: /^\d{4}-\d{2}-\d{2}$/.test(param || "") ? param : null, focusIdx: param2 != null && param2 !== "" ? Number(param2) : null });
