@@ -400,6 +400,24 @@
   const uvTxt = (u) => (u < 3 ? "faible" : u < 6 ? "modéré" : u < 8 ? "élevé" : u < 11 ? "très élevé" : "extrême");
   const gpsKey = (g) => g.join(",");
 
+  // Résumé d'un moment de la journée à partir des heures : température au milieu, plus fort risque de pluie,
+  // et icône la plus fréquente (celle de la pluie dès qu'il pleut au moins un tiers du temps, la plus forte à égalité)
+  const METEO_MOMENTS = [["Matin", 7, 12, 9], ["Après-midi", 12, 18, 14], ["Soir", 18, 24, 19]];
+  const plusFrequent = (l) => l.reduce((b, x) => (l.filter((y) => y === x).length > l.filter((y) => y === b).length ? x : b), l[0]);
+  function meteoMoment(H, date, [nom, de, a, milieu]) {
+    const idx = (h) => H?.time?.indexOf(`${date}T${String(h).padStart(2, "0")}:00`) ?? -1;
+    const m = idx(milieu);
+    if (m < 0) return null;
+    const ks = [];
+    for (let h = de; h < a; h++) { const k = idx(h); if (k >= 0) ks.push(k); }
+    const codes = ks.map((k) => H.weather_code[k]).filter((x) => x != null);
+    const pluie = codes.filter((x) => x >= 51).sort((x, y) => y - x), sec = codes.filter((x) => x < 51);
+    const code = pluie.length && pluie.length * 3 >= codes.length ? plusFrequent(pluie) : sec.length ? plusFrequent(sec) : H.weather_code[m];
+    const risques = ks.map((k) => H.precipitation_probability?.[k]).filter((x) => x != null);
+    const [icone, label] = wmo(code, H.is_day?.[m] ?? 1);
+    return { nom, icone, label, temp: H.temperature_2m[m], risque: risques.length ? Math.max(...risques) : null };
+  }
+
   // Jours affichés pour le pays de la page : null si le séjour dans ce pays est terminé
   function meteoPlan() {
     const t = todayISO();
@@ -476,12 +494,9 @@
     const cur = auj && !horsLigne && Date.now() - c.at < 3 * 3600000 ? r.current : null;
     const [icone, label] = cur ? wmo(cur.weather_code, cur.is_day) : wmo(D.weather_code[i]);
     const thai = paysDe(d0.date) === "thailande";
-    const H = r.hourly || {};
-    const moments = [["Matin", "09:00"], ["Après-midi", "14:00"], ["Soir", "19:00"]].map(([nom, h]) => {
-      const k = H.time?.indexOf(`${d0.date}T${h}`) ?? -1;
-      if (k < 0) return "";
-      const [ic] = wmo(H.weather_code[k], H.is_day?.[k] ?? 1);
-      return `<div class="mt-moment"><span class="muted small">${nom}</span><span class="mt-mic">${ic}</span><b>${deg(H.temperature_2m[k])}</b><span class="muted small">💧 ${H.precipitation_probability?.[k] ?? "–"} %</span></div>`;
+    const moments = METEO_MOMENTS.map((mo) => {
+      const m = meteoMoment(r.hourly, d0.date, mo);
+      return m ? `<div class="mt-moment"><span class="muted small">${m.nom}</span><span class="mt-mic">${m.icone}</span><b>${deg(m.temp)}</b><span class="muted small">💧 ${m.risque ?? "–"} %</span></div>` : "";
     }).join("");
     const maj = new Date(c.at);
     const heure = maj.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
@@ -492,14 +507,17 @@
       const dl = fmtDate(d.date, { weekday: "short", day: "numeric" }).replace(".", "");
       const court = d.ville.split(" · ").pop();
       if (!j) return `
-            <li><span class="md-day"><b>${dl}</b><span class="muted small">${esc(court)}</span></span><span class="md-icon">·</span><span class="md-info"><b>Pas de données</b></span></li>`;
-      const [ic, lab] = wmo(j.D.weather_code[j.i]);
+            <li><span class="md-day"><b>${dl}</b><span class="muted small">${esc(court)}</span></span><span class="md-vide muted">Pas de données</span></li>`;
+      const cases = METEO_MOMENTS.map((mo) => {
+        const m = meteoMoment(j.r.hourly, d.date, mo);
+        return m
+          ? `<span class="md-moment" role="img" aria-label="${m.nom} : ${m.label}, ${deg(m.temp)}, pluie ${m.risque ?? "–"} %"><span class="md-haut"><span class="md-icon">${m.icone}</span><b>${deg(m.temp)}</b></span><span class="muted small">💧 ${m.risque ?? "–"} %</span></span>`
+          : `<span class="md-moment muted">–</span>`;
+      }).join("");
       return `
             <li>
               <span class="md-day"><b>${dl}</b><span class="muted small">${esc(court)}</span></span>
-              <span class="md-icon">${ic}</span>
-              <span class="md-info"><b>${lab}</b><span class="muted small">${pluieTxt(j.D.precipitation_probability_max[j.i], j.D.precipitation_sum[j.i])}</span></span>
-              <span class="md-temp"><b>${deg(j.D.temperature_2m_max[j.i])}</b> <span class="muted">${deg(j.D.temperature_2m_min[j.i])}</span></span>
+              ${cases}
             </li>`;
     }).join("");
 
@@ -521,7 +539,8 @@
               ${thai && D.uv_index_max?.[i] != null ? `<span>🧴 UV ${nbFR(D.uv_index_max[i])} · ${uvTxt(D.uv_index_max[i])}</span>` : ""}
             </div>
           </div>
-          ${lignes ? `<ul class="meteo-days">${lignes}
+          ${lignes ? `<ul class="meteo-days">
+            <li class="md-titres muted" aria-hidden="true"><span></span>${METEO_MOMENTS.map(([nom]) => `<span>${nom}</span>`).join("")}</li>${lignes}
           </ul>` : ""}
           ${horsLigne ? `<p class="meteo-src muted small">Hors ligne · prévisions reçues ${majTxt}</p>` : ""}`;
   }

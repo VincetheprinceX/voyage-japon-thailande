@@ -200,13 +200,17 @@ section > .section-head { margin-top: 0; }
   list-style: none; margin: 10px 0 0; padding: 4px 16px;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
 }
-.meteo-days li { display: grid; grid-template-columns: 82px 34px 1fr auto; align-items: center; gap: 8px; padding: 10px 0; }
+.meteo-days li { display: grid; grid-template-columns: 74px repeat(3, 1fr); align-items: center; gap: 6px; padding: 9px 0; }
+.meteo-days .md-titres { font-size: .75rem; font-weight: 700; text-align: center; padding: 8px 0 2px; }
+.meteo-days .md-titres + li { border-top: 0; }
 .meteo-days li + li { border-top: 1px solid var(--line); }
-.md-day, .md-info { display: flex; flex-direction: column; min-width: 0; }
-.md-day > *, .md-info > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.md-day { display: flex; flex-direction: column; min-width: 0; }
+.md-moment { display: flex; flex-direction: column; align-items: center; min-width: 0; white-space: nowrap; }
+.md-haut { display: flex; align-items: center; gap: 5px; }
+.md-vide { grid-column: 2 / -1; }
+.md-day > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .md-day b::first-letter { text-transform: uppercase; }
-.md-icon { font-size: 1.6rem; text-align: center; }
-.md-temp { text-align: right; white-space: nowrap; }
+.md-icon { font-size: 1.35rem; line-height: 1.2; }
 .meteo-src { margin: 8px 2px 0; line-height: 1.4; }
 
 .day-card { display: block; text-decoration: none; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--line); padding-bottom: 14px; }
