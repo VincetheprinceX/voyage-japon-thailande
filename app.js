@@ -777,7 +777,7 @@
     const body =
       section("🏨 Hébergements", (R.hebergements || []).filter((h) => inPays(derniereNuit(h))), heb) +
       section("✈️ Vols", (R.vols || []).filter((v) => (v.pays || []).includes(pays)), vol) +
-      section("🚄 Transports", (R.transports || []).filter((x) => inPays(x.date)), generic) +
+      section("🚄 Transports", (R.transports || []).filter((x) => (x.pays ? x.pays === pays : inPays(x.date))), generic) +
       section("🎟️ Activités", (R.activites || []).filter((x) => inPays(x.date)), generic);
 
     return `<div class="page-pad top">
