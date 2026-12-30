@@ -395,7 +395,7 @@
     const bouts = [];
     if (p != null) bouts.push(`${p} %`);
     if (mm != null && mm >= 0.1) bouts.push(`${nbFR(mm, 1)} mm`);
-    return `💧 ${bouts.join(" · ") || "–"}`;
+    return `☔ ${bouts.join(" · ") || "–"}`;
   };
   const uvTxt = (u) => (u < 3 ? "faible" : u < 6 ? "modéré" : u < 8 ? "élevé" : u < 11 ? "très élevé" : "extrême");
   const gpsKey = (g) => g.join(",");
@@ -496,7 +496,7 @@
     const thai = paysDe(d0.date) === "thailande";
     const moments = METEO_MOMENTS.map((mo) => {
       const m = meteoMoment(r.hourly, d0.date, mo);
-      return m ? `<div class="mt-moment"><span class="muted small">${m.nom}</span><span class="mt-mic">${m.icone}</span><b>${deg(m.temp)}</b><span class="muted small">💧 ${m.risque ?? "–"} %</span></div>` : "";
+      return m ? `<div class="mt-moment"><span class="muted small">${m.nom}</span><span class="mt-mic">${m.icone}</span><b>${deg(m.temp)}</b><span class="muted small">☔ ${m.risque ?? "–"} %</span></div>` : "";
     }).join("");
     const maj = new Date(c.at);
     const heure = maj.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
@@ -511,7 +511,7 @@
       const cases = METEO_MOMENTS.map((mo) => {
         const m = meteoMoment(j.r.hourly, d.date, mo);
         return m
-          ? `<span class="md-moment" role="img" aria-label="${m.nom} : ${m.label}, ${deg(m.temp)}, pluie ${m.risque ?? "–"} %"><span class="md-haut"><span class="md-icon">${m.icone}</span><b>${deg(m.temp)}</b></span><span class="muted small">💧 ${m.risque ?? "–"} %</span></span>`
+          ? `<span class="md-moment" role="img" aria-label="${m.nom} : ${m.label}, ${deg(m.temp)}, pluie ${m.risque ?? "–"} %"><span class="md-haut"><span class="md-icon">${m.icone}</span><b>${deg(m.temp)}</b></span><span class="muted small">☔ ${m.risque ?? "–"} %</span></span>`
           : `<span class="md-moment muted">–</span>`;
       }).join("");
       return `
