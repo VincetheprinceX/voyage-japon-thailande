@@ -346,6 +346,22 @@ const TRIP = {
         { src: "photos/2026-12-29/10.jpg", legende: "À gauche, crevette et viande hachée au fromage coulant ; à droite, le tonkatsu, porc pané né à Tokyo vers 1899. Le sésame, on l'écrase soi-même : même au restaurant, on nous fait travailler 🐷" },
       ],
     },
+    {
+      date: "2026-12-30",
+      texte: "Kamakura sous un ciel parfait : le mont Fuji les pieds dans l'eau, des surfeurs en plein hiver, un sanctuaire, un temple, une grande chance et une malchance. On vous laisse deviner qui a tiré quoi 🍀",
+      photos: [
+        { src: "photos/2026-12-30/01.jpg", legende: "Pancakes, œufs, bacon et même de la salade, pour l'équilibre. Marine a sorti le couteau et la fourchette : les baguettes ont droit à une pause 🥞" },
+        { src: "photos/2026-12-30/02.jpg", legende: "Kamakura, fin décembre, moins de 10 °C : ici, on traverse la voie ferrée en combinaison et en tongs, la planche sur la tête. Le passage à niveau n'a même pas l'air surpris 🏄" },
+        { src: "photos/2026-12-30/03.jpg", legende: "Le mont Fuji, à environ 70 km, et pas un nuage. Marine, elle, surveille surtout la vague qui vise ses baskets 🌊" },
+        { src: "photos/2026-12-30/04.jpg", legende: "3 776 m de neige en arrière-plan, et aucun des deux ne le regarde 😘" },
+        { src: "photos/2026-12-30/05.jpg", legende: "Le grand sanctuaire de Kamakura, prêt pour le Nouvel An : les deux panneaux disent « bienvenue au printemps ». Sur la plaque noire, le premier caractère est dessiné avec deux colombes, les messagères du dieu Hachiman 🕊️" },
+        { src: "photos/2026-12-30/06.jpg", legende: "L'omikuji, la prédiction du sanctuaire. Marine a tiré « grande chance ». Vincent a tiré ça : « malchance ». Le papier précise qu'il ferait mieux d'écouter ce qu'on lui dit. Marine a adoré ce passage 😂" },
+        { src: "photos/2026-12-30/07.jpg", legende: "L'Enoden se faufile entre les maisons et tout le monde s'arrête pour le regarder. Il a l'air centenaire, mais ce modèle rétro date de 1997 🚃" },
+        { src: "photos/2026-12-30/08.jpg", legende: "Au temple Hase-dera, des centaines de petits Jizō, protecteurs des enfants et des voyageurs. Les familles les déposent en mémoire de leurs proches. On a baissé la voix 🙏" },
+        { src: "photos/2026-12-30/09.jpg", legende: "La baie de Kamakura vue des hauteurs du Hase-dera, juste avant le soir. La vue se paie en marches d'escalier, mais elle les vaut 🌇" },
+        { src: "photos/2026-12-30/10.jpg", legende: "Okonomiyaki : « okonomi », ce qu'on aime, et « yaki », grillé. Les copeaux de bonite dansent avec la chaleur. Vincent, lui, reste très sage : il attend le signal 🥢" },
+      ],
+    },
   ],
 
   // =====================================================================
