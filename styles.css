@@ -340,6 +340,7 @@ section > .section-head { margin-top: 0; }
   border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text);
 }
 .conv > span { padding-bottom: 12px; color: var(--muted); }
+.conv-note { margin: 8px 0 0; }
 .fiches { display: grid; grid-template-columns: 1fr; gap: 0 12px; }
 @media (min-width: 540px) { .fiches { grid-template-columns: 1fr 1fr; } }
 .fiche b { display: block; margin-bottom: 6px; color: var(--accent); }

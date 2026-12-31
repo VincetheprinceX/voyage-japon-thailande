@@ -909,11 +909,45 @@
     }
   }
 
+  // ---------- Taux de change ----------
+  // Frankfurter (taux de la Banque centrale européenne) : gratuit, sans clé, un nouveau taux chaque jour ouvré.
+  // Le dernier taux reçu est gardé sur le téléphone ; sinon on prend celui de data.js.
+  const TAUX_BORNES = { JPY: [80, 400], THB: [15, 90] }; // une valeur absurde est ignorée
+  const tauxValide = (c) => /^\d{4}-\d\d-\d\d$/.test(c?.date) &&
+    Object.entries(TAUX_BORNES).every(([k, [min, max]]) => c.rates?.[k] > min && c.rates[k] < max);
+  let tauxMem = null;
+  try { tauxMem = JSON.parse(localStorage.getItem("taux")); } catch { /* navigation privée */ }
+  if (!tauxValide(tauxMem)) tauxMem = null;
+  let tauxEnCours = null;
+
+  const tauxDe = (code) => tauxMem?.rates[code] ?? T.taux?.[code];
+  const tauxTexte = (code) => `1 € ≈ ${tauxDe(code).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} ${code}`;
+  const tauxNote = () => `Taux du ${fmtShort(tauxMem?.date ?? T.tauxDate)}, mis à jour automatiquement`;
+
+  function tauxCharger() {
+    if (tauxMem && Date.now() - tauxMem.at < 3 * 3600000) return Promise.resolve(false);
+    return tauxEnCours ??= (async () => {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 10000);
+      try {
+        const res = await fetch("https://api.frankfurter.dev/v1/latest?base=EUR&symbols=JPY,THB", { cache: "no-store", signal: ctrl.signal });
+        if (!res.ok) return false;
+        const { date, rates } = await res.json();
+        const c = { at: Date.now(), date, rates };
+        if (!tauxValide(c)) return false;
+        tauxMem = c;
+        try { localStorage.setItem("taux", JSON.stringify(c)); } catch { /* plein ou privé */ }
+        return true;
+      } catch { return false; } // pas de réseau : on garde le dernier taux connu
+      finally { clearTimeout(timer); tauxEnCours = null; }
+    })();
+  }
+
   // ---------- Infos ----------
   function pageInfos() {
     const P = T.infos[pays];
     const code = PAYS[pays].devise;
-    const taux = T.taux?.[code];
+    const taux = tauxDe(code);
     return `
       <section class="hero small" style="--photo:url('${esc(P.photo)}')">
         <div class="hero-content">
@@ -929,12 +963,13 @@
 
         ${taux ? `
         <div class="card">
-          <div class="card-head"><b>💱 Convertisseur</b><span class="muted small">1 € ≈ ${taux} ${code}</span></div>
+          <div class="card-head"><b>💱 Convertisseur</b><span class="muted small" id="conv-taux">${tauxTexte(code)}</span></div>
           <div class="conv">
             <label><span>${code}</span><input type="number" inputmode="decimal" id="conv-local" placeholder="0"></label>
             <span aria-hidden="true">⇄</span>
             <label><span>EUR</span><input type="number" inputmode="decimal" id="conv-eur" placeholder="0"></label>
           </div>
+          <p class="muted small conv-note" id="conv-note">${tauxNote()}</p>
         </div>` : ""}
 
         <div class="fiches">
@@ -951,7 +986,7 @@
           <dl class="phrases">${P.phrases.map((p) => `<div><dt>${esc(p.fr)}</dt><dd>${esc(p.local)}</dd></div>`).join("")}</dl>
         </div>` : ""}
 
-        <p class="credits">Photos : Unsplash · Météo : Open-Meteo</p>
+        <p class="credits">Photos : Unsplash · Météo : Open-Meteo · Taux : BCE, via Frankfurter</p>
       </div>`;
   }
 
@@ -1164,6 +1199,8 @@
   lb.addEventListener("dblclick", (e) => { if (e.target === lbImg) zBascule(e.clientX, e.clientY); }); // ordinateur
   window.addEventListener("resize", () => { if (!lb.hidden) zReset(); });
 
+  tauxCharger(); // dès l'ouverture, pour avoir le taux du jour même sans réseau plus tard
+
   // ---------- Routeur ----------
   const ROUTES = { accueil: pageAccueil, programme: pageProgramme, reservations: pageReservations, afaire: pageAFaire, checklist: pageChecklist, infos: pageInfos, journal: pageJournal, carte: pageCarte };
 
@@ -1208,9 +1245,18 @@
   function bindInfos() {
     const loc = document.getElementById("conv-local"), eur = document.getElementById("conv-eur");
     if (!loc) return;
-    const taux = T.taux[PAYS[pays].devise];
-    loc.addEventListener("input", () => { eur.value = loc.value ? (loc.value / taux).toFixed(2) : ""; });
-    eur.addEventListener("input", () => { loc.value = eur.value ? Math.round(eur.value * taux) : ""; });
+    const code = PAYS[pays].devise;
+    const versEur = () => { eur.value = loc.value ? (loc.value / tauxDe(code)).toFixed(2) : ""; };
+    const versLocal = () => { loc.value = eur.value ? Math.round(eur.value * tauxDe(code)) : ""; };
+    let refaire = versEur; // si le taux arrive pendant la saisie, on recalcule l'autre case
+    loc.addEventListener("input", () => { refaire = versEur; versEur(); });
+    eur.addEventListener("input", () => { refaire = versLocal; versLocal(); });
+    tauxCharger().then((nouveau) => {
+      if (!nouveau || !loc.isConnected) return;
+      document.getElementById("conv-taux").textContent = tauxTexte(code);
+      document.getElementById("conv-note").textContent = tauxNote();
+      refaire();
+    });
   }
 
   // Sélecteur de pays (barre du haut + boutons dans les pages)

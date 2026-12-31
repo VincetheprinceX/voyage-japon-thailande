@@ -18,8 +18,9 @@ const TRIP = {
   debut: "2026-12-25",
   fin: "2027-01-10",
 
-  // Taux de change approximatifs pour le convertisseur (1 € = ...), relevés le 31 déc. 2026
+  // Taux de secours du convertisseur (1 € = ...) : l'app prend le taux du jour toute seule (voir app.js)
   taux: { JPY: 172, THB: 36 },
+  tauxDate: "2026-12-30",
 
   // Grandes étapes (une par hébergement). "au" = jour du départ.
   etapes: [
