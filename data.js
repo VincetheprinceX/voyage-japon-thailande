@@ -141,8 +141,9 @@ const TRIP = {
         { heure: "16:45", titre: "On se retrouve au Matsuya pour les courses du réveillon", type: "shopping", note: "Dans la gare Tobu d'Asakusa, sous-sol B1. Ferme à 18:00. D'abord les poissons et les sushis, puis les tempuras. Vente spéciale du 31 devant l'ascenseur : soba faites main de Towada à 1 500 ¥", lieu: "Matsuya Asakusa, 1-4-1 Hanakawado, Taitō-ku, Tokyo", adresse: "1-4-1 Hanakawado, Taito-ku, Tokyo 111-0033, Japan", nom: "Matsuya Asakusa", gps: [35.711686, 139.798134] },
         { titre: "Pokémon Center de Skytree", type: "shopping", note: "Tokyo Solamachi, East Yard, niveau 4. Pas de cartes à l'unité ici : pour celles de Charles, direction Akihabara demain", lieu: "Tokyo Solamachi, Skytree", adresse: "1-1-2 Oshiage, Sumida-ku, Tokyo 131-0045, Japan", nom: "Tokyo Solamachi", gps: [35.710345, 139.812612] },
         { titre: "Grand repas japonais à l'Airbnb", type: "repas", note: "Le panier pour deux : sashimis (thon, saumon, sériole), sushis, tempuras de crevettes et légumes, petits plats traditionnels, quelques spécialités osechi du Nouvel An, toshikoshi soba (les nouilles du 31), mochi ou daifuku en dessert, boissons japonaises" },
-        { titre: "Réveillon du Nouvel An au temple Sensō-ji", type: "fete", note: "Profiter de l'ambiance sur place. Prendre les parapluies : pluie annoncée en soirée", lieu: "Senso-ji, Asakusa, Tokyo", gps: [35.7148, 139.7967] },
-        { titre: "Vélo possible", type: "velo", note: "Selon la météo" },
+        { heure: "23:15", titre: "Départ à pied vers le temple Sensō-ji", type: "visite", note: "Environ 10 min. Parapluies et vêtements chauds : 4 °C, petite pluie qui devrait s'arrêter vers minuit. Passer par la porte est, Nitenmon" },
+        { heure: "23:50", titre: "Sensō-ji : le cortège part vers la cloche", type: "fete", note: "Se placer près de la petite colline Bentenyama, au sud-est du temple", lieu: "Senso-ji, Asakusa, Tokyo", gps: [35.7148, 139.7967] },
+        { heure: "00:00", titre: "Bonne année ! Les 108 coups de cloche", type: "fete", note: "3 coups, puis 108, environ 40 min. Ils chassent les 108 passions humaines. Première prière de l'année à la même heure dans le hall principal, mais la file part de la porte Kaminarimon et elle est très longue. Fin de la cérémonie vers 01:30" },
       ],
     },
     {
@@ -150,6 +151,7 @@ const TRIP = {
       ville: "Tokyo",
       titre: "Nouvel An à Tokyo",
       activites: [
+        { titre: "Prière du Nouvel An au Sensō-ji, si envie", type: "temple", note: "Le plus calme : entre 6:30 et 8:30. Hall principal ouvert jusqu'à 20:30", lieu: "Senso-ji, Asakusa, Tokyo", gps: [35.7148, 139.7967] },
         { heure: "11:00", titre: "Akihabara : les cartes Pokémon de Charles", type: "shopping", note: "Card Rush, à la sortie de la gare, 7e étage : ouvert de 11:00 à 19:00 le 1er janvier. Sinon Hareruya 2, à quelques minutes à pied (1-2-13 Sotokanda), 10:00 – 22:00. Dernier jour avant le départ", lieu: "Card Rush, Akihabara, Tokyo", adresse: "1-18-18 Sotokanda, Chiyoda-ku, Tokyo 101-0021, Japan", nom: "Card Rush Akihabara", gps: [35.69876, 139.772277] },
         { titre: "Temple Gotokuji, le temple des maneki-neko", type: "temple", lieu: "Gotokuji Temple, Setagaya, Tokyo", adresse: "2-24-7 Gotokuji, Setagaya-ku, Tokyo 154-0021, Japan", nom: "Gotokuji Temple", gps: [35.647671, 139.647202] },
         { titre: "Autres visites de Tokyo", type: "visite", note: "Selon les envies et la météo" },
