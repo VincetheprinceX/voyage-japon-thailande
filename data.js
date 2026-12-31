@@ -560,7 +560,7 @@ const TRIP = {
         tel: "+6622211122",
         statut: "Confirmé",
         whatsapp: "+66 86 337 9543",
-        note: "Arrivée le 2 janv. vers 22:00, si le vol de 13:30 est confirmé. Transfert depuis Don Mueang payé (voir Transports).",
+        note: "Arrivée le 2 janv. vers 22:00 (vol FD235, atterrissage à 20:35). Transfert depuis Don Mueang payé (voir Transports).",
       },
       {
         titre: "Ajinta Resort",
