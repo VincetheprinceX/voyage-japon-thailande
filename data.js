@@ -132,13 +132,13 @@ const TRIP = {
       ville: "Tokyo",
       titre: "Kamakura → Asakusa → Shibuya · Réveillon",
       activites: [
-        { heure: "10:15", titre: "Check-out de l'Hotel Metropolitan Kamakura", type: "hotel", note: "Possible jusqu'à 11:00. La gare est tout près" },
-        { heure: "10:30", titre: "Train Kamakura → Asakusa avec les valises", type: "train", note: "Ligne Yokosuka jusqu'à Shimbashi (11:20), puis ligne Toei Asakusa à 11:30, arrivée à 11:41. Un seul changement, 1 122 ¥ chacun avec la Suica. Ensuite 20 min à pied ou un taxi" },
-        { logement: "Airbnb à Asakusa", heure: "12:05", titre: "Valises à l'Airbnb d'Asakusa", type: "hotel", note: "Dépôt avant l'heure à confirmer avec l'hôte (arrivée normale à partir de 15 h). Sinon, consigne à Asakusa. On s'installe en revenant des courses", lieu: "6-chōme-31-4 Asakusa, Taitō-ku, Tokyo", gps: [35.718265, 139.799973] },
-        { heure: "12:32", titre: "Métro Asakusa → Shibuya, si on a envie", type: "train", note: "Ligne Ginza, direct, arrivée à 13:06. 252 ¥ chacun. Un métro toutes les quelques minutes" },
-        { heure: "13:15", titre: "Shopping à Shibuya : Pokémon Center, Loft, Uniqlo, Onitsuka Tiger", type: "shopping", note: "Pokémon Center : Shibuya PARCO, 6e étage. Loft : papeterie, cartes postales et souvenirs, de 11:00 à 19:00 le 31. Les autres peuvent fermer plus tôt ce jour-là. Déjeuner rapide sur place. Repartir vers 14:50", lieu: "Shibuya PARCO, Tokyo", adresse: "15-1 Udagawacho, Shibuya-ku, Tokyo 150-8377, Japan", nom: "Shibuya PARCO", gps: [35.6620, 139.6988] },
-        { heure: "15:01", titre: "Métro Shibuya → Asakusa", type: "train", note: "Ligne Ginza, direct, arrivée à 15:35. 252 ¥ chacun" },
-        { heure: "15:45", titre: "Courses du réveillon au Matsuya Asakusa, rayon gastronomique (sous-sol B1)", type: "shopping", note: "Ouvert jusqu'à 18 h le 31. Acheter d'abord poissons et sushis : journée très fréquentée. Privilégier le frais et l'artisanal. Plan B : Seiyu Asakusa ROX s'il manque des produits", lieu: "Matsuya Asakusa, 1-4-1 Hanakawado, Taitō-ku, Tokyo", adresse: "1-4-1 Hanakawado, Taito-ku, Tokyo 111-0033, Japan", nom: "Matsuya Asakusa", gps: [35.711686, 139.798134] },
+        { titre: "Balade dans Kamakura", type: "visite", note: "Récupérer les valises à l'hôtel vers 12:00, la gare est tout près" },
+        { heure: "12:16", titre: "Train Kamakura → Asakusa avec les valises", type: "train", note: "Ligne Yokosuka, quai 2, direction Narita Airport, jusqu'à Shimbashi (13:09). Puis ligne Toei Asakusa à 13:19, arrivée à 13:33. Un seul changement, 1 122 ¥ chacun avec la Suica. Ensuite 20 min à pied ou un taxi. Train suivant avec un seul changement : 13:16, arrivée à 14:34" },
+        { logement: "Airbnb à Asakusa", heure: "13:55", titre: "Installation à l'Airbnb d'Asakusa", type: "hotel", note: "L'hôte est d'accord : on peut entrer dès 12:30", lieu: "6-chōme-31-4 Asakusa, Taitō-ku, Tokyo", gps: [35.718265, 139.799973] },
+        { heure: "14:32", titre: "Métro Asakusa → Shibuya, si on a envie", type: "train", note: "Ligne Ginza, direct, arrivée à 15:06. 252 ¥ chacun. Un métro toutes les quelques minutes. Sinon, aller directement au Matsuya" },
+        { heure: "15:15", titre: "Shopping à Shibuya : Pokémon Center, Loft, Uniqlo, Onitsuka Tiger", type: "shopping", note: "Pokémon Center : Shibuya PARCO, 6e étage. Loft : papeterie, cartes postales et souvenirs, de 11:00 à 19:00 le 31. Les autres peuvent fermer plus tôt ce jour-là. Repartir vers 16:05, pour avoir le temps de faire les courses", lieu: "Shibuya PARCO, Tokyo", adresse: "15-1 Udagawacho, Shibuya-ku, Tokyo 150-8377, Japan", nom: "Shibuya PARCO", gps: [35.6620, 139.6988] },
+        { heure: "16:15", titre: "Métro Shibuya → Asakusa", type: "train", note: "Ligne Ginza, direct, environ 35 min. 252 ¥ chacun" },
+        { heure: "17:00", titre: "Courses du réveillon au Matsuya Asakusa, rayon gastronomique (sous-sol B1)", type: "shopping", note: "Ouvert jusqu'à 18 h le 31. Acheter d'abord poissons et sushis : journée très fréquentée. Privilégier le frais et l'artisanal. Plan B : Seiyu Asakusa ROX s'il manque des produits", lieu: "Matsuya Asakusa, 1-4-1 Hanakawado, Taitō-ku, Tokyo", adresse: "1-4-1 Hanakawado, Taito-ku, Tokyo 111-0033, Japan", nom: "Matsuya Asakusa", gps: [35.711686, 139.798134] },
         { titre: "Grand repas japonais à l'Airbnb", type: "repas", note: "Le panier pour deux : sashimis (thon, saumon, sériole), sushis, tempuras de crevettes et légumes, petits plats traditionnels, quelques spécialités osechi du Nouvel An, toshikoshi soba (les nouilles du 31), mochi ou daifuku en dessert, boissons japonaises" },
         { titre: "Réveillon du Nouvel An au temple Sensō-ji", type: "fete", note: "Profiter de l'ambiance sur place. Prendre les parapluies : pluie annoncée en soirée", lieu: "Senso-ji, Asakusa, Tokyo", gps: [35.7148, 139.7967] },
         { titre: "Vélo possible", type: "velo", note: "Selon la météo" },
@@ -425,7 +425,6 @@ const TRIP = {
 
   // Choses à faire avant ou pendant le voyage
   aFaire: [
-    { pays: "japon", icone: "🔑", date: "2026-12-31", titre: "Déposer les valises plus tôt à l'Airbnb d'Asakusa", detail: "Demander à l'hôte si on peut laisser les valises vers 12:05, avant l'arrivée normale à 15:00. Si c'est non : consigne à Asakusa." },
     { pays: "japon", icone: "🚲", date: "2026-12-31", titre: "Appli de vélos en libre-service", detail: "HELLO CYCLING ou une autre, pour le 31 déc. et le 1er janv." },
     { pays: "japon", icone: "✈️", date: "2027-01-01", titre: "Enregistrement en ligne AirAsia", detail: "Pour le vol FD235 du 2 janv., sur airasia.com ou dans l'appli AirAsia MOVE, avec la référence reçue par e-mail. À faire au plus tard la veille." },
     { pays: "thailande", icone: "🛂", date: "2027-01-02", titre: "Carte d'arrivée en Thaïlande (TDAC)", detail: "Obligatoire et gratuite, une par personne, uniquement sur le site officiel tdac.immigration.go.th (les autres sites font payer : ce sont des arnaques). Se remplit dans les 3 jours avant l'arrivée : à faire entre le 31 déc. et le 2 janv. au matin. Date d'arrivée : le 2 janv. (on atterrit à 20:35), vol FD235, à Don Mueang. Adresse : Villa De Pranakorn, 543 Maha Chai Road, Bangkok 10200. Départ de Thaïlande le 9 janv., vol BA2230. Garder la confirmation reçue par e-mail sur le téléphone." },
@@ -547,7 +546,7 @@ const TRIP = {
         du: "2026-12-31", au: "2027-01-02",
         adresse: "6-chōme-31-4 Asakusa, Taitō-ku, Tokyo",
         plans: { adresse: "6-31-4 Asakusa, Taito, Tokyo 111-0032, Japan", gps: [35.718265, 139.799973] },
-        detail: "Arrivée après 15:00 · départ avant 10:00",
+        detail: "Arrivée dès 12:30 le 31 (accord de l'hôte) · départ avant 10:00",
       },
       {
         titre: "Villa De Pranakorn",
