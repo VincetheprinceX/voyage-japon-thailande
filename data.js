@@ -18,8 +18,8 @@ const TRIP = {
   debut: "2026-12-25",
   fin: "2027-01-10",
 
-  // Taux de change approximatifs pour le convertisseur (1 € = ...)
-  taux: { JPY: 160, THB: 38 },
+  // Taux de change approximatifs pour le convertisseur (1 € = ...), relevés le 31 déc. 2026
+  taux: { JPY: 172, THB: 36 },
 
   // Grandes étapes (une par hébergement). "au" = jour du départ.
   etapes: [
