@@ -165,8 +165,8 @@ const TRIP = {
       activites: [
         { heure: "09:15", titre: "Check-out de l'Airbnb d'Asakusa", type: "hotel", note: "Environ 20 min à pied avec les valises jusqu'à la station Asakusa de la ligne Toei Asakusa (pas celle de la ligne Ginza)" },
         { heure: "09:46", titre: "Train direct Asakusa → aéroport de Narita, terminal 2", type: "train", note: "Ligne Toei Asakusa, « Access Express » direction Narita Airport. Direct, arrivée à 10:49 à la gare Narita Airport Terminal 2·3. 1 372 ¥ chacun avec la Suica, rien à réserver" },
-        { heure: "11:00", titre: "Enregistrement AirAsia et dépôt des valises", type: "bagages", note: "Terminal 2, comptoir à vérifier sur les écrans. 20 kg en soute et 7 kg en cabine chacun. Passeports et confirmation TDAC à la main. Déjeuner à l'aéroport ensuite" },
-        { heure: "13:30", titre: "Vol FD235 Tokyo Narita → Bangkok Don Mueang, via Kaohsiung", type: "vol", note: "✅ Billets reçus. AirAsia · arrêt technique d'1 h à Kaohsiung (Taïwan), de 17:00 à 18:00, sans changer d'avion · environ 9 h de voyage" },
+        { heure: "11:00", titre: "AirAsia : dépôt des valises", type: "bagages", note: "Enregistrement en ligne déjà fait. Terminal 2, comptoir à vérifier sur les écrans. 20 kg en soute et 7 kg en cabine chacun. Passeports et confirmation TDAC à la main. Déjeuner à l'aéroport ensuite" },
+        { heure: "13:30", titre: "Vol FD235 Tokyo Narita → Bangkok Don Mueang, via Kaohsiung", type: "vol", note: "✅ Enregistrés. AirAsia · sièges 18B (Vincent) et 18C (Marine) · une carte d'embarquement par étape, donc deux chacun · arrêt technique d'1 h à Kaohsiung (Taïwan), de 17:00 à 18:00, sans changer d'avion · environ 9 h de voyage" },
         { heure: "20:35", titre: "Arrivée à Bangkok Don Mueang (DMK)", type: "vol", note: "2 h de moins qu'à Tokyo : 20:35 à Bangkok, 22:35 à Tokyo" },
         { logement: "Villa De Pranakorn", titre: "Transfert de l'hôtel jusqu'à Villa De Pranakorn", type: "transport", note: "Payé : berline de l'hôtel pour 2 avec bagages (1 700 THB). Le chauffeur attend dans le terminal à la sortie (Exit Gate) 11, avec une pancarte de l'hôtel. Prévenir l'hôtel du nouvel horaire : vol FD235, 20:35" },
       ],
@@ -430,7 +430,7 @@ const TRIP = {
   // Choses à faire avant ou pendant le voyage
   aFaire: [
     { pays: "japon", icone: "🚲", date: "2026-12-31", titre: "Appli de vélos en libre-service", detail: "HELLO CYCLING ou une autre, pour le 31 déc. et le 1er janv." },
-    { pays: "japon", icone: "✈️", date: "2027-01-01", titre: "Enregistrement en ligne AirAsia", detail: "Pour le vol FD235 du 2 janv., sur airasia.com ou dans l'appli AirAsia MOVE, avec la référence reçue par e-mail. À faire au plus tard la veille." },
+    { pays: "japon", icone: "✈️", date: "2027-01-01", titre: "Enregistrement en ligne AirAsia", fait: true, detail: "Pour le vol FD235 du 2 janv., sur airasia.com ou dans l'appli AirAsia MOVE, avec la référence reçue par e-mail. À faire au plus tard la veille." },
     { pays: "thailande", icone: "🛂", date: "2027-01-02", titre: "Carte d'arrivée en Thaïlande (TDAC)", fait: true, detail: "Obligatoire et gratuite, une par personne, uniquement sur le site officiel tdac.immigration.go.th (les autres sites font payer : ce sont des arnaques). Se remplit dans les 3 jours avant l'arrivée : à faire entre le 31 déc. et le 2 janv. au matin. Date d'arrivée : le 2 janv. (on atterrit à 20:35), vol FD235, à Don Mueang. Adresse : Villa De Pranakorn, 543 Maha Chai Road, Bangkok 10200. Départ de Thaïlande le 9 janv., vol BA2230. Garder la confirmation reçue par e-mail sur le téléphone." },
     { pays: "thailande", icone: "🚘", date: "2027-01-02", titre: "Prévenir Villa De Pranakorn du nouvel horaire", detail: "Billets confirmés : arrivée le 2 janv. à 20:35 avec le vol FD235, au lieu de 00:15. À envoyer sur leur WhatsApp, au moins 24 h avant, pour que le chauffeur soit là." },
     { pays: "thailande", icone: "🤿", date: "2027-01-07", titre: "Excursion bateau + snorkeling du jeudi 7", detail: "Pas encore réservée : décider si on réserve avant ou sur place (Koh Rang ou Koh Raet selon la mer)." },
@@ -476,7 +476,7 @@ const TRIP = {
           { vol: "FD235", de: "Kaohsiung KHH", depart: "2027-01-02 18:00", a: "Bangkok Don Mueang DMK", aTerm: "T1", arrivee: "2027-01-02 20:35" },
         ],
         bagages: "Par personne : 1 bagage en soute de 20 kg, 1 bagage cabine de 7 kg",
-        note: "Remplace le vol Thai Lion Air SL395, annulé. Arrêt technique à Kaohsiung : on ne change pas d'avion.",
+        note: "Remplace le vol Thai Lion Air SL395, annulé. Enregistrement fait : sièges 18B (Vincent) et 18C (Marine). Arrêt technique à Kaohsiung : on ne change pas d'avion.",
       },
       {
         titre: "Bangkok ⇄ Trat",
