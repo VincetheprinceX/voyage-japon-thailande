@@ -386,7 +386,7 @@ const TRIP = {
     },
     {
       date: "2027-01-01",
-      texte: "Premier jour de l'année, et dernier au Japon.\n\nOn a commencé tranquillement avec un café, puis on est allés au sanctuaire Imado, celui des chats porte-bonheur. Il y en a vraiment partout. Ensuite on voulait voir Kanda Myōjin, mais il y avait beaucoup trop de queue, alors on est allés dans un café à chats à Akihabara. Marine était ravie.\n\nAprès ça, sushis, cartes Pokémon, et on a fini à Asakusa avec la vue de nuit sur le temple. C'était très beau.\n\nDemain, on part à Bangkok. Le Japon va nous manquer !\n\nPS : merci pour vos retours, on met plus de photos à partir d'aujourd'hui 😊",
+      texte: "Premier jour de l'année, et dernier au Japon.\n\nOn a commencé tranquillement avec un café, puis on est allés au sanctuaire Imado, celui des chats porte-bonheur. Il y en a vraiment partout. Ensuite on voulait voir Kanda Myōjin, mais il y avait beaucoup trop de queue, alors on est allés dans un café à chats à Akihabara. Marine était ravie.\n\nAprès ça, sushis, cartes Pokémon, et on a fini à Asakusa avec la vue de nuit sur le temple. C'était très beau.\n\nDemain, on part à Bangkok. Le Japon va nous manquer !\n\nPS : merci pour vos retours ! À partir d'aujourd'hui, plus de photos, mais aussi plus de spontanéité 😊",
       photos: [
         { src: "photos/2027-01-01/01.jpg", legende: "Petit café pour commencer la journée." },
         { src: "photos/2027-01-01/02.jpg", legende: "Bonne année à tous !" },
