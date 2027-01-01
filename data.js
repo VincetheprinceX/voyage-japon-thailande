@@ -384,6 +384,27 @@ const TRIP = {
         { src: "photos/2026-12-31/10.jpg", legende: "Bonne année 2027 depuis le Sensō-ji ! Vincent sourit : sa « malchance » tirée à Kamakura, il a décidé qu'elle ne valait que pour 2026 🎉" },
       ],
     },
+    {
+      date: "2027-01-01",
+      texte: "Premier jour de 2027, et franchement : des chats, des chats, des chats 🐈\n\nLe matin, un sanctuaire rempli de chats. L'après-midi, un café rempli de chats. Entre les deux on a voulu voir un autre sanctuaire, mais vu la queue, on a vite laissé tomber. Et puis des sushis, des cartes Pokémon, et Asakusa de nuit vue d'en haut.\n\nC'était notre dernière journée au Japon… ça pique un peu. Demain, Bangkok !\n\nPS : on a bien reçu vos réclamations. Plus de photos ? OK, on passe à 15. Trop robotique ? Bip bip. Pardon. On se détend 😂",
+      photos: [
+        { src: "photos/2027-01-01/01.jpg", legende: "Café d'abord. On parle après." },
+        { src: "photos/2027-01-01/02.jpg", legende: "Bonne mine pour un lendemain de réveillon, non ? (Merci les lunettes de soleil.)" },
+        { src: "photos/2027-01-01/03.jpg", legende: "Sanctuaire Imado. Il nous fait coucou, mais alors, quel enthousiasme 😅" },
+        { src: "photos/2027-01-01/04.jpg", legende: "Ils vont souvent par deux, parce qu'ici on vient surtout demander l'amour. Nous c'est bon, merci ! Sinon, cherchez Doraemon." },
+        { src: "photos/2027-01-01/05.jpg", legende: "Tous les chats noirs, là, ce sont des arrosoirs. On en veut un." },
+        { src: "photos/2027-01-01/06.jpg", legende: "Vous voyez Marine ? Regardez bien. Le pull est EXACTEMENT de la couleur du mur 😂" },
+        { src: "photos/2027-01-01/07.jpg", legende: "On lève la tête et là, un vaisseau spatial. En vrai c'est le Spacia X, le train pour Nikkō. La prochaine fois, on monte dedans !" },
+        { src: "photos/2027-01-01/08.jpg", legende: "En kimono, devant un 7-Eleven, sur le téléphone. Voilà, le Japon en une photo." },
+        { src: "photos/2027-01-01/09.jpg", legende: "Kanda Myōjin, le 1er janvier. Tout le monde vient faire sa première prière de l'année, et quand on dit tout le monde… Allez, demi-tour." },
+        { src: "photos/2027-01-01/10.jpg", legende: "Marine : le plus beau jour de sa vie. Le chat : pas du tout." },
+        { src: "photos/2027-01-01/11.jpg", legende: "Lui, c'est nous à 15 h." },
+        { src: "photos/2027-01-01/12.jpg", legende: "Les cartes de Charles, c'est fait ! On a tourné un bon moment avant de trouver le magasin. Il était juste à côté, évidemment." },
+        { src: "photos/2027-01-01/13.jpg", legende: "Retour à Asakusa. Sur les lanternes, ce sont les noms des commerces et des sponsors du coin. C'est quand même plus joli qu'un panneau de pub." },
+        { src: "photos/2027-01-01/14.jpg", legende: "La même pagode qu'hier soir, mais sans la pluie. Ah oui, c'est mieux." },
+        { src: "photos/2027-01-01/15.jpg", legende: "Et ça, c'est gratuit : 8e étage de l'office du tourisme. Tout ce qui bouge en bas, c'est la foule qui va au temple. Bonne nuit le Japon, tu vas nous manquer ❤️" },
+      ],
+    },
   ],
 
   // =====================================================================
