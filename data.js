@@ -367,6 +367,22 @@ const TRIP = {
         { src: "photos/2026-12-30/10.jpg", legende: "Okonomiyaki : « okonomi », ce qu'on aime, et « yaki », grillé. Les copeaux de bonite dansent avec la chaleur. Vincent, lui, reste très sage : il attend le signal 🥢" },
       ],
     },
+    {
+      date: "2026-12-31",
+      texte: "Dernier jour de 2026, et il commence par un coup de théâtre ✈️\n\nRésumé du feuilleton : on avait un vol pour Bangkok le 2 janvier. En juillet, la compagnie l'annule et nous glisse sur celui du 3, dans un e-mail que personne n'a remarqué. Trois jours avant le départ, rebondissement : le vol du 3 est surréservé ! Un site nous voyait partir le 2, un autre le 3, et l'avion, lui, ne nous voyait pas du tout. Quelques appels, beaucoup de tchats et deux ou trois cheveux blancs plus tard, on demande un vol le 2… et ce matin, c'est oui ! Bilan de l'opération : on part le 2 janvier. Comme prévu 😂\n\nLe soir, réveillon à l'appartement et nuit du Nouvel An au temple Sensō-ji. Bonne année 2027 ! 🎉",
+      photos: [
+        { src: "photos/2026-12-31/01.jpg", legende: "Kamakura, 31 décembre au matin : la réponse vient de tomber, on a nos places pour Bangkok ! Un poing levé chacun, et trois jours de suspense qui retombent d'un coup ✊" },
+        { src: "photos/2026-12-31/02.jpg", legende: "Vincent épluche les annonces immobilières, au cas où l'avion partirait sans nous. À droite, un kadomatsu : du pin et du bambou devant l'entrée, pour que la divinité du Nouvel An trouve la bonne porte 🎍" },
+        { src: "photos/2026-12-31/03.jpg", legende: "Le pousse-pousse est né au Japon vers 1869. Moteur : deux jambes. Sièges chauffants : trois couvertures rouges. Et jamais de panne de batterie 🔋" },
+        { src: "photos/2026-12-31/04.jpg", legende: "L'Airbnb d'Asakusa. On est deux, Marine a réservé quatre lits. Elle s'est trompée, mais elle présente ça comme une option de luxe : un lit chacun, et un de rechange 🛏️" },
+        { src: "photos/2026-12-31/05.jpg", legende: "Livraison du Nouvel An à la japonaise. Ces baies rouges ressemblent au senryō, « mille pièces d'or », un porte-bonheur des bouquets de janvier. Une fortune, posée sur un porte-bagages et sans antivol 🚲" },
+        { src: "photos/2026-12-31/06.jpg", legende: "Tokyo, un soir de pluie : un convoi de mini-décapotables passe, ailes en néon et conducteurs déguisés. Personne ne se retourne. Enfin si, nous 🏎️" },
+        { src: "photos/2026-12-31/07.jpg", legende: "Réveillon maison : gyozas et sushis. Devant, un kagami mochi, deux gâteaux de riz empilés en offrande à la divinité de l'année. On ne le casse que vers le 11 janvier, pour le manger. Vincent le surveille déjà 🍊" },
+        { src: "photos/2026-12-31/08.jpg", legende: "Le Sensō-ji, le plus vieux temple de Tokyo : fondé en 628, dit la tradition. Un arbre en fleurs en plein hiver, des stands de bonbons et une foule sous les parapluies. Même la file d'attente est zen 🏮" },
+        { src: "photos/2026-12-31/09.jpg", legende: "La porte Hōzōmon et sa pagode à cinq étages. Leurs tuiles sont en titane, bien plus léger que l'argile : mieux vaut, en cas de séisme. Juste en dessous, l'autre attraction spirituelle du quartier : la banane au chocolat 🍌" },
+        { src: "photos/2026-12-31/10.jpg", legende: "Bonne année 2027 depuis le Sensō-ji ! Vincent sourit : sa « malchance » tirée à Kamakura, il a décidé qu'elle ne valait que pour 2026 🎉" },
+      ],
+    },
   ],
 
   // =====================================================================
