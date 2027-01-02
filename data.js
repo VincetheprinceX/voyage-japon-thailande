@@ -405,6 +405,19 @@ const TRIP = {
         { src: "photos/2027-01-01/15.jpg", legende: "La vue depuis le 8e étage de l'office du tourisme, et c'est gratuit. En bas, c'est la foule qui va au temple. Une belle façon de finir le Japon." },
       ],
     },
+    {
+      date: "2027-01-02",
+      texte: "Dernier matin à Tokyo, et il a fallu sortir toutes les valises. On en a beaucoup, et elles sont bien lourdes ! Du coup on a pris un taxi jusqu'au métro, puis un train direct pour l'aéroport de Narita.\n\nLà-bas, on a fait la détaxe, déposé les bagages, et on s'est posés un moment devant les avions.\n\nEnsuite, le vol avec AirAsia. Les repas ne sont pas compris, alors on n'a pas mangé grand-chose 😂 Heureusement, il y avait des chips. On a aussi fait une escale à Taïwan, avec un peu de retard, avant de repartir pour Bangkok.\n\nMerci le Japon, c'était génial. Et maintenant, la Thaïlande !",
+      photos: [
+        { src: "photos/2027-01-02/01.jpg", legende: "Marine en mode musique, Vincent en mode selfie. Direction Narita." },
+        { src: "photos/2027-01-02/02.jpg", legende: "Vincent et les valises. Elles prennent plus de place que lui 😅" },
+        { src: "photos/2027-01-02/03.jpg", legende: "À Narita, carte d'embarquement en main. Notre vol est sur le tableau, tout va bien !" },
+        { src: "photos/2027-01-02/04.jpg", legende: "Marine et ses deux Monchhichi. Le vert, c'est la version thé matcha." },
+        { src: "photos/2027-01-02/05.jpg", legende: "Des Pocky avant d'embarquer. On ne le savait pas encore, mais c'était presque le repas du jour 😂" },
+        { src: "photos/2027-01-02/06.jpg", legende: "Une toute petite grue en origami. Au Japon, ça porte bonheur." },
+        { src: "photos/2027-01-02/07.jpg", legende: "Le menu à bord : chips, chips et chips." },
+      ],
+    },
   ],
 
   // =====================================================================
