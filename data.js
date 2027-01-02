@@ -170,7 +170,7 @@ const TRIP = {
         { heure: "12:50", titre: "Embarquement du vol FD235", type: "vol", note: "Être à la porte à 12:50 au plus tard. Numéro de porte à lire sur les écrans" },
         { heure: "13:30", titre: "Vol FD235 Tokyo Narita → Bangkok Don Mueang, via Kaohsiung", type: "vol", note: "✅ Enregistrés. AirAsia · sièges 18B (Vincent) et 18C (Marine) · une carte d'embarquement par étape, donc deux chacun · arrêt technique d'1 h à Kaohsiung (Taïwan), de 17:00 à 18:00, sans changer d'avion · environ 9 h de voyage" },
         { heure: "20:35", titre: "Arrivée à Bangkok Don Mueang (DMK)", type: "vol", note: "2 h de moins qu'à Tokyo : 20:35 à Bangkok, 22:35 à Tokyo" },
-        { logement: "Villa De Pranakorn", titre: "Transfert de l'hôtel jusqu'à Villa De Pranakorn", type: "transport", note: "Payé : berline de l'hôtel pour 2 avec bagages (1 700 THB). Le chauffeur attend dans le terminal à la sortie (Exit Gate) 11, avec une pancarte de l'hôtel. L'hôtel a confirmé le nouvel horaire : vol FD235, 20:35" },
+        { logement: "Villa De Pranakorn", titre: "Transfert de l'hôtel jusqu'à Villa De Pranakorn", type: "transport", note: "Payé : berline de l'hôtel pour 2 avec bagages (1 700 THB). Le chauffeur attend dans le terminal à la sortie (Exit Gate) 5, avec une pancarte de l'hôtel. L'hôtel a confirmé le nouvel horaire : vol FD235, 20:35" },
       ],
     },
     {
@@ -650,7 +650,7 @@ const TRIP = {
         date: "2027-01-02", heure: "20:35",
         detail: "Transfert privé de l'hôtel · Toyota Camry pour 2 avec bagages · 1 700 THB l'aller · prise en charge à l'arrivée du vol, nouvel horaire à communiquer à l'hôtel",
         lieu: "Don Mueang International Airport, Bangkok",
-        note: "Le chauffeur attend dans le terminal à la sortie (Exit Gate) 11, avec une pancarte de l'hôtel. Il nous contacte sur WhatsApp. Annulation moins de 24 h avant ou absence : tout est facturé.",
+        note: "Le chauffeur attend dans le terminal à la sortie (Exit Gate) 5, avec une pancarte de l'hôtel. Il nous contacte sur WhatsApp. Annulation moins de 24 h avant ou absence : tout est facturé.",
       },
       {
         titre: "Koh Kood Express · aller",
